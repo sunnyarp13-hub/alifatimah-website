@@ -22,7 +22,7 @@ const sans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Alifatimah Islamic Wedding Organizer | Intimate Wedding Islami Bandung",
+    default: "Alifatimah Islamic Wedding Organizer | Intimate Wedding Islami",
     template: "%s | Alifatimah Islamic Wedding Organizer",
   },
   description:
