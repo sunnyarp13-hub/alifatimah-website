@@ -12,7 +12,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 12);
     on();
@@ -55,9 +54,9 @@ export default function Header() {
       {open && (
         <nav className="border-t border-gold/20 bg-ink px-5 pb-6 pt-2 lg:hidden" aria-label="Navigasi seluler">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="block border-b border-white/10 py-3 text-lg text-white/90">{n.label}</Link>
+            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3 text-lg text-white/90">{n.label}</Link>
           ))}
-          <Link href="/showcase" className="mt-5 block rounded-full bg-gradient-to-br from-[#f0cd82] to-gold py-3 text-center font-semibold text-ink">
+          <Link href="/showcase" onClick={() => setOpen(false)} className="mt-5 block rounded-full bg-gradient-to-br from-[#f0cd82] to-gold py-3 text-center font-semibold text-ink">
             Daftar Wedding Showcase
           </Link>
         </nav>

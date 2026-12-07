@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
+import JsonLd from "@/components/JsonLd";
 import { SITE } from "@/lib/site";
 
 const serif = Cormorant_Garamond({
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <JsonLd />
         <Header />
         <main className="pb-20 md:pb-0">{children}</main>
         <Footer />
