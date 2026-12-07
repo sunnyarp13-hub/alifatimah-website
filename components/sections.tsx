@@ -1,67 +1,14 @@
 import Image from "next/image";
-import { Check, Heart, Star, ArrowRight, MessageCircle, Moon } from "lucide-react";
+import { Check, Heart, ArrowRight, MessageCircle, Moon } from "lucide-react";
 import Accordion from "./Accordion";
 import Reveal from "./Reveal";
 import { Button, Container, SectionHead, ICONS } from "./ui";
 import {
-  FACILITIES, FAQS, SHOWCASE_BENEFITS, SITE, WHY, waLink,
+  FACILITIES, FAQS, PRICING, SHOWCASE_BENEFITS, SITE, WHY, waLink,
 } from "@/lib/site";
 
-export function Hero() {
-  return (
-    <section className="star-pattern relative overflow-hidden bg-gradient-to-b from-night via-deep to-ink">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-violet/20 blur-[120px]" />
-      <Container className="relative grid items-center gap-12 pb-16 pt-12 lg:grid-cols-[1.1fr_.9fr] lg:pb-24 lg:pt-20">
-        <div>
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-gold">
-            <Moon className="h-3.5 w-3.5" /> Islamic Wedding Organizer
-          </span>
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl">
-            Wedding Impian, Kini Lebih <em>Mudah</em> Diwujudkan.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-lav/85">
-            Rayakan momen sakral pernikahanmu dengan konsep intimate wedding yang elegan, Islami, dan terjangkau mulai 20 jutaan bersama Alifatimah.
-          </p>
-          <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-2 border-l-2 border-gold pl-5">
-            <div>
-              <span className="block text-xs uppercase tracking-[.2em] text-lav/60">Harga mulai</span>
-              <span className="gold-text font-serif text-4xl font-semibold sm:text-5xl">{SITE.price}</span>
-            </div>
-            <span className="pb-1 text-sm text-lav/70">Paket untuk {SITE.pax} pax</span>
-          </div>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button href="/paket" size="lg">Lihat Paket Wedding <ArrowRight className="h-4 w-4" /></Button>
-            <Button href="/showcase" variant="ghost" size="lg">Ikut Wedding Showcase</Button>
-          </div>
-          <p className="mt-8 font-serif text-2xl italic text-gold/90">“{SITE.tagline}”</p>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="overflow-hidden rounded-t-[999px] rounded-b-3xl border border-gold/50 p-2 shadow-[0_30px_80px_-20px_rgba(138,31,181,.5)]">
-            <Image src="/images/hero-poster.jpg" alt="Kang Ali dan Teh Fatimah, Intimate Wedding Alifatimah"
-              width={900} height={900} priority className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-2xl object-cover" />
-          </div>
-          <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-gold px-5 py-2 text-sm font-semibold text-ink shadow-xl">
-            <Star className="h-4 w-4" /> Intimate Wedding • {SITE.pax} pax
-          </div>
-        </div>
-      </Container>
-
-      <Container className="relative border-t border-gold/20 py-6">
-        <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-sm text-lav/70">
-          <span className="text-xs uppercase tracking-[.2em]">Berkolaborasi dengan</span>
-          <b className="font-serif text-lg font-semibold text-white">Alifatimah</b>
-          {SITE.partners.map((p) => (
-            <span key={p} className="font-serif text-lg font-semibold text-white before:mr-6 before:text-gold before:content-['✦']">{p}</span>
-          ))}
-        </p>
-      </Container>
-    </section>
-  );
-}
-
 const MARQUEE = [
-  "Mudahnya Nikah Muda dan Kaya Berkah", "Intimate Wedding mulai Rp21 juta", "Paket untuk 100 pax",
+  SITE.tagline, ...(PRICING.show ? [`Intimate Wedding mulai ${PRICING.short}`] : []), "Paket untuk 100 pax",
   "Venue eksklusif di Artopia", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
 ];
 
@@ -114,7 +61,7 @@ export function PackageDetail({ cta = true }: { cta?: boolean }) {
     <section className="star-pattern bg-gradient-to-b from-ink via-night to-ink py-20 sm:py-28">
       <Container narrow>
         <Reveal>
-          <SectionHead eyebrow="Detail Paket" title={<>Intimate Wedding Package — <em>21 Juta</em></>}
+          <SectionHead eyebrow="Detail Paket" title={<>Intimate Wedding Package — <em>{PRICING.headline}</em></>}
             text="Semua yang kamu butuhkan untuk merayakan hari bahagia dalam satu paket praktis." />
         </Reveal>
         <Reveal>
@@ -122,6 +69,7 @@ export function PackageDetail({ cta = true }: { cta?: boolean }) {
             <div><small className="text-xs uppercase tracking-[.2em] text-lav/60">Harga paket</small><strong className="gold-text block font-serif text-3xl sm:text-4xl">{SITE.price}</strong></div>
             <div><small className="text-xs uppercase tracking-[.2em] text-lav/60">Kapasitas</small><strong className="block font-serif text-3xl sm:text-4xl">{SITE.pax} Pax</strong></div>
           </div>
+          {!PRICING.verified && <p className="-mt-6 mb-10 text-center text-xs text-lav/60">{PRICING.note}</p>}
         </Reveal>
         <Reveal>
           <Accordion

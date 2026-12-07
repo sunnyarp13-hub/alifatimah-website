@@ -1,14 +1,33 @@
+/**
+ * HARGA — SATU-SATUNYA TEMPAT untuk mengubah harga di seluruh website.
+ * Semua teks harga (hero, paket, FAQ, WhatsApp, SEO, marquee) membaca dari sini.
+ *
+ * `verified: false` = harga belum dikonfirmasi tim. Selama false, website
+ * menampilkan catatan "harga dapat berubah" di bawah harga.
+ * Setelah dikonfirmasi, ubah angka di bawah lalu set `verified: true`.
+ * Set `show: false` untuk menyembunyikan harga di hero dan marquee sekaligus.
+ */
+export const PRICING = {
+  verified: false,
+  show: true,
+  amount: "Rp21.000.000", // format penuh
+  short: "Rp21 juta", // format ringkas untuk kalimat
+  headline: "21 Juta", // dipakai pada judul paket
+  approx: "20 jutaan", // dipakai pada teks promosi
+  note: "Harga dapat berubah. Hubungi kami untuk penawaran terbaru.",
+} as const;
+
 export const SITE = {
   name: "Alifatimah",
   fullName: "Alifatimah Islamic Wedding Organizer",
-  tagline: "Mudahnya Nikah Muda dan Kaya Berkah",
+  tagline: "Mau Nikah??? Ingat Alifatimah!",
   url: "https://woislamicbandung.com",
   instagram: "https://www.instagram.com/alifatimah.wo/",
   instagramHandle: "@alifatimah.wo",
   whatsappNumber: "6281111118886",
   whatsappDisplay: "081111118886",
   formUrl: "https://forms.gle/7WRQ7kTh9vHJdNCN9",
-  price: "Rp21.000.000",
+  price: PRICING.amount,
   pax: 100,
   showcaseSeats: 5,
   partners: ["Sakinah Hive", "Artopia Event & Venue Solution"],
@@ -16,7 +35,7 @@ export const SITE = {
 
 export const WA_MESSAGES = {
   package:
-    "Halo Alifatimah, saya tertarik dengan paket intimate wedding Rp21 juta. Saya ingin konsultasi lebih lanjut.",
+    `Halo Alifatimah, saya tertarik dengan paket intimate wedding ${PRICING.short}. Saya ingin konsultasi lebih lanjut.`,
   general:
     "Halo Alifatimah, saya ingin konsultasi mengenai paket intimate wedding dan Wedding Showcase.",
   formHelp:
@@ -63,7 +82,7 @@ export const SHOWCASE_BENEFITS = [
 ] as const;
 
 export const FAQS = [
-  { q: "Apakah harga Rp21 juta sudah termasuk venue?", a: "Ya. Paket Intimate Wedding Rp21.000.000 sudah mencakup venue eksklusif pilihan (Artopia), lengkap dengan ruang rias, sound system, serta area akad & resepsi." },
+  { q: `Apakah harga ${PRICING.short} sudah termasuk venue?`, a: `Ya. Paket Intimate Wedding ${PRICING.amount} sudah mencakup venue eksklusif pilihan (Artopia), lengkap dengan ruang rias, sound system, serta area akad & resepsi.` },
   { q: "Paket ini untuk berapa orang?", a: "Paket ini untuk kapasitas 100 pax." },
   { q: "Apakah bisa konsultasi sebelum booking?", a: "Bisa. Kamu dapat berkonsultasi lewat WhatsApp di 081111118886, atau bertemu langsung dengan tim kami melalui program Wedding Showcase." },
   { q: "Apakah bisa request konsep dekorasi?", a: "Paket sudah mencakup dekorasi sesuai rincian di bagian Dekorasi. Jika kamu punya referensi konsep, sampaikan saat konsultasi; tim kami akan menjelaskan apa saja yang dapat disesuaikan." },

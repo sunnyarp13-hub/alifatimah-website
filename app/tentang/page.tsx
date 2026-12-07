@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function TentangPage() {
   return (
     <>
-      <PageHero eyebrow="Tentang Kami" title={<>Mudahnya Nikah Muda dan <em>Kaya Berkah</em></>} />
+      <PageHero eyebrow="Tentang Kami" title={<>Mau Nikah??? <em>Ingat Alifatimah!</em></>} />
       <section className="bg-ink py-16">
         <Container className="grid items-center gap-10 md:grid-cols-[.8fr_1.2fr]">
           <Image src="/images/logo.jpg" alt="Logo Alifatimah Islamic Wedding Organizer" width={400} height={400}

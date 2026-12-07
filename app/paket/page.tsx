@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PageHero, PackageDetail, Closing } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Paket Intimate Wedding Rp21 Juta",
-  description: "Paket Intimate Wedding Islami Rp21.000.000 untuk 100 pax: venue, katering, dekorasi, busana syar’i, fotografi, MC, dan wedding organizer.",
+  title: "Paket Intimate Wedding Islami",
+  description: "Paket Intimate Wedding Islami untuk 100 pax: venue, katering, dekorasi, busana syar’i, fotografi, MC, dan wedding organizer.",
 };
 
 export default function PaketPage() {

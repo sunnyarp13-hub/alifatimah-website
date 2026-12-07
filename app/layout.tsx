@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import JsonLd from "@/components/JsonLd";
-import { SITE } from "@/lib/site";
+import { PRICING, SITE } from "@/lib/site";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     template: "%s | Alifatimah Islamic Wedding Organizer",
   },
   description:
-    "Intimate wedding Islami mulai Rp21.000.000 untuk 100 pax bersama Alifatimah Islamic Wedding Organizer. Daftar Wedding Showcase, terbatas untuk 5 pasangan.",
+    `${SITE.tagline} Intimate wedding Islami${PRICING.show ? ` mulai ${PRICING.amount}` : ""} untuk 100 pax bersama Alifatimah Islamic Wedding Organizer. Daftar Wedding Showcase, terbatas untuk 5 pasangan.`,
   openGraph: {
     title: "Alifatimah Islamic Wedding Organizer",
-    description: "Mudahnya Nikah Muda dan Kaya Berkah. Intimate wedding Islami mulai Rp21 juta.",
+    description: `${SITE.tagline} Intimate wedding Islami${PRICING.show ? ` mulai ${PRICING.short}` : ""}.`,
     type: "website",
     locale: "id_ID",
     images: [{ url: "/images/hero-poster.jpg", width: 900, height: 900 }],
