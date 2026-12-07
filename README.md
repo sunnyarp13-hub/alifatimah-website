@@ -23,5 +23,7 @@ Semua teks, harga, kontak, dan link ada di `lib/site.ts`
 
 ## Catatan
 
-- `SITE.url` di `lib/site.ts` dipakai untuk sitemap dan metadata. Ganti ke domain final saat deploy.
+- Alamat website dibaca dari variabel `NEXT_PUBLIC_SITE_URL` (mis. `https://alifatimah.id`), diisi di `.env.local`
+  atau di Environment Variables Vercel. Selama kosong, di Vercel dipakai alamat `*.vercel.app` dan baris "Website"
+  di footer dan Kontak disembunyikan. Dipakai untuk sitemap, robots, dan metadata.
 - Video showcase (±10 MB) sebaiknya dipindah ke YouTube/hosting video untuk produksi.

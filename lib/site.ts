@@ -17,11 +17,25 @@ export const PRICING = {
   note: "Harga dapat berubah. Hubungi kami untuk penawaran terbaru.",
 } as const;
 
+/**
+ * ALAMAT WEBSITE. Belum ada domain sendiri, jadi:
+ * - Isi NEXT_PUBLIC_SITE_URL (mis. https://alifatimah.id) di .env.local atau di
+ *   pengaturan Environment Variables Vercel begitu domain tersedia.
+ * - Tanpa itu, di Vercel dipakai alamat produksi *.vercel.app otomatis; di komputer lokal
+ *   dipakai http://localhost:3000.
+ * Baris "Website" di footer dan halaman Kontak hanya tampil bila domain sendiri diisi.
+ */
+const customDomain = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = customDomain ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+
 export const SITE = {
   name: "Alifatimah",
   fullName: "Alifatimah Islamic Wedding Organizer",
   tagline: "Mau Nikah??? Ingat Alifatimah!",
-  url: "https://woislamicbandung.com",
+  url: siteUrl,
+  hasDomain: Boolean(customDomain),
+  domainLabel: customDomain ? customDomain.replace(/^https?:\/\//, "") : "",
   instagram: "https://www.instagram.com/alifatimah.wo/",
   instagramHandle: "@alifatimah.wo",
   whatsappNumber: "6281111118886",

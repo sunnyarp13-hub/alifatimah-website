@@ -27,7 +27,9 @@ export default function Footer() {
         <div>
           <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[.2em] text-gold">Hubungi Kami</h2>
           <ul className="grid gap-3 text-white/80">
-            <li className="flex items-center gap-2"><Globe className="h-4 w-4 text-gold" /><a href={SITE.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold">woislamicbandung.com</a></li>
+            {SITE.hasDomain && (
+              <li className="flex items-center gap-2"><Globe className="h-4 w-4 text-gold" /><a href={SITE.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{SITE.domainLabel}</a></li>
+            )}
             <li className="flex items-center gap-2"><Instagram className="h-4 w-4 text-gold" /><a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{SITE.instagramHandle}</a></li>
             <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-gold" /><a href={waLink("general")} target="_blank" rel="noopener noreferrer" className="hover:text-gold">{SITE.whatsappDisplay}</a></li>
           </ul>

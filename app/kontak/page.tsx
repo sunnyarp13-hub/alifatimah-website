@@ -13,7 +13,7 @@ export default function KontakPage() {
   const cards = [
     { icon: MessageCircle, label: "WhatsApp", value: SITE.whatsappDisplay, href: waLink("general") },
     { icon: Instagram, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram },
-    { icon: Globe, label: "Website", value: "woislamicbandung.com", href: SITE.url },
+    ...(SITE.hasDomain ? [{ icon: Globe, label: "Website", value: SITE.domainLabel, href: SITE.url }] : []),
   ];
   return (
     <>
