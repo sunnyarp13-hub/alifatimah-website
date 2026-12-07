@@ -35,7 +35,9 @@ export const SITE = {
 
 export const WA_MESSAGES = {
   package:
-    `Halo Alifatimah, saya tertarik dengan paket intimate wedding ${PRICING.short}. Saya ingin konsultasi lebih lanjut.`,
+    PRICING.verified
+      ? `Halo Alifatimah, saya tertarik dengan paket intimate wedding ${PRICING.short}. Saya ingin konsultasi lebih lanjut.`
+      : "Halo Alifatimah, saya tertarik dengan paket intimate wedding. Mohon info harga dan detail terbarunya.",
   general:
     "Halo Alifatimah, saya ingin konsultasi mengenai paket intimate wedding dan Wedding Showcase.",
   formHelp:
@@ -82,7 +84,7 @@ export const SHOWCASE_BENEFITS = [
 ] as const;
 
 export const FAQS = [
-  { q: `Apakah harga ${PRICING.short} sudah termasuk venue?`, a: `Ya. Paket Intimate Wedding ${PRICING.amount} sudah mencakup venue eksklusif pilihan (Artopia), lengkap dengan ruang rias, sound system, serta area akad & resepsi.` },
+  { q: `Apakah harga ${PRICING.short} sudah termasuk venue?`, a: `Ya. Paket Intimate Wedding ${PRICING.amount} sudah mencakup venue eksklusif pilihan (Artopia), lengkap dengan ruang rias, sound system, serta area akad & resepsi.${PRICING.verified ? "" : ` ${PRICING.note}`}` },
   { q: "Paket ini untuk berapa orang?", a: "Paket ini untuk kapasitas 100 pax." },
   { q: "Apakah bisa konsultasi sebelum booking?", a: "Bisa. Kamu dapat berkonsultasi lewat WhatsApp di 081111118886, atau bertemu langsung dengan tim kami melalui program Wedding Showcase." },
   { q: "Apakah bisa request konsep dekorasi?", a: "Paket sudah mencakup dekorasi sesuai rincian di bagian Dekorasi. Jika kamu punya referensi konsep, sampaikan saat konsultasi; tim kami akan menjelaskan apa saja yang dapat disesuaikan." },

@@ -6,7 +6,7 @@ import { NAV, SITE, waLink } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gold/20 bg-night">
+    <footer className="border-t border-gold/20 bg-night pb-20 md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
         <div>
           <Link href="/" className="flex items-center gap-3">

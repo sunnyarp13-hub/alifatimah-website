@@ -48,14 +48,14 @@ export function Button({ href, children, variant = "gold", size = "md", external
 }
 
 export function SectionHead({
-  eyebrow, title, text, light,
-}: { eyebrow: string; title: ReactNode; text?: string; light?: boolean }) {
+  eyebrow, title, text, light, as: Tag = "h2",
+}: { eyebrow: string; title: ReactNode; text?: string; light?: boolean; as?: "h1" | "h2" }) {
   return (
     <div className="mx-auto mb-12 max-w-3xl text-center">
       <span className={`mb-4 inline-block text-xs font-semibold uppercase tracking-[.2em] ${light ? "text-violet" : "text-gold"}`}>
         {eyebrow}
       </span>
-      <h2 className={`text-4xl sm:text-5xl ${light ? "text-deep" : "text-white"}`}>{title}</h2>
+      <Tag className={`text-4xl sm:text-5xl ${light ? "text-deep" : "text-white"}`}>{title}</Tag>
       {text && <p className={`mt-5 text-lg leading-relaxed ${light ? "text-muted" : "text-lav/80"}`}>{text}</p>}
     </div>
   );

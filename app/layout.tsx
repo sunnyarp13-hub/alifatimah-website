@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     template: "%s | Alifatimah Islamic Wedding Organizer",
   },
   description:
-    `${SITE.tagline} Intimate wedding Islami${PRICING.show ? ` mulai ${PRICING.amount}` : ""} untuk 100 pax bersama Alifatimah Islamic Wedding Organizer. Daftar Wedding Showcase, terbatas untuk 5 pasangan.`,
+    `${SITE.tagline} Intimate wedding Islami${PRICING.show && PRICING.verified ? ` mulai ${PRICING.amount}` : ""} untuk 100 pax bersama Alifatimah Islamic Wedding Organizer. Daftar Wedding Showcase, terbatas untuk 5 pasangan.`,
   openGraph: {
     title: "Alifatimah Islamic Wedding Organizer",
-    description: `${SITE.tagline} Intimate wedding Islami${PRICING.show ? ` mulai ${PRICING.short}` : ""}.`,
+    description: `${SITE.tagline} Intimate wedding Islami${PRICING.show && PRICING.verified ? ` mulai ${PRICING.short}` : ""}.`,
     type: "website",
     locale: "id_ID",
     images: [{ url: "/images/hero-poster.jpg", width: 900, height: 900 }],
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd />
         <Header />
-        <main className="pb-20 md:pb-0">{children}</main>
+        <main>{children}</main>
         <Footer />
         <StickyCTA />
       </body>

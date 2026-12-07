@@ -86,9 +86,9 @@ export function Hero() {
         {/* Poster hanya ditampilkan bila belum ada foto sinematik */}
         {!hasPhoto && (
           <FadeUp delay={0.3} className="relative mx-auto w-full max-w-sm pb-4 lg:max-w-md">
-            <div className="overflow-hidden rounded-t-[999px] rounded-b-3xl border border-gold/50 p-2 shadow-[0_30px_80px_-20px_rgba(138,31,181,.55)]">
+            <div className="overflow-hidden rounded-t-[8.5rem] rounded-b-3xl border border-gold/50 p-2 shadow-[0_30px_80px_-20px_rgba(138,31,181,.55)]">
               <Image src="/images/hero-poster.jpg" alt="Kang Ali dan Teh Fatimah, Intimate Wedding Alifatimah"
-                width={900} height={900} priority className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-2xl object-cover" />
+                width={900} height={900} priority className="aspect-square w-full rounded-t-[8rem] rounded-b-2xl object-cover" />
             </div>
             <div className="absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-gold px-5 py-2 text-sm font-semibold text-ink shadow-xl">
               <Star className="h-4 w-4" /> Intimate Wedding • {SITE.pax} pax

@@ -8,7 +8,7 @@ import {
 } from "@/lib/site";
 
 const MARQUEE = [
-  SITE.tagline, ...(PRICING.show ? [`Intimate Wedding mulai ${PRICING.short}`] : []), "Paket untuk 100 pax",
+  SITE.tagline, ...(PRICING.show && PRICING.verified ? [`Intimate Wedding mulai ${PRICING.short}`] : []), "Paket untuk 100 pax",
   "Venue eksklusif di Artopia", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
 ];
 
@@ -102,12 +102,12 @@ export function PackageDetail({ cta = true }: { cta?: boolean }) {
   );
 }
 
-export function ShowcaseSection({ withVideo = true }: { withVideo?: boolean }) {
+export function ShowcaseSection({ withVideo = true, asH1 = false }: { withVideo?: boolean; asH1?: boolean }) {
   return (
     <section className="star-pattern bg-gradient-to-br from-deep via-plum to-night py-20 sm:py-28">
       <Container>
         <Reveal>
-          <SectionHead eyebrow="Alifatimah Wedding Showcase"
+          <SectionHead as={asH1 ? "h1" : "h2"} eyebrow="Alifatimah Wedding Showcase"
             title={<>Jangan Hanya Membayangkan Pernikahan Impianmu. <em>Datang dan Rasakan Langsung!</em></>}
             text="Kami mengundang calon pengantin untuk mengenal lebih dekat konsep intimate wedding Alifatimah, melihat inspirasi dekorasi, mengenal fasilitas venue, dan berkonsultasi langsung dengan tim wedding organizer kami." />
         </Reveal>

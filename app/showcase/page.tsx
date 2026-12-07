@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function ShowcasePage() {
   return (
     <>
-      <ShowcaseSection />
+      <ShowcaseSection asH1 />
       <Closing />
     </>
   );
