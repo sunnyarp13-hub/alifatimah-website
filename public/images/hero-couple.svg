@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800" role="img" aria-label="Ilustrasi pasangan pengantin muslim di depan mihrab dan siluet masjid">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1a52"/><stop offset=".55" stop-color="#351039"/><stop offset="1" stop-color="#210B27"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#E9DCEF" stop-opacity=".55"/><stop offset=".5" stop-color="#9a5aa8" stop-opacity=".25"/><stop offset="1" stop-color="#351039" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0CD82"/><stop offset=".5" stop-color="#D6A84F"/><stop offset="1" stop-color="#A67A25"/></linearGradient>
+    <linearGradient id="gown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9DCEF"/></linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7F0E4"/><stop offset=".5" stop-color="#FFFAF0"/><stop offset="1" stop-color="#E6DAC6"/></linearGradient>
+    <pattern id="star" width="88" height="88" patternUnits="userSpaceOnUse"><g fill="none" stroke="#D6A84F" stroke-width="1"><path d="M44 8l8 24 24 12-24 12-8 24-8-24-24-12 24-12z"/><rect x="26" y="26" width="36" height="36" transform="rotate(45 44 44)"/></g></pattern>
+    <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#D6A84F"/></radialGradient>
+  </defs>
+
+  <rect width="640" height="800" fill="url(#bg)"/>
+  <rect width="640" height="800" fill="url(#star)" opacity=".07"/>
+  <rect width="640" height="800" fill="url(#glow)"/>
+
+  <!-- mihrab -->
+  <path d="M96 780V340Q96 110 320 110Q544 110 544 340V780" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".85"/>
+  <path d="M120 780V344Q120 138 320 138Q520 138 520 344V780" fill="none" stroke="#D6A84F" stroke-width="1" opacity=".45"/>
+
+  <!-- bulan sabit dan bintang -->
+  <path d="M322 168a42 42 0 1 0 40 58a33 33 0 1 1-40-58z" fill="url(#gold)"/>
+  <g fill="#F0CD82"><path d="M386 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path d="M262 206l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/><path d="M432 232l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" opacity=".7"/></g>
+
+  <!-- lentera -->
+  <g>
+    <line x1="170" y1="0" x2="170" y2="150" stroke="#D6A84F" stroke-width="2"/>
+    <circle cx="170" cy="152" r="6" fill="none" stroke="#D6A84F" stroke-width="2"/>
+    <path d="M154 166h32l-4 10h-24z" fill="url(#gold)"/>
+    <path d="M152 178h36l6 22q0 34-24 46q-24-12-24-46z" fill="url(#lamp)" stroke="#D6A84F" stroke-width="2"/>
+    <path d="M170 178v68M156 200h28" stroke="#A67A25" stroke-width="1.5" opacity=".6"/>
+    <path d="M160 246h20l-4 10h-12z" fill="url(#gold)"/>
+  </g>
+  <g>
+    <line x1="472" y1="0" x2="472" y2="110" stroke="#D6A84F" stroke-width="2"/>
+    <circle cx="472" cy="112" r="6" fill="none" stroke="#D6A84F" stroke-width="2"/>
+    <path d="M456 126h32l-4 10h-24z" fill="url(#gold)"/>
+    <path d="M454 138h36l6 22q0 34-24 46q-24-12-24-46z" fill="url(#lamp)" stroke="#D6A84F" stroke-width="2"/>
+    <path d="M472 138v68M458 160h28" stroke="#A67A25" stroke-width="1.5" opacity=".6"/>
+    <path d="M462 206h20l-4 10h-12z" fill="url(#gold)"/>
+  </g>
+
+  <!-- siluet masjid -->
+  <g fill="#1a0820" opacity=".92">
+    <rect x="40" y="640" width="560" height="90"/>
+    <path d="M200 640Q200 540 320 540Q440 540 440 640z"/>
+    <rect x="316" y="500" width="8" height="40"/><circle cx="320" cy="494" r="7"/>
+    <path d="M110 520l14-34 14 34v120h-28z"/><circle cx="124" cy="478" r="5"/>
+    <path d="M502 520l14-34 14 34v120h-28z"/><circle cx="516" cy="478" r="5"/>
+    <path d="M60 640Q60 596 100 596Q140 596 140 640z"/>
+    <path d="M500 640Q500 596 540 596Q580 596 580 640z"/>
+  </g>
+  <g fill="#D6A84F" opacity=".55"><rect x="316" y="600" width="8" height="40" rx="4"/><rect x="238" y="610" width="8" height="30" rx="4"/><rect x="394" y="610" width="8" height="30" rx="4"/></g>
+
+  <!-- lantai -->
+  <rect y="700" width="640" height="100" fill="#150619"/>
+  <rect y="700" width="640" height="3" fill="url(#gold)" opacity=".8"/>
+  <ellipse cx="330" cy="716" rx="230" ry="12" fill="#000" opacity=".35"/>
+
+  <!-- pengantin pria -->
+  <g>
+    <path d="M178 566L192 420 214 436 202 574z" fill="#E6DAC6"/>
+    <path d="M302 566L288 420 266 436 278 574z" fill="#E6DAC6"/>
+    <path d="M194 414Q240 398 286 414L298 560L308 706H172L182 560z" fill="url(#coat)"/>
+    <path d="M240 420v286" stroke="url(#gold)" stroke-width="2"/>
+    <g fill="url(#gold)"><circle cx="240" cy="450" r="3.5"/><circle cx="240" cy="480" r="3.5"/><circle cx="240" cy="510" r="3.5"/><circle cx="240" cy="540" r="3.5"/></g>
+    <path d="M214 414l26 40 26-40" fill="none" stroke="#D6A84F" stroke-width="2.5"/>
+    <path d="M178 700h125" stroke="url(#gold)" stroke-width="3" opacity=".7"/>
+    <rect x="229" y="384" width="22" height="26" rx="8" fill="#D9A97F"/>
+    <ellipse cx="240" cy="352" rx="33" ry="40" fill="#E3B48A"/>
+    <path d="M205 340Q205 292 240 292Q275 292 275 340Q240 324 205 340z" fill="#1b1020"/>
+    <path d="M205 337Q240 321 275 337" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M208 358Q212 392 240 396Q268 392 272 358Q262 382 240 384Q218 382 208 358z" fill="#24151c" opacity=".85"/>
+    <circle cx="186" cy="574" r="11" fill="#E3B48A"/><circle cx="294" cy="574" r="11" fill="#E3B48A"/>
+    <ellipse cx="212" cy="708" rx="22" ry="7" fill="#150a1a"/><ellipse cx="268" cy="708" rx="22" ry="7" fill="#150a1a"/>
+  </g>
+
+  <!-- pengantin wanita -->
+  <g>
+    <path d="M374 436Q420 420 466 436L472 540L536 706H304L368 540z" fill="url(#gown)"/>
+    <path d="M368 540Q420 566 472 540" fill="none" stroke="#c9a8d8" stroke-width="1.5" opacity=".7"/>
+    <path d="M316 700Q420 722 524 700" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M330 676Q420 696 510 676" fill="none" stroke="#D6A84F" stroke-width="1.2" opacity=".6"/>
+    <path d="M420 286C380 286 372 330 374 376C376 414 360 436 352 484L488 484C480 436 464 414 466 376C468 330 460 286 420 286z" fill="#F3E8F7"/>
+    <path d="M420 286C380 286 372 330 374 376C376 414 360 436 352 484L400 484C396 430 390 380 394 340C396 316 406 296 420 286z" fill="#E4D2EC" opacity=".6"/>
+    <ellipse cx="420" cy="354" rx="26" ry="33" fill="#E8BE98"/>
+    <path d="M392 334Q420 306 448 334Q448 322 420 316Q392 322 392 334z" fill="#F3E8F7"/>
+    <path d="M386 330Q420 296 454 330" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M368 440L360 556Q392 588 418 574L408 540z" fill="#EADCF0"/>
+    <path d="M472 440L480 556Q448 588 422 574L432 540z" fill="#EADCF0"/>
+    <!-- buket -->
+    <g>
+      <path d="M404 584l16 40 16-40z" fill="#7aa36a"/>
+      <circle cx="420" cy="566" r="26" fill="#8a1fb5" opacity=".9"/>
+      <circle cx="402" cy="562" r="14" fill="#FFFFFF"/><circle cx="438" cy="562" r="14" fill="#E9DCEF"/>
+      <circle cx="420" cy="548" r="13" fill="#D6A84F"/><circle cx="420" cy="576" r="13" fill="#FFFFFF"/>
+      <circle cx="411" cy="566" r="5" fill="#D6A84F"/><circle cx="430" cy="558" r="5" fill="#8a1fb5"/>
+    </g>
+    <circle cx="396" cy="574" r="9" fill="#E8BE98"/><circle cx="444" cy="574" r="9" fill="#E8BE98"/>
+  </g>
+
+  <!-- kilau emas halus -->
+  <g fill="#F0CD82" opacity=".7"><circle cx="150" cy="420" r="2.5"/><circle cx="500" cy="380" r="2"/><circle cx="130" cy="560" r="2"/><circle cx="520" cy="520" r="2.5"/><circle cx="560" cy="300" r="2"/></g>
+</svg>

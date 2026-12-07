@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0d0610;
+  --color-night: #170a1c;
+  --color-deep: #351039;
+  --color-plum: #4a1a52;
+  --color-violet: #8a1fb5;
+  --color-lav: #e9dcef;
+  --color-gold: #d6a84f;
+  --color-gold-d: #8a6218;
+  --color-muted: #6c5873;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+h1 em, h2 em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.on-light h2 em {
+  color: var(--color-violet);
+}
+
+.star-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23D6A84F' stroke-opacity='.09'%3E%3Cpath d='M44 8l8 24 24 12-24 12-8 24-8-24-24-12 24-12z'/%3E%3Crect x='26' y='26' width='36' height='36' transform='rotate(45 44 44)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #f0cd82, #d6a84f 50%, #a67a25);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none !important; }
+}
