@@ -19,8 +19,8 @@ export function Countdown({ start }: { start: Date }) {
   );
 }
 
-export function CalendarButtons({ title, start, place }: { title: string; start: Date; place: string }) {
-  const event = { title, start, place, url: location.href };
+export function CalendarButtons({ title, start, end, place }: { title: string; start: Date; end: Date; place: string }) {
+  const event = { title, start, end, place, url: location.href };
   function download() {
     const url = URL.createObjectURL(new Blob([ics(event)], { type: "text/calendar" }));
     const a = document.createElement("a");

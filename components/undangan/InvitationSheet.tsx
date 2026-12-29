@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import type { SceneConfig } from "@/lib/scene/config";
 import { formatDate } from "@/lib/scene/renderer";
-import { eventStart } from "@/lib/undangan/calendar";
+import { eventEnd, eventStart } from "@/lib/undangan/calendar";
 import { MAX_PHOTOS, SLOT, type Details } from "@/lib/undangan/details";
 import { shows, visible } from "@/lib/undangan/sections";
 import { copy } from "./client";
@@ -94,7 +94,7 @@ export default function InvitationSheet({ design, details: saved, photos, rsvp, 
               {a.place && <p className="font-serif text-2xl">{a.place}</p>}
               {a.address && <p className="text-sm text-muted">{a.address}</p>}
               {a.maps && <a className={`${button} text-deep`} href={a.maps} target="_blank" rel="noopener noreferrer">Buka peta</a>}
-              {start && <CalendarButtons title={`${a.name || "Pernikahan"} ${names}`} start={start} place={[a.place, a.address].filter(Boolean).join(", ")} />}
+              {start && <CalendarButtons title={`${a.name || "Pernikahan"} ${names}`} start={start} end={eventEnd(start, a.time)} place={[a.place, a.address].filter(Boolean).join(", ")} />}
             </div>
           );
         })}
