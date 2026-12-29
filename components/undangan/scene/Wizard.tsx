@@ -11,6 +11,7 @@ import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, wh
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
 import StickerStudio from "../StickerStudio";
+import { useQuiet } from "../quiet";
 import LookPicker from "../LookPicker";
 import { lookFonts } from "../fonts";
 import { lookOf, lookVars } from "@/lib/undangan/looks";
@@ -21,6 +22,13 @@ import { field, primary, secondary } from "./ui";
 
 const STEPS = ["Mempelai", "Cerita & foto", "Acara", "Terbitkan"] as const;
 const AR_RUM = "“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.” (QS. Ar-Rum: 21)";
+
+/** Pemutar contoh lagu; ikut diam bila aplikasi ditinggalkan. */
+function SongPreview({ src }: { src: string }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  useQuiet(audio);
+  return <audio ref={audio} controls src={src} className="w-full" />;
+}
 
 /** Form untuk HP: semua isian opsional kecuali nama panggilan, lalu terbitkan. */
 export default function Wizard() {
@@ -247,7 +255,7 @@ export default function Wizard() {
                   {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 5 menit)"}
                   <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
                 </label>
-                {details.music === "upload" && (song ? <audio controls src={song.url} className="w-full" /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
+                {details.music === "upload" && (song ? <SongPreview src={song.url} /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
                 {details.music === "upload" && <button type="button" className="min-h-11 text-sm underline" onClick={() => event({ music: "" })}>Tanpa lagu</button>}
               </Card>
             </>

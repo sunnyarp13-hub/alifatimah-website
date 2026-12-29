@@ -7,6 +7,7 @@ import { lookOf, lookVars } from "@/lib/undangan/looks";
 import { lookFonts } from "./fonts";
 import GuestForm, { type Wish } from "./GuestForm";
 import InvitationSheet from "./InvitationSheet";
+import { useQuiet } from "./quiet";
 import { toPhotos, type ServerPhoto } from "./photos";
 import { PhotoCover } from "./PhotoTheme";
 import Qr, { checkInUrl } from "./Qr";
@@ -23,10 +24,10 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   const audio = useRef<HTMLAudioElement>(null);
   const [sound, setSound] = useState(false);
   const uploaded = details.music === "upload";
+  useQuiet(audio);
 
   // Dipanggil dari ketukan tamu: browser hanya mengizinkan suara setelah ada interaksi.
   function toggle(on: boolean) {
-    setSound(on);
     if (on) audio.current?.play().catch(() => setSound(false));
     else audio.current?.pause();
   }
@@ -54,7 +55,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
 
   return (
     <div className={lookFonts} style={lookVars(look)}>
-      {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="none" />}
+      {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="none" onPlay={() => setSound(true)} onPause={() => setSound(false)} />}
       {!opened ? (
         <div className="fixed inset-0 z-[60] bg-ink">
           <div className="mx-auto h-full max-w-md"><PhotoCover names={design} title={details.title} to={to} photo={pictures[SLOT.cover]} look={look} stickers={details.stickers} live onOpen={() => { setOpened(true); toggle(true); scrollTo(0, 0); }} /></div>
