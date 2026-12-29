@@ -306,8 +306,12 @@ export default function Wizard() {
               <button type="button" className={primary} disabled={busy || !checked} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Terbitkan perubahan" : "Terbitkan undangan"}</button>
               {!owned && <button type="button" className="text-sm underline" disabled={busy || !code.trim()} onClick={() => confirm("Terbitkan tautan kelola baru? Tautan kelola yang lama tidak berlaku lagi.") && recover()}>Sudah pernah membuat? Pulihkan tautan kelola</button>}
               {owned && <button type="button" className="text-sm underline" onClick={() => { if (!confirm("Lepas undangan ini dari perangkat? Simpan dulu tautan kelolanya.")) return; localStorage.removeItem(OWNED); setOwned(null); setSaved(false); }}>Pakai kode lain (undangan baru)</button>}
-              <Card title="Buku Tamu (aktif, gratis)" hint="Impor Excel atau CSV. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
-                {owned ? <a className={secondary} href={manageUrl}>Impor daftar tamu →</a> : <p className="text-sm text-muted">Tersedia setelah undangan diterbitkan.</p>}
+              <Card title="Buku Tamu (aktif, gratis)" hint="Unduh template, isi nama tamu, lalu impor. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
+                <div className="grid grid-cols-2 gap-2">
+                  <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
+                  {owned && <a className={`${primary} inline-flex items-center justify-center text-center`} href={manageUrl}>Impor daftar tamu →</a>}
+                </div>
+                {!owned && <p className="text-sm text-muted">Impor tersedia setelah undangan diterbitkan. Template sudah bisa diunduh dan diisi sekarang.</p>}
               </Card>
               {owned && !busy && (
                 <div className="grid gap-3 rounded-2xl border border-violet bg-white p-4">
