@@ -4,7 +4,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 /** Rumus ditandai terpisah: nama tamu yang diawali "=" tetap dibaca sebagai teks. */
 type Value = string | number | { f: string };
 
-export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; link: string };
+export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; link: string; side: string; category: string; address: string };
 
 /** Tanpa `filled`: template kosong. Dengan `filled`: daftar tamu berisi link jadi yang bisa diklik. */
 export function guestTemplate(filled: Filled[] = []) {
@@ -22,16 +22,16 @@ export function guestTemplate(filled: Filled[] = []) {
   const sheet = (body: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${body}</worksheet>`;
 
   const head = ["No", "Nama Tamu", "Pihak", "Kategori", "Jumlah Undangan (orang)", "No. HP / WhatsApp", "Alamat", "Status Undangan", "Konfirmasi RSVP", "Jumlah Hadir (orang)", "Link Undangan"];
-  const FIRST = 6, LAST = 505;
+  const FIRST = 6, LAST = Math.max(505, FIRST - 1 + filled.length);
   // Kolom F (nomor HP) berformat teks supaya angka 0 di depan tidak hilang.
   const bodyStyle = (i: number) => (i === 5 ? 4 : 3);
   let rows = row(1, ["DAFTAR TAMU UNDANGAN PERNIKAHAN"], 1, 24)
-    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar), lalu isi No. HP / WhatsApp. " + (filled.length ? "Link Undangan sudah jadi: klik untuk mengecek, atau salin dan kirim ke tamunya. Menambah tamu: tulis di baris kosong, impor lagi, lalu unduh ulang." : "Kolom Link Undangan biarkan kosong. Setelah diisi, simpan, impor di Buku Tamu, lalu tekan \"Unduh Excel berisi link\". Baris 5 hanya contoh.")], 6, 34)
+    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar), lalu isi No. HP / WhatsApp. " + (filled.length ? "Link Undangan sudah jadi: klik untuk mengecek, atau salin dan kirim ke tamunya. Menambah tamu: tulis di baris kosong, impor lagi, lalu unduh ulang." : "Kolom Link Undangan biarkan kosong. Setelah diisi, simpan, lalu impor di Buku Tamu: Excel yang sama dengan link terisi akan terunduh. Baris 5 hanya contoh.")], 6, 34)
     + row(4, head, 2, 32)
     + row(5, ["Contoh", "Bapak Budi Santoso & Keluarga", "Mempelai Pria", "Keluarga", 2, "081234567890", "Bandung", "Belum Dikirim", "Belum Konfirmasi", "", ""], 5);
   for (let r = FIRST; r <= LAST; r++) {
     const g = filled[r - FIRST];
-    rows += row(r, [r - FIRST + 1, g?.name ?? "", "", g?.vip ? "VIP" : "", g?.pax || "", g?.phone ?? "", "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.link ?? ""], g ? (i) => (i === 10 ? 7 : bodyStyle(i)) : bodyStyle);
+    rows += row(r, [r - FIRST + 1, g?.name ?? "", g?.side ?? "", g?.category || (g?.vip ? "VIP" : ""), g?.pax || "", g?.phone ?? "", g?.address ?? "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.link ?? ""], g ? (i) => (i === 10 ? 7 : bodyStyle(i)) : bodyStyle);
   }
   const links = filled.map((_, i) => `<hyperlink ref="K${FIRST + i}" r:id="rId${i + 1}"/>`).join("");
   const list = (c: string, values: string) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${c}5:${c}${LAST}"><formula1>"${values}"</formula1></dataValidation>`;

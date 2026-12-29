@@ -29,6 +29,9 @@ export async function copy(text: string) {
   catch { window.prompt("Salin tautan ini:", text); return false; }
 }
 
+export const guestLink = (guestUrl: string, name: string) => `${guestUrl}?to=${encodeURIComponent(name)}`;
+export const inviteText = (name: string, title: string, url: string) => `Assalamu'alaikum ${name},\n\nDengan memohon rahmat Allah, kami mengundang Anda ke pernikahan ${title}:\n${url}`;
+
 /** Nomor Indonesia (08…, +62…) ke format wa.me; kosong berarti pengguna memilih kontak sendiri. */
 export function whatsapp(text: string, phone = "") {
   const digits = phone.replace(/\D/g, "").replace(/^0/, "62").replace(/^8/, "628");

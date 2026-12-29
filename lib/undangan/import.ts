@@ -63,8 +63,11 @@ async function parseExcel(buffer: ArrayBuffer): Promise<string[][]> {
   });
 }
 
+/** Kolom tambahan di spreadsheet klien: tidak disimpan, hanya dikembalikan ke Excel berisi link. */
+export type Extras = { side: string; category: string; address: string };
+
 /** Kenali kolom nama dan nomor WA, dengan atau tanpa baris judul. */
-export function toInvitees(rows: string[][]): Invitee[] {
+export function toInvitees(rows: string[][]): (Invitee & Extras)[] {
   const filled = rows.filter((r) => r.some((v) => v.trim()));
   if (!filled.length) return [];
   // Template boleh punya judul dan petunjuk di atas baris nama kolom.
@@ -76,6 +79,9 @@ export function toInvitees(rows: string[][]): Invitee[] {
   const vip = head.findIndex((v) => /(vip|kategori)/.test(v));
   const table = head.findIndex((v) => /(meja|table)/.test(v));
   let pax = head.findIndex((v) => /(jumlah|orang|pax)/.test(v));
+  const side = head.findIndex((v) => /pihak/.test(v));
+  const category = head.findIndex((v) => /kategori/.test(v));
+  const address = head.findIndex((v) => /alamat/.test(v));
   const hasHead = name >= 0;
   if (!hasHead) {
     // Kolom pertama berisi nomor urut: nama ada di kolom kedua.
@@ -87,11 +93,11 @@ export function toInvitees(rows: string[][]): Invitee[] {
   return filled.slice(hasHead ? start + 1 : 0).filter((r) => r[0]?.trim().toLowerCase() !== "contoh").map((r) => {
     let number = (r[phone] ?? "").trim();
     if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
-    return { name: (r[name] ?? "").trim().replace(/ {2,}/g, " "), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "" };
+    return { name: (r[name] ?? "").trim().replace(/ {2,}/g, " "), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "", side: hasHead ? (r[side] ?? "").trim() : "", category: hasHead ? (r[category] ?? "").trim() : "", address: hasHead ? (r[address] ?? "").trim() : "" };
   }).filter((g) => g.name);
 }
 
-export async function readGuestFile(file: File): Promise<Invitee[]> {
+export async function readGuestFile(file: File): Promise<(Invitee & Extras)[]> {
   if (file.size > 3_000_000) throw new Error("File terlalu besar (maksimal 3 MB).");
   if (/\.xls$/i.test(file.name)) throw new Error("Format .xls lama belum didukung. Simpan sebagai .xlsx atau .csv.");
   return toInvitees(/\.xlsx$/i.test(file.name) ? await parseExcel(await file.arrayBuffer()) : parseText(await file.text()));

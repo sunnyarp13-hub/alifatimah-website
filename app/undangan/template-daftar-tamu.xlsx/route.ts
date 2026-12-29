@@ -11,7 +11,7 @@ export const GET = () => file([], "template-daftar-tamu.xlsx");
 /** Daftar dari pengirim menjadi Excel berisi link. Tidak membaca atau menyimpan data apa pun. */
 export async function POST(request: Request) {
   const body = await request.text();
-  if (body.length > 300_000) return new Response("Daftar terlalu besar.", { status: 413 });
+  if (body.length > 600_000) return new Response("Daftar terlalu besar.", { status: 413 });
   let data: { slug?: unknown; guests?: unknown };
   try { data = JSON.parse(body) ?? {}; } catch { return new Response("Data tidak terbaca.", { status: 400 }); }
   const slug = String(data.slug ?? "");
@@ -19,9 +19,9 @@ export async function POST(request: Request) {
   // Karakter kendali membuat file Excel rusak.
   const text = (v: unknown, max: number) => String(v ?? "").replace(/[\u0000-\u001f\ufffe\uffff]/g, " ").slice(0, max);
   const base = `${new URL(request.url).origin}/undangan/${slug}`;
-  const filled = data.guests.slice(0, 500).map((g): Filled => {
+  const filled = data.guests.slice(0, 1000).map((g): Filled => {
     const name = text(g?.name, 60).toWellFormed();
-    return { name, phone: text(g?.phone, 20), pax: Number(g?.pax) || 0, vip: g?.vip === true, sent: g?.sent === true, reply: text(g?.reply, 20), count: Number(g?.count) || "", link: `${base}?to=${encodeURIComponent(name)}` };
+    return { name, phone: text(g?.phone, 20), pax: Number(g?.pax) || 0, vip: g?.vip === true, sent: g?.sent === true, reply: text(g?.reply, 20), count: Number(g?.count) || "", link: `${base}?to=${encodeURIComponent(name)}`, side: text(g?.side, 40), category: text(g?.category, 40), address: text(g?.address, 120) };
   });
   return file(filled, `daftar-tamu-${slug}.xlsx`);
 }

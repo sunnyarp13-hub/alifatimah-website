@@ -10,4 +10,5 @@ export const Admin = dynamic(() => import("./Admin"), { ssr: false, loading });
 export const CheckIn = dynamic(() => import("./CheckIn"), { ssr: false, loading });
 export const Greeting = dynamic(() => import("./Greeting"), { ssr: false, loading });
 export const AdminPhotos = dynamic(() => import("./AdminPhotos"), { ssr: false, loading });
+export const SendList = dynamic(() => import("./SendList"), { ssr: false, loading });
 export const Manage = dynamic(() => import("./Manage"), { ssr: false, loading });

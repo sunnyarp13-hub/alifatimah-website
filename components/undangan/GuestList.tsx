@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly } from "@/lib/undangan/details";
-import { parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
-import { copy, whatsapp } from "./client";
+import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
+import { copy, guestLink, inviteText, whatsapp } from "./client";
 import Qr, { checkInUrl } from "./Qr";
 import QrSheet from "./QrSheet";
 import { chip, field, primary, secondary } from "./scene/ui";
@@ -20,9 +20,11 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
   const [qr, setQr] = useState("");
   const [editing, setEditing] = useState("");
   const [sheet, setSheet] = useState(false);
+  // Pihak, kategori, dan alamat dari file yang diimpor, supaya tidak hilang di Excel berisi link.
+  const extras = useRef(new Map<string, Extras>());
 
-  const link = (g: Invitee) => `${guestUrl}?to=${encodeURIComponent(g.name)}`;
-  const invite = (g: Invitee) => `Assalamu'alaikum ${g.name},\n\nDengan memohon rahmat Allah, kami mengundang Anda ke pernikahan ${title}:\n${link(g)}`;
+  const link = (g: Invitee) => guestLink(guestUrl, g.name);
+  const invite = (g: Invitee) => inviteText(g.name, title, link(g));
   // Cocokkan dengan buku tamu lewat nama (nama di tautan terisi otomatis di formulir).
   const replies = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g.attendance]));
   const shown = list.filter((g) => (!unsent || !g.sent) && g.name.toLowerCase().includes(search.toLowerCase()));
@@ -43,7 +45,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     } finally { setBusy(false); }
   }
 
-  function add(found: Invitee[]) {
+  async function add(found: Invitee[]) {
     if (!found.length) return setMessage("Tidak ada nama yang terbaca. Pastikan ada kolom Nama.");
     const known = new Map(list.map((g) => [g.name.toLowerCase(), g]));
     // Nama yang sudah ada hanya diperbarui nomornya; tautan dan status kirim tetap.
@@ -53,12 +55,32 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     }
     const all = [...known.values()];
     const added = Math.min(all.length, MAX_INVITEES) - list.length;
-    return save(all.slice(0, MAX_INVITEES), `${added} tamu baru ditambahkan. Total ${Math.min(all.length, MAX_INVITEES)} tautan.${all.length > MAX_INVITEES ? ` Batas ${MAX_INVITEES} tamu.` : ""}`);
+    const next = all.slice(0, MAX_INVITEES);
+    return (await save(next, `${added} tamu baru ditambahkan. Total ${Math.min(all.length, MAX_INVITEES)} tautan.${all.length > MAX_INVITEES ? ` Batas ${MAX_INVITEES} tamu.` : ""}`)) && next;
   }
 
   async function importFile(file: File | undefined) {
     if (!file) return;
-    try { await add(await readGuestFile(file)); }
+    try {
+      const found = await readGuestFile(file);
+      // Sering terjadi: nama sudah diketik di Excel, tetapi filenya belum disimpan.
+      if (!found.length) return setMessage("Tidak ada nama tamu di file itu. Kalau baru diisi di Excel, simpan dulu (Ctrl+S), lalu pilih filenya lagi.");
+      // Kunci nama harus sama dengan nama yang tersimpan.
+      const order: string[] = [];
+      for (const g of found) {
+        const [saved] = sanitizeInvitees([g]);
+        if (!saved) continue;
+        const key = saved.name.toLowerCase();
+        order.push(key);
+        extras.current.set(key, { side: g.side, category: g.category, address: g.address });
+      }
+      const next = await add(found);
+      if (!next) return;
+      // Excel langsung dikembalikan dengan link terisi, urutan baris mengikuti file klien.
+      const at = (g: Invitee) => { const i = order.indexOf(g.name.toLowerCase()); return i < 0 ? order.length : i; };
+      const base = file.name.replace(/\.[^.]+$/, "").replace(/ \(berisi link\)( \(\d+\))?$/, "");
+      await downloadLinks([...next].sort((a, b) => at(a) - at(b)), `${base} (berisi link).xlsx`);
+    }
     catch (e) { setMessage((e as Error).message); }
   }
   const change = (name: string, patch: Partial<Invitee>) => save(list.map((g) => (g.name === name ? { ...g, ...patch } : g)));
@@ -70,21 +92,21 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     if (await copy(rows.map((r) => r.map(cell).join("\t")).join("\n"))) setMessage(`${list.length} nama dan tautan disalin. Tempel di spreadsheet.`);
   }
   /** Excel dengan susunan template, linknya sudah jadi dan bisa diklik. */
-  async function downloadLinks() {
+  async function downloadLinks(guestList = list, fileName = `daftar-tamu-${slug}.xlsx`) {
     setBusy(true); setMessage("");
     try {
       const answers = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g]));
-      const rows = list.map((g) => {
+      const rows = guestList.map((g) => {
         const a = answers.get(g.name.toLowerCase());
-        return { ...g, reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Belum Konfirmasi", count: a?.attendance === "hadir" ? a.count : "" };
+        return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Belum Konfirmasi", count: a?.attendance === "hadir" ? a.count : "" };
       });
       const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, guests: rows }) });
       if (!res.ok) throw new Error();
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
-      a.href = url; a.download = `daftar-tamu-${slug}.xlsx`; a.click();
+      a.href = url; a.download = fileName; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      setMessage(`Excel berisi ${list.length} link sudah diunduh.`);
+      setMessage(`Excel berisi ${guestList.length} link sudah diunduh: ${fileName}`);
     } catch { setMessage("Gagal membuat file. Coba lagi."); }
     finally { setBusy(false); }
   }
@@ -94,7 +116,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
         <h2 className="text-2xl">Buku Tamu <span className="rounded-full bg-gold px-2 align-middle font-sans text-xs font-bold text-ink">Aktif · gratis</span></h2>
-        <p className="my-1 text-sm">Unduh template, isi nama tamu, lalu impor. Setelah itu unduh Excel berisi link; tiap nama punya tautan undangan dan QR sendiri.</p>
+        <p className="my-1 text-sm">Unduh template, isi nama tamu, simpan, lalu impor. Excel dengan kolom link terisi otomatis terunduh; tiap nama punya tautan undangan dan QR sendiri.</p>
         <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -113,8 +135,9 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
 
       {list.length > 0 && (
         <>
-          <button type="button" className={primary} onClick={copyAll}>Salin semua nama + link</button>
-          <button type="button" className={secondary} disabled={busy} onClick={downloadLinks}>Unduh Excel berisi link</button>
+          <a className={`${primary} inline-flex items-center justify-center text-center`} href={`/undangan/kelola/${slug}/kirim#k=${ownerKey}`}>Kirim undangan satu per satu (A–Z) →</a>
+          <button type="button" className={secondary} onClick={copyAll}>Salin semua nama + link</button>
+          <button type="button" className={secondary} disabled={busy} onClick={() => downloadLinks()}>Unduh Excel berisi link</button>
           <button type="button" className={secondary} onClick={() => setSheet(true)}>Cetak QR semua tamu</button>
           <div className="flex gap-2">
             <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />
