@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StickyCTA from "@/components/StickyCTA";
 import JsonLd from "@/components/JsonLd";
+import SiteChrome from "@/components/SiteChrome";
 import { PRICING, SITE } from "@/lib/site";
 
 const serif = Cormorant_Garamond({
@@ -45,10 +46,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <JsonLd />
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         <main>{children}</main>
-        <Footer />
-        <StickyCTA />
+        <SiteChrome>
+          <Footer />
+          <StickyCTA />
+        </SiteChrome>
       </body>
     </html>
   );

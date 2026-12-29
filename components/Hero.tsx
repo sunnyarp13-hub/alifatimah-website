@@ -65,6 +65,7 @@ export function Hero() {
               <Button href={waLink("general")} external variant="ghost" size="lg">
                 <MessageCircle className="h-5 w-5" /> Konsultasi via WhatsApp
               </Button>
+              <Button href="/undangan" variant="ghost" size="lg">Buat Undangan Digital</Button>
             </div>
           </FadeUp>
 

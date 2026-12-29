@@ -1,0 +1,8 @@
+"use client";
+
+// Form dan halaman kelola memakai penyimpanan browser, jadi hanya dirender di klien.
+import dynamic from "next/dynamic";
+
+const loading = () => <p role="status" className="grid min-h-screen place-content-center font-serif text-2xl italic">Menyiapkan…</p>;
+export const Wizard = dynamic(() => import("./scene/Wizard"), { ssr: false, loading });
+export const Manage = dynamic(() => import("./Manage"), { ssr: false, loading });

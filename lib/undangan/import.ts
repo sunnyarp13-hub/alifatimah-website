@@ -1,0 +1,92 @@
+/** Membaca daftar tamu dari .xlsx, .csv, atau tempelan spreadsheet. Hanya untuk klien. */
+import type { Invitee } from "./details";
+
+/** Teks CSV/TSV menjadi baris dan kolom (mendukung tanda kutip). */
+export function parseText(text: string): string[][] {
+  const clean = text.replace(/^\ufeff/, "");
+  const first = clean.split(/\r?\n/, 1)[0];
+  const sep = first.includes("\t") ? "\t" : first.includes(";") ? ";" : ",";
+  const rows: string[][] = [[""]];
+  let quoted = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i], row = rows[rows.length - 1];
+    if (quoted) {
+      if (ch !== '"') row[row.length - 1] += ch;
+      else if (clean[i + 1] === '"') row[row.length - 1] += clean[++i];
+      else quoted = false;
+    } else if (ch === '"' && row[row.length - 1] === "") quoted = true;
+    else if (ch === sep) row.push("");
+    else if (ch === "\n") rows.push([""]);
+    else if (ch !== "\r") row[row.length - 1] += ch;
+  }
+  return rows;
+}
+
+/** Ambil isi file di dalam arsip zip (.xlsx) tanpa pustaka tambahan. */
+async function unzip(buffer: ArrayBuffer) {
+  const view = new DataView(buffer);
+  let end = buffer.byteLength - 22;
+  while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw new Error("File Excel tidak bisa dibaca. Simpan sebagai .xlsx atau .csv.");
+  const files = new Map<string, () => Promise<string>>();
+  let at = view.getUint32(end + 16, true);
+  for (let n = view.getUint16(end + 10, true); n > 0; n--) {
+    const method = view.getUint16(at + 10, true), size = view.getUint32(at + 20, true), length = view.getUint16(at + 28, true);
+    const local = view.getUint32(at + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buffer, at + 46, length));
+    files.set(name, async () => {
+      const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+      const data = new Blob([new Uint8Array(buffer, start, size)]);
+      return new Response(method === 0 ? data : data.stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    });
+    at += 46 + length + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+  }
+  return files;
+}
+
+async function parseExcel(buffer: ArrayBuffer): Promise<string[][]> {
+  const files = await unzip(buffer);
+  const xml = async (name: string) => new DOMParser().parseFromString((await files.get(name)?.()) ?? "<x/>", "application/xml");
+  const texts = (el: Element) => [...el.getElementsByTagName("t")].map((t) => t.textContent).join("");
+  const shared = [...(await xml("xl/sharedStrings.xml")).getElementsByTagName("si")].map(texts);
+  const sheet = [...files.keys()].filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))[0];
+  if (!sheet) throw new Error("Lembar kerja tidak ditemukan di file Excel.");
+  return [...(await xml(sheet)).getElementsByTagName("row")].map((row) => {
+    const out: string[] = [];
+    for (const c of row.getElementsByTagName("c")) {
+      const column = [...(c.getAttribute("r") ?? "").replace(/\d/g, "")].reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0) - 1;
+      const value = c.getElementsByTagName("v")[0]?.textContent ?? "";
+      const type = c.getAttribute("t");
+      out[column < 0 ? out.length : column] = type === "s" ? (shared[Number(value)] ?? "") : type === "inlineStr" ? texts(c) : value;
+    }
+    return Array.from(out, (v) => v ?? "");
+  });
+}
+
+/** Kenali kolom nama dan nomor WA, dengan atau tanpa baris judul. */
+export function toInvitees(rows: string[][]): Invitee[] {
+  const filled = rows.filter((r) => r.some((v) => v.trim()));
+  if (!filled.length) return [];
+  const head = filled[0].map((v) => v.trim().toLowerCase());
+  let name = head.findIndex((v) => /^(nama|name)\b/.test(v));
+  let phone = head.findIndex((v) => /(wa\b|whatsapp|\bhp\b|telp|telepon|nomor|phone)/.test(v));
+  let pax = head.findIndex((v) => /(jumlah|orang|pax)/.test(v));
+  const hasHead = name >= 0;
+  if (!hasHead) {
+    // Kolom pertama berisi nomor urut: nama ada di kolom kedua.
+    name = filled.every((r) => /^\d{1,4}$/.test(r[0]?.trim() ?? "")) ? 1 : 0;
+    phone = name + 1;
+    pax = name + 2;
+  }
+  return filled.slice(hasHead ? 1 : 0).map((r) => {
+    let number = (r[phone] ?? "").trim();
+    if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
+    return { name: (r[name] ?? "").trim(), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false };
+  }).filter((g) => g.name);
+}
+
+export async function readGuestFile(file: File): Promise<Invitee[]> {
+  if (file.size > 3_000_000) throw new Error("File terlalu besar (maksimal 3 MB).");
+  if (/\.xls$/i.test(file.name)) throw new Error("Format .xls lama belum didukung. Simpan sebagai .xlsx atau .csv.");
+  return toInvitees(/\.xlsx$/i.test(file.name) ? await parseExcel(await file.arrayBuffer()) : parseText(await file.text()));
+}

@@ -1,0 +1,201 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { BRIDE_LOOKS, BRIDE_STYLES, GROOM_LOOKS, GROOM_STYLES, THEMES, themeConfig, type SceneConfig } from "@/lib/scene/config";
+import { drawScene, formatDate } from "@/lib/scene/renderer";
+import type { Details } from "@/lib/undangan/details";
+import { MAX_SONG, youtubeId } from "@/lib/undangan/music";
+import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, whatsapp, write } from "../client";
+import ScenePlayer from "./ScenePlayer";
+import { Choice, chip, field, primary, secondary } from "./ui";
+import { useScene } from "./useScene";
+
+const STEPS = ["Acara", "Tema & lagu", "Pengantin", "Bagikan"] as const;
+
+/** Form singkat untuk HP: isi data, pilih tema dan baju, lalu dapat tautan. */
+export default function Wizard() {
+  const [config, setConfig] = useState(loadDesign);
+  const [details, setDetails] = useState(loadDetails);
+  const [owned, setOwned] = useState(loadOwned);
+  const [step, setStep] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [message, setMessage] = useState("");
+  const [previewing, setPreviewing] = useState(false);
+  const { assets, fonts, error } = useScene(config);
+  // File MP3 baru diunggah setelah undangan tersimpan.
+  const [song, setSong] = useState<{ file: File; url: string } | null>(null);
+  const [youtube, setYoutube] = useState(() => (details.music.startsWith("https://") ? details.music : ""));
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const g = previewing ? null : canvas.current?.getContext("2d");
+    if (g && assets && fonts) drawScene(g, config, assets, fonts, 0, { still: true });
+  }, [config, assets, fonts, previewing]);
+
+  useEffect(() => {
+    const t = setTimeout(() => { write(DRAFT, config); write(EVENT, details); }, 300);
+    return () => clearTimeout(t);
+  }, [config, details]);
+
+  const patch = (p: Partial<SceneConfig>) => { setSaved(false); setConfig((c) => ({ ...c, ...p })); };
+  const couple = (p: Partial<SceneConfig["couple"]>) => { setSaved(false); setConfig((c) => ({ ...c, couple: { ...c.couple, ...p } })); };
+  const event = (p: Partial<Details>) => { setSaved(false); setDetails((d) => ({ ...d, ...p })); };
+  const go = (n: number) => { setStep(n); setMessage(""); body.current?.scrollTo(0, 0); };
+
+  function pickTheme(id: string) {
+    const next = themeConfig(id);
+    const look = next.couple.pose === config.couple.pose ? {} : { pose: next.couple.pose, suit: next.couple.suit, dress: next.couple.dress, hijab: next.couple.hijab };
+    patch({ ...next, bride: config.bride, groom: config.groom, date: config.date, headline: config.headline, subline: config.subline, couple: { ...config.couple, ...look } });
+  }
+
+  function pickSong(file: File | undefined) {
+    if (!file) return;
+    if (!/\.mp3$/i.test(file.name)) return setMessage("Pilih file MP3.");
+    if (file.size > MAX_SONG) return setMessage("Lagu terlalu besar. Maksimal 4 MB (sekitar 4 menit).");
+    setMessage("");
+    setSong((old) => { if (old) URL.revokeObjectURL(old.url); return { file, url: URL.createObjectURL(file) }; });
+    setYoutube("");
+    event({ music: "upload" });
+  }
+
+  async function publish(asNew: boolean) {
+    if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama kedua pengantin dulu."); }
+    const target = asNew ? null : owned;
+    if (!target && details.music === "upload" && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
+    setBusy(true); setMessage("");
+    try {
+      const res = await fetch(target ? `/api/undangan/${target.slug}` : "/api/undangan", {
+        method: target ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json", ...(target ? { "x-kunci": target.key } : {}) },
+        body: JSON.stringify({ design: config, details }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message ?? "Gagal menyimpan.");
+      const mine = target ?? { slug: data.slug as string, key: data.key as string };
+      if (!target) { write(OWNED, mine); setOwned(mine); }
+      if (details.music === "upload" && song) {
+        const up = await fetch(`/api/undangan/${mine.slug}/lagu`, { method: "PUT", headers: { "Content-Type": "audio/mpeg", "x-kunci": mine.key }, body: song.file });
+        if (!up.ok) throw new Error(`Undangan tersimpan, tetapi lagu gagal diunggah: ${(await up.json().catch(() => ({}))).message ?? "coba lagi."}`);
+      }
+      setSaved(true);
+    } catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); }
+    finally { setBusy(false); }
+  }
+
+  const origin = location.origin;
+  const guestUrl = owned ? `${origin}/undangan/u/${owned.slug}` : "";
+  const manageUrl = owned ? `${origin}/undangan/kelola/${owned.slug}#k=${owned.key}` : "";
+
+  const input = (label: string, value: string, onChange: (v: string) => void, max: number, placeholder = "", type = "text") => (
+    <label className="block text-sm font-medium">{label}
+      <input type={type} className={`${field} mt-1 font-normal`} maxLength={max} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+
+  return (
+    <div className="fixed inset-0 z-[60] flex flex-col bg-[#f7f1f9] text-ink md:flex-row">
+      <div className="flex h-[36dvh] shrink-0 items-center justify-center bg-[#1b1420] p-2 md:h-auto md:min-w-0 md:flex-1">
+        <button type="button" className="relative aspect-[9/16] h-full max-w-full" onClick={() => setPreviewing(true)} aria-label="Putar pratinjau undangan">
+          <canvas ref={canvas} width={720} height={1280} className="h-full w-full rounded-lg" />
+          <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{error || (assets ? "▶ Putar" : "Menyiapkan…")}</span>
+        </button>
+      </div>
+
+      <div className="flex min-h-0 flex-1 flex-col md:w-[440px] md:flex-none">
+        <div className="flex items-center gap-3 border-b border-[#e5d6ea] px-4 py-2">
+          <Link href="/undangan" className="text-sm underline">← Keluar</Link>
+          <h1 className="text-lg">Buat Undangan</h1>
+        </div>
+        <ol className="grid grid-cols-4 border-b border-[#e5d6ea] text-center text-xs">
+          {STEPS.map((s, i) => (
+            <li key={s}><button type="button" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}
+              className={`min-h-11 w-full border-b-2 ${i === step ? "border-violet font-bold text-violet" : "border-transparent text-muted"}`}>{i + 1}. {s}</button></li>
+          ))}
+        </ol>
+
+        <div ref={body} className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-4">
+          {message && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+          {step === 0 && (
+            <>
+              {input("Nama panggilan pengantin wanita", config.bride, (v) => patch({ bride: v }), 24)}
+              {input("Nama panggilan pengantin pria", config.groom, (v) => patch({ groom: v }), 24)}
+              {input("Tanggal", config.date, (v) => v && patch({ date: v }), 10, "", "date")}
+              {input("Jam akad", details.akad, (v) => event({ akad: v }), 40, "08.00 - 09.00 WIB")}
+              {input("Jam resepsi", details.resepsi, (v) => event({ resepsi: v }), 40, "11.00 - 13.00 WIB")}
+              {input("Nama tempat", details.venue, (v) => event({ venue: v }), 80, "Gedung / rumah")}
+              {input("Alamat", details.address, (v) => event({ address: v }), 200)}
+              {input("Tautan Google Maps (opsional)", details.maps, (v) => event({ maps: v }), 500, "https://maps.app.goo.gl/…", "url")}
+              <label className="block text-sm font-medium">Pesan untuk tamu (opsional)
+                <textarea className={`${field} mt-1 py-2 font-normal`} rows={3} maxLength={300} value={details.note} onChange={(e) => event({ note: e.target.value })} />
+              </label>
+            </>
+          )}
+          {step === 1 && (
+            <div className="grid gap-2 rounded-2xl border border-[#d9c7e0] bg-white p-4">
+              <p className="font-semibold">Lagu latar</p>
+              <label className={`${secondary} cursor-pointer`}>
+                {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 4 MB)"}
+                <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
+              </label>
+              {details.music === "upload" && (song ? <audio controls src={song.url} className="w-full" /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
+              {input("Atau tempel tautan YouTube", youtube, (v) => { setYoutube(v); event({ music: youtubeId(v.trim()) ? v.trim() : "" }); }, 300, "https://youtu.be/…", "url")}
+              {youtube && <p className="text-xs text-muted">{youtubeId(youtube.trim()) ? "Tautan dikenali. Lagu diputar saat tamu membuka undangan." : "Tautan YouTube belum dikenali."}</p>}
+              {details.music && <button type="button" className="text-sm underline" onClick={() => { setYoutube(""); event({ music: "" }); }}>Tanpa lagu</button>}
+            </div>
+          )}
+          {step === 1 && (
+            <div className="grid grid-cols-2 gap-2">
+              {THEMES.map((t) => <button key={t.id} type="button" aria-pressed={config.theme === t.id} className={chip(config.theme === t.id)} onClick={() => pickTheme(t.id)}>{t.name}</button>)}
+            </div>
+          )}
+          {step === 2 && (
+            <>
+              <Choice label="Baju pengantin pria" options={GROOM_STYLES} value={config.couple.groomStyle} onPick={(v) => couple({ groomStyle: v, ...GROOM_LOOKS[v] })} />
+              <Choice label="Baju pengantin wanita" options={BRIDE_STYLES} value={config.couple.brideStyle} onPick={(v) => couple({ brideStyle: v, ...BRIDE_LOOKS[v] })} />
+              <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-violet" checked={config.couple.niqab} onChange={(e) => couple({ niqab: e.target.checked })} />Pengantin wanita memakai cadar</label>
+              <div className="grid grid-cols-2 gap-2">
+                {([["suit", "Warna baju pria"], ["dress", "Warna baju wanita"], ["hijab", "Warna hijab"], ["skin", "Warna kulit"]] as const).map(([k, label]) => (
+                  <label key={k} className="flex items-center gap-2 text-sm"><input type="color" className="size-11 cursor-pointer rounded" value={config.couple[k]} onChange={(e) => couple({ [k]: e.target.value })} />{label}</label>
+                ))}
+              </div>
+              <Link href="/undangan/studio" className="text-sm underline">Atur lebih detail di Studio (gapura, latar, benda)</Link>
+            </>
+          )}
+          {step === 3 && (
+            <>
+              <div className="rounded-2xl border border-[#d9c7e0] bg-white p-4 text-sm">
+                <p className="font-serif text-2xl">{config.bride || "?"} &amp; {config.groom || "?"}</p>
+                <p className="text-muted">{formatDate(config.date)}{details.venue && ` · ${details.venue}`}</p>
+              </div>
+              <button type="button" className={primary} disabled={busy} onClick={() => publish(false)}>{busy ? "Menyimpan…" : owned ? "Simpan perubahan" : "Buat tautan undangan"}</button>
+              {owned && <button type="button" className="text-sm underline" disabled={busy} onClick={() => confirm("Buat undangan baru dengan tautan baru? Simpan dulu tautan kelola undangan lama.") && publish(true)}>Jadikan undangan baru (tautan baru)</button>}
+              {owned && (
+                <div className="grid gap-3 rounded-2xl border border-violet bg-white p-4">
+                  {saved && <p role="status" className="font-semibold text-violet">Tersimpan. Undangan siap dibagikan.</p>}
+                  <p className="text-sm font-semibold">Tautan untuk tamu</p>
+                  <p className="break-all text-sm">{guestUrl}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" className={secondary} onClick={async () => (await copy(guestUrl)) && setMessage("Tautan tamu disalin.")}>Salin</button>
+                    <a className={secondary} href={whatsapp(`Assalamu'alaikum. Kami mengundang Anda ke pernikahan ${config.bride} & ${config.groom}:\n${guestUrl}`)} target="_blank" rel="noopener noreferrer">Kirim WhatsApp</a>
+                  </div>
+                  <a className={`${primary} inline-flex items-center justify-center`} href={manageUrl}>Buat link per tamu &amp; buku tamu</a>
+                  <p className="text-xs text-muted">Simpan halaman kelola (bookmark atau kirim ke diri sendiri). Siapa pun yang punya tautannya bisa melihat daftar tamu, jadi jangan dibagikan ke tamu.</p>
+                  <button type="button" className="text-sm underline" onClick={async () => (await copy(manageUrl)) && setMessage("Tautan kelola disalin.")}>Salin tautan kelola</button>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+
+        <div className="flex gap-2 border-t border-[#e5d6ea] p-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+          {step > 0 && <button type="button" className={`${secondary} flex-1`} onClick={() => go(step - 1)}>Kembali</button>}
+          {step < STEPS.length - 1 && <button type="button" className={`${primary} flex-1`} onClick={() => go(step + 1)}>Lanjut</button>}
+        </div>
+      </div>
+      {previewing && <ScenePlayer config={config} onClose={() => setPreviewing(false)} closeLabel="← Kembali" />}
+    </div>
+  );
+}

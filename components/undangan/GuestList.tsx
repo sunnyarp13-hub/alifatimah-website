@@ -1,0 +1,111 @@
+"use client";
+
+import { useState } from "react";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee } from "@/lib/undangan/details";
+import { parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
+import { copy, whatsapp } from "./client";
+import { guestTable } from "@/lib/undangan/table";
+import { downloadCsv } from "./csv";
+import { chip, field, primary, secondary } from "./scene/ui";
+
+/** Impor daftar undangan; setiap nama mendapat tautan pribadinya sendiri. */
+export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[] }) {
+  const [list, setList] = useState(initial);
+  const [paste, setPaste] = useState("");
+  const [search, setSearch] = useState("");
+  const [unsent, setUnsent] = useState(false);
+  const [limit, setLimit] = useState(50);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const link = (g: Invitee) => `${guestUrl}?to=${encodeURIComponent(g.name)}`;
+  const invite = (g: Invitee) => `Assalamu'alaikum ${g.name},\n\nDengan memohon rahmat Allah, kami mengundang Anda ke pernikahan ${title}:\n${link(g)}`;
+  // Cocokkan dengan buku tamu lewat nama (nama di tautan terisi otomatis di formulir).
+  const replies = new Map([...guests].reverse().map((g) => [g.name.toLowerCase(), g.attendance]));
+  const shown = list.filter((g) => (!unsent || !g.sent) && g.name.toLowerCase().includes(search.toLowerCase()));
+
+  async function save(next: Invitee[], done = "") {
+    const previous = list;
+    setList(next); setBusy(true); setMessage("");
+    try {
+      const res = await fetch(`/api/undangan/${slug}/daftar`, { method: "PUT", headers: { "Content-Type": "application/json", "x-kunci": ownerKey }, body: JSON.stringify({ invitees: next }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message ?? "Gagal menyimpan.");
+      setMessage(done);
+      return true;
+    } catch (e) {
+      setList(previous);
+      setMessage(e instanceof TypeError ? "Tidak ada koneksi. Perubahan belum tersimpan." : (e as Error).message);
+      return false;
+    } finally { setBusy(false); }
+  }
+
+  function add(found: Invitee[]) {
+    if (!found.length) return setMessage("Tidak ada nama yang terbaca. Pastikan ada kolom Nama.");
+    const known = new Map(list.map((g) => [g.name.toLowerCase(), g]));
+    // Nama yang sudah ada hanya diperbarui nomornya; tautan dan status kirim tetap.
+    for (const g of sanitizeInvitees(found)) {
+      const old = known.get(g.name.toLowerCase());
+      known.set(g.name.toLowerCase(), old ? { ...old, phone: g.phone || old.phone, pax: g.pax || old.pax } : g);
+    }
+    const all = [...known.values()];
+    const added = Math.min(all.length, MAX_INVITEES) - list.length;
+    return save(all.slice(0, MAX_INVITEES), `${added} tamu baru ditambahkan. Total ${Math.min(all.length, MAX_INVITEES)} tautan.${all.length > MAX_INVITEES ? ` Batas ${MAX_INVITEES} tamu.` : ""}`);
+  }
+
+  async function importFile(file: File | undefined) {
+    if (!file) return;
+    try { await add(await readGuestFile(file)); }
+    catch (e) { setMessage((e as Error).message); }
+  }
+  const mark = (name: string) => save(list.map((g) => (g.name === name ? { ...g, sent: true } : g)));
+
+  return (
+    <div className="grid gap-3 rounded-2xl bg-white p-4">
+      <div>
+        <h2 className="text-2xl">Daftar undangan</h2>
+        <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        <label className={`${primary} inline-flex cursor-pointer items-center justify-center text-center ${busy ? "opacity-50" : ""}`}>
+          Impor Excel / CSV
+          <input type="file" accept=".xlsx,.xls,.csv,.txt" className="sr-only" disabled={busy} onChange={(e) => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
+        </label>
+        <button type="button" className={secondary} onClick={() => downloadCsv("contoh-daftar-tamu.csv", [["Nama", "Nomor WA", "Jumlah"], ["Bapak Budi & Keluarga", "081234567890", 2], ["Ibu Sari", "", 1]])}>Unduh contoh</button>
+      </div>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>
+        <textarea rows={4} aria-label="Daftar nama tamu" className={`${field} py-2`} placeholder={"Nama, nomor WA, jumlah orang:\nBapak Budi & Keluarga, 081234567890, 2\nIbu Sari,, 1"} value={paste} onChange={(e) => setPaste(e.target.value)} />
+        <button type="button" className={`${secondary} mt-2`} disabled={busy || !paste.trim()} onClick={async () => { if (await add(toInvitees(parseText(paste)))) setPaste(""); }}>Tambahkan</button>
+      </details>
+      {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+
+      {list.length > 0 && (
+        <>
+          <button type="button" className={secondary} onClick={() => downloadCsv(`tautan-tamu-${slug}.csv`, guestTable(list, guests, guestUrl))}>Unduh semua tautan (Excel)</button>
+          <div className="flex gap-2">
+            <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />
+            <button type="button" aria-pressed={unsent} className={`${chip(unsent)} whitespace-nowrap`} onClick={() => setUnsent((v) => !v)}>Belum dikirim</button>
+          </div>
+          <ul>
+            {shown.slice(0, limit).map((g) => {
+              const reply = replies.get(g.name.toLowerCase());
+              return (
+                <li key={g.name} className="grid gap-1 border-t border-[#eee2f1] py-2">
+                  <p className="break-words text-sm font-semibold">{g.name} <span className="font-normal text-muted">{g.phone}{g.pax > 0 && ` · ${g.pax} orang`}</span></p>
+                  <p className="text-xs text-muted">{reply ? ATTENDANCE[reply] : "Belum konfirmasi"}{g.sent && " · sudah dikirim"}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a className={secondary} href={whatsapp(invite(g), g.phone)} target="_blank" rel="noopener noreferrer" onClick={() => mark(g.name)}>Kirim WA</a>
+                    <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(link(g))) && setMessage(`Tautan untuk ${g.name} disalin.`)}>Salin tautan</button>
+                    <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${g.name} dari daftar?`) && save(list.filter((x) => x.name !== g.name))}>Hapus</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {shown.length > limit && <button type="button" className={secondary} onClick={() => setLimit((n) => n + 100)}>Tampilkan lagi ({shown.length - limit})</button>}
+        </>
+      )}
+    </div>
+  );
+}
