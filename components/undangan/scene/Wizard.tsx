@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/scene/renderer";
 import type { SceneConfig } from "@/lib/scene/config";
 import { MAX_AGENDA, MAX_GIFTS, SLOT, STORY_SLOTS, type Agenda, type Details, type Story } from "@/lib/undangan/details";
-import { MAX_SONG } from "@/lib/undangan/music";
+import { MAX_SONG, MAX_SONG_SECONDS, SONG_PART } from "@/lib/undangan/music";
 import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write } from "../client";
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
@@ -64,10 +64,18 @@ export default function Wizard() {
     setMessage(ok ? `Draft tersimpan di HP ini.${owned ? " Tamu belum melihat perubahan sampai Anda tekan Terbitkan." : ""}` : "Draft gagal disimpan. Matikan mode penyamaran lalu coba lagi.");
   };
 
-  function pickSong(file: File | undefined) {
+  async function pickSong(file: File | undefined) {
     if (!file) return;
     if (!/\.mp3$/i.test(file.name)) return setMessage("Pilih file MP3.");
-    if (file.size > MAX_SONG) return setMessage("Lagu terlalu besar. Maksimal 3 MB (sekitar 3 menit).");
+    if (file.size > MAX_SONG) return setMessage("Lagu terlalu besar. Maksimal 12 MB.");
+    // Bila durasi tidak terbaca, batas ukuran tetap berlaku.
+    const seconds = await new Promise<number>((done) => {
+      const probe = new Audio(URL.createObjectURL(file));
+      const end = (n: number) => { URL.revokeObjectURL(probe.src); done(n); };
+      probe.onloadedmetadata = () => end(probe.duration);
+      probe.onerror = () => end(0);
+    });
+    if (seconds > MAX_SONG_SECONDS + 5) return setMessage("Lagu terlalu panjang. Maksimal 5 menit.");
     setMessage("");
     setSong((old) => { if (old) URL.revokeObjectURL(old.url); return { file, url: URL.createObjectURL(file) }; });
     saveSongDraft(file);
@@ -102,8 +110,11 @@ export default function Wizard() {
       const mine = target ?? { slug: data.slug as string, key: data.key as string };
       if (!target) { write(OWNED, mine); setOwned(mine); }
       if (details.music === "upload" && song) {
-        const up = await fetch(`/api/undangan/${mine.slug}/lagu`, { method: "PUT", headers: { "Content-Type": "audio/mpeg", "x-kunci": mine.key }, body: song.file });
-        if (!up.ok) throw new Error(`Undangan tersimpan, tetapi lagu gagal diunggah: ${(await up.json().catch(() => ({}))).message ?? "coba lagi."}`);
+        setMessage("Mengunggah lagu… jangan tutup halaman ini.");
+        for (let part = 0; part * SONG_PART < song.file.size; part++) {
+          const up = await fetch(`/api/undangan/${mine.slug}/lagu?part=${part}`, { method: "PUT", headers: { "Content-Type": "audio/mpeg", "x-kunci": mine.key }, body: song.file.slice(part * SONG_PART, (part + 1) * SONG_PART) });
+          if (!up.ok) throw new Error(`Undangan tersimpan, tetapi lagu gagal diunggah: ${(await up.json().catch(() => ({}))).message ?? "coba lagi."}`);
+        }
       }
       saveSongDraft(null);
       const server = serverSource(mine.slug, { "x-kunci": mine.key });
@@ -234,7 +245,7 @@ export default function Wizard() {
               <Card title="Galeri foto">{photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <Gallery {...picture} />}</Card>
               <Card title="Lagu latar (MP3)">
                 <label className={`${secondary} cursor-pointer`}>
-                  {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 3 MB)"}
+                  {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 5 menit)"}
                   <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
                 </label>
                 {details.music === "upload" && (song ? <audio controls src={song.url} className="w-full" /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}

@@ -51,7 +51,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
 
   return (
     <>
-      {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="auto" />}
+      {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="none" />}
       {!opened ? (
         <div className="fixed inset-0 z-[60] bg-ink">
           <div className="mx-auto h-full max-w-md"><PhotoCover names={design} title={details.title} to={to} photo={pictures[SLOT.cover]} onOpen={() => { setOpened(true); toggle(true); scrollTo(0, 0); }} /></div>

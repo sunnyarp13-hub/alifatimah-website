@@ -101,7 +101,7 @@ Setiap tamu di daftar punya QR (`/undangan/hadir/<slug>?t=Nama`), tampil di hala
 
 ## Fitur tambahan
 
-Jalankan `supabase/fitur-baru.sql` (pengganti `absensi.sql`). VIP, nomor meja, dan batas orang ada di daftar undangan. Tiket QR muncul setelah tamu menjawab hadir. Petugas: nama pintu, suvenir, layar sapa `/undangan/sapa/<slug>`. Galeri maks. 6 foto (≤300 KB, dikecilkan di perangkat). Lagu MP3 maks. 3 MB. Amplop digital hanya menampilkan rekening. Nama tautan sendiri hanya saat publikasi pertama.
+Jalankan `supabase/fitur-baru.sql` (pengganti `absensi.sql`). VIP, nomor meja, dan batas orang ada di daftar undangan. Tiket QR muncul setelah tamu menjawab hadir. Petugas: nama pintu, suvenir, layar sapa `/undangan/sapa/<slug>`. Galeri maks. 6 foto (≤300 KB, dikecilkan di perangkat). Lagu MP3 maks. 5 menit / 12 MB, diunggah per potongan 3 MB. Amplop digital hanya menampilkan rekening. Nama tautan sendiri hanya saat publikasi pertama.
 
 ## Tema Foto
 
