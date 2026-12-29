@@ -7,7 +7,7 @@ import { MAX_PHOTOS } from "@/lib/undangan/details";
 import type { Decor, Look } from "@/lib/undangan/looks";
 import { stickerUrl, type Sticker } from "@/lib/undangan/stickers";
 import { Corners, Scenery } from "./Decor";
-import { layer, perspective, useTilt } from "./tilt";
+import { layer, perspective, useDeck, useTilt } from "./tilt";
 import type { Photo, Photos } from "./photos";
 
 /** Tampilan undangan: foto asli dan hiasan sesuai tema. */
@@ -54,11 +54,11 @@ export function PhotoCover({ names, title, to, photo, look, stickers = [], live 
     <div className="relative h-full w-full select-none overflow-hidden" style={{ color, background: look.dark[1], ...perspective(live) }}>
       {/* Panggung 3D: tiap lapisan punya kedalaman sendiri. */}
       <div ref={stage} className={`absolute inset-0 ${live ? "[transform-style:preserve-3d]" : ""}`}>
-        <div className={`absolute ${live ? "-inset-[6%]" : "inset-0"}`} style={layer(live, -90)}>
+        <div className={`absolute ${live ? "-inset-[14%]" : "inset-0"}`} style={layer(live, -90)}>
           {photo ? <Picture photo={photo} className="absolute inset-0 h-full w-full" /> : <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(to bottom, ${look.sky[0]}, ${look.sky[1]})` }} />}
         </div>
         {/* Lapisan gelap tipis agar tulisan terbaca. */}
-        {photo && <div className={`absolute ${live ? "-inset-[6%]" : "inset-0"}`} style={{ ...layer(live, -60), backgroundImage: `linear-gradient(to bottom, rgb(0 0 0 / .25), transparent 28%, rgb(0 0 0 / .5) 55%, ${look.dark[1]}f2 88%)` }} />}
+        {photo && <div className={`absolute ${live ? "-inset-[14%]" : "inset-0"}`} style={{ ...layer(live, -60), backgroundImage: `linear-gradient(to bottom, rgb(0 0 0 / .25), transparent 28%, rgb(0 0 0 / .5) 55%, ${look.dark[1]}f2 88%)` }} />}
         {!photo && <div className="pointer-events-none absolute inset-0" style={layer(live, -30)}><Scenery decor={look.decor} className="opacity-90" /></div>}
         <div className="pointer-events-none absolute inset-0" style={layer(live, 15)}>
           {["mihrab", "garis", "kisi"].includes(look.decor) && <div className={`absolute inset-3 rounded-b-2xl border border-gold/70 ${look.decor === "garis" ? "rounded-t-2xl" : "rounded-t-[999px]"}`} />}
@@ -103,11 +103,16 @@ const Motes = () => (
 
 /** Satu bagian halaman; terang dan gelap bergantian agar jelas terpisah. */
 export function Section({ title, dark = false, decor, children }: { title?: string; dark?: boolean; decor?: Decor; children: ReactNode }) {
+  const deck = useDeck();
   return (
-    <section className={`relative grid gap-5 overflow-hidden px-6 py-12 text-center ${dark ? `${PLUM} text-white` : "bg-[var(--look-paper,#fbf7f1)] text-ink"}`}>
-      {title && decor && <Corners decor={decor} className="scale-[.8] opacity-30 [transform-origin:top]" />}
-      {title && <div className="relative"><h2 className={`mb-2 text-3xl ${dark ? "text-gold" : "text-deep"}`}>{title}</h2><Star /></div>}
-      {children}
+    <section ref={deck} className={`relative touch-pan-y select-none overflow-hidden px-6 py-12 text-center ${dark ? `${PLUM} text-white` : "bg-[var(--look-paper,#fbf7f1)] text-ink"}`}>
+      {title && decor && <div className="pointer-events-none absolute inset-0 [translate:var(--shift,0px)]"><Corners decor={decor} className="scale-[.8] opacity-30 [transform-origin:top]" /></div>}
+      {dark && <Motes />}
+      {/* Anak langsung di sini berputar 3D satu per satu. */}
+      <div data-deck className="relative grid grid-cols-[minmax(0,1fr)] gap-5 [&>*]:will-change-transform">
+        {title && <div><h2 className={`mb-2 text-3xl ${dark ? "text-gold" : "text-deep"}`}>{title}</h2><Star /></div>}
+        {children}
+      </div>
     </section>
   );
 }
