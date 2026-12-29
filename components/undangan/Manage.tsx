@@ -5,7 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { sanitize } from "@/lib/scene/config";
 import { ATTENDANCE, isWishOnly, sanitizeDetails, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
 import type { Invitation } from "@/lib/undangan/store";
-import { DRAFT, EVENT, OWNED, copy, loadOwned, write } from "./client";
+import { DRAFT, EVENT, OWNED, loadOwned, write } from "./client";
+import CopyButton from "./CopyButton";
 import { downloadCsv } from "./csv";
 import PhotoEditor from "./PhotoEditor";
 import { saveSongDraft } from "./songDraft";
@@ -82,7 +83,7 @@ export default function Manage({ slug }: { slug: string }) {
       <p className="text-xs text-muted">{hint}</p>
       <p className="break-all text-sm">{url}</p>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" className={secondary} onClick={async () => (await copy(url)) && setMessage("Tautan disalin.")}>Salin</button>
+        <CopyButton text={url} label="Salin" className={secondary} />
         <a className={secondary} href={url} target="_blank" rel="noopener noreferrer">Buka</a>
       </div>
     </div>

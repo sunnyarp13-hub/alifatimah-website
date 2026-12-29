@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly } from "@/lib/undangan/details";
 import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, guestLink, inviteText, whatsapp } from "./client";
+import CopyButton from "./CopyButton";
 import Qr, { checkInUrl } from "./Qr";
 import QrSheet from "./QrSheet";
 import { chip, field, primary, secondary } from "./scene/ui";
@@ -152,7 +153,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
                   <p className="text-xs text-muted">{reply ? ATTENDANCE[reply] : "Belum konfirmasi"}{g.sent && " · sudah dikirim"}</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <a className={secondary} href={whatsapp(invite(g), g.phone)} target="_blank" rel="noopener noreferrer" onClick={() => mark(g.name)}>Kirim WA</a>
-                    <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(link(g))) && setMessage(`Tautan untuk ${g.name} disalin.`)}>Salin tautan</button>
+                    <CopyButton text={link(g)} label="Salin tautan" className="min-h-11 px-2 text-sm underline" />
                     <button type="button" aria-expanded={qr === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setQr((n) => (n === g.name ? "" : g.name))}>QR</button>
                     <button type="button" aria-expanded={editing === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setEditing((n) => (n === g.name ? "" : g.name))}>VIP / meja</button>
                     <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${g.name} dari daftar?`) && save(list.filter((x) => x.name !== g.name))}>Hapus</button>

@@ -7,7 +7,8 @@ import { formatDate } from "@/lib/scene/renderer";
 import type { SceneConfig } from "@/lib/scene/config";
 import { MAX_AGENDA, MAX_GIFTS, SLOT, STORY_SLOTS, type Agenda, type Details, type Story } from "@/lib/undangan/details";
 import { MAX_SONG, MAX_SONG_SECONDS, SONG_PART } from "@/lib/undangan/music";
-import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write, CODE, LINK, STEP } from "../client";
+import { DRAFT, EVENT, OWNED, loadDesign, loadDetails, loadOwned, read, whatsapp, write, CODE, LINK, STEP } from "../client";
+import CopyButton from "../CopyButton";
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
 import StickerStudio from "../StickerStudio";
@@ -331,12 +332,12 @@ export default function Wizard() {
                   <p className="text-sm font-semibold">Tautan untuk tamu</p>
                   <p className="break-all text-sm">{guestUrl}</p>
                   <div className="grid grid-cols-2 gap-2">
-                    <button type="button" className={secondary} onClick={async () => (await copy(guestUrl)) && setMessage("Tautan tamu disalin.")}>Salin</button>
+                    <CopyButton text={guestUrl} label="Salin" className={secondary} />
                     <a className={secondary} href={whatsapp(`Assalamu'alaikum. Kami mengundang Anda ke pernikahan ${config.bride} & ${config.groom}:\n${guestUrl}`)} target="_blank" rel="noopener noreferrer">Kirim WhatsApp</a>
                   </div>
                   <a className={`${primary} inline-flex items-center justify-center`} href={manageUrl}>Lanjut: tamu undangan &amp; QR →</a>
                   <p className="text-xs text-muted">Simpan halaman kelola (bookmark atau kirim ke diri sendiri). Siapa pun yang punya tautannya bisa melihat daftar tamu, jadi jangan dibagikan ke tamu.</p>
-                  <button type="button" className="text-sm underline" onClick={async () => (await copy(manageUrl)) && setMessage("Tautan kelola disalin.")}>Salin tautan kelola</button>
+                  <CopyButton text={manageUrl} label="Salin tautan kelola" className="text-sm underline" />
                 </div>
               )}
             </>

@@ -6,7 +6,8 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { AccessCode } from "@/lib/undangan/store";
-import { ADMIN_SESSION, copy, whatsapp } from "./client";
+import { ADMIN_SESSION, whatsapp } from "./client";
+import CopyButton from "./CopyButton";
 import { field, primary, secondary } from "./scene/ui";
 import { signOut, startNew } from "./session";
 
@@ -68,7 +69,7 @@ export default function Admin() {
                 <p className="text-xs text-muted">{k.slug ? "Sudah dipakai" : "Belum dipakai"} · dibuat {new Date(k.created_at).toLocaleDateString("id-ID")}</p>
                 <div className="flex flex-wrap items-center gap-2">
                   <a className={secondary} href={whatsapp(invite(k))} target="_blank" rel="noopener noreferrer">Kirim WA</a>
-                  <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(k.code)) && setMessage("Kode disalin.")}>Salin kode</button>
+                  <CopyButton text={k.code} label="Salin kode" className="min-h-11 px-2 text-sm underline" />
                   {!k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { await startNew(k.code); router.push("/undangan/buat"); })}>Buat undangannya</button>}
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/${k.slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan</a>}
                   {k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?kelola=${encodeURIComponent(slug)}`); location.assign(`/undangan/kelola/${slug}#k=${key}`); })}>Kelola &amp; ubah</button>}
@@ -83,7 +84,7 @@ export default function Admin() {
                     <p className="break-all text-sm">{staff[k.slug]}</p>
                     <div className="flex flex-wrap items-center gap-2">
                       <a className={secondary} href={whatsapp(`Tautan petugas absensi ${k.client}:\n${staff[k.slug]}\nBuka di Safari (iPhone) atau Chrome (Android).`)} target="_blank" rel="noopener noreferrer">Kirim ke petugas</a>
-                      <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(staff[k.slug!])) && setMessage("Tautan petugas disalin.")}>Salin</button>
+                      <CopyButton text={staff[k.slug!]} label="Salin" className="min-h-11 px-2 text-sm underline" />
                     </div>
                   </div>
                 )}
