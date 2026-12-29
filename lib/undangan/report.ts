@@ -5,30 +5,54 @@ import { zipFiles } from "./template";
 
 type Value = string | number;
 
-export function attendanceReport(title: string, invitees: Invitee[], guests: Guest[], present: Present[]) {
+const percent = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%` : "");
+
+/** Angka laporan; dipakai Excel dan PDF. Persentase dihitung dari undangan yang ada di daftar. */
+export function summarize(invitees: Invitee[], guests: Guest[], present: Present[]) {
   // Kolom guestTable: 0 nama, 2 diundang, 3 tautan, 5 kehadiran, 6 jumlah, 7 ucapan, 9 datang, 10 jam, 11 VIP, 12 meja, 16 alasan.
   const rows = guestTable(invitees, guests, "-", present).slice(1);
   const listed = rows.filter((r) => r[3] !== "(tidak ada di daftar)");
   const sum = (list: Value[][], i: number) => list.reduce((n, r) => n + (Number(r[i]) || 0), 0);
-  const said = (label: string) => rows.filter((r) => r[5] === label);
-  const yes = said(ATTENDANCE.hadir), no = said(ATTENDANCE.tidak), maybe = said(ATTENDANCE.ragu);
-  const came = rows.filter((r) => r[9] !== "");
+  const all = listed.length;
+  const line = (label: string, list: Value[][], people: Value = ""): Value[] => [label, list.length, people, percent(list.length, all)];
+  const reasonOf = (r: Value[]) => String(r[16]).split(" — ")[0];
 
+  const yes = listed.filter((r) => r[5] === ATTENDANCE.hadir), no = listed.filter((r) => r[5] === ATTENDANCE.tidak), maybe = listed.filter((r) => r[5] === ATTENDANCE.ragu);
+  const came = listed.filter((r) => r[9] !== ""), absent = listed.filter((r) => r[9] === "");
+  const walkIns = rows.filter((r) => r[3] === "(tidak ada di daftar)" && r[9] !== "");
+  // Alasan yang dicocokkan dengan absensi: hanya tamu yang benar-benar tidak datang.
+  const told = absent.filter((r) => r[5] === ATTENDANCE.tidak);
+
+  const rsvp: Value[][] = [
+    ["Diundang (ada di daftar)", all, sum(listed, 2) || "", percent(all, all)],
+    line("Insya Allah hadir", yes, sum(yes, 6)),
+    line("Berhalangan", no),
+    line("Masih ragu", maybe, sum(maybe, 6)),
+    line("Belum konfirmasi", listed.filter((r) => r[5] === "Belum konfirmasi")),
+  ];
+  const day: Value[][] = [
+    line("Hadir", came, sum(came, 9)),
+    line("Tidak hadir", absent),
+    ...REASONS.map((label) => line(`   • ${label}`, told.filter((r) => reasonOf(r) === label))),
+    line("   • Berhalangan tanpa alasan", told.filter((r) => !r[16])),
+    line("   • Tanpa keterangan", absent.filter((r) => r[5] !== ATTENDANCE.tidak)),
+    line("Bilang hadir tetapi tidak datang", yes.filter((r) => r[9] === "")),
+    ["Datang di luar daftar", walkIns.length, sum(walkIns, 9), ""],
+  ];
+  // Tanpa satu pun absensi, angka "tidak hadir" belum berarti apa-apa.
+  const recorded = came.length + walkIns.length > 0;
+  const absentList = (recorded ? absent : no).map((r) => ({ name: String(r[0]), reason: String(r[16]) || (r[5] === ATTENDANCE.tidak ? "Berhalangan" : "Tanpa keterangan") }));
+  return { rows, rsvp, day, recorded, absentList };
+}
+
+export function attendanceReport(title: string, invitees: Invitee[], guests: Guest[], present: Present[]) {
+  const { rows, rsvp, day } = summarize(invitees, guests, present);
   const summary: Value[][] = [
-    ["Konfirmasi dari tamu", "Undangan", "Orang"],
-    ["Diundang (ada di daftar)", listed.length, sum(listed, 2) || ""],
-    ["Insya Allah hadir", yes.length, sum(yes, 6)],
-    ["Berhalangan", no.length, ""],
-    ...REASONS.map((label): Value[] => [`   • ${label}`, no.filter((r) => String(r[16]).split(" — ")[0] === label).length, ""]),
-    ["   • Tanpa alasan", no.filter((r) => !r[16]).length, ""],
-    ["Masih ragu", maybe.length, sum(maybe, 6)],
-    ["Belum konfirmasi", listed.filter((r) => r[5] === "Belum konfirmasi").length, ""],
+    ["Konfirmasi dari tamu", "Undangan", "Orang", "Persen"],
+    ...rsvp,
     [],
-    ["Kehadiran hari H (dari absensi)", "Undangan", "Orang"],
-    ["Sudah datang", came.length, sum(came, 9)],
-    ["Belum/tidak datang (dari daftar)", listed.filter((r) => r[9] === "").length, ""],
-    ["Bilang hadir tetapi tidak datang", yes.filter((r) => r[9] === "").length, ""],
-    ["Datang di luar daftar", came.filter((r) => r[3] === "(tidak ada di daftar)").length, sum(came.filter((r) => r[3] === "(tidak ada di daftar)"), 9)],
+    ["Kehadiran hari H (dari absensi)", "Undangan", "Orang", "Persen"],
+    ...day,
   ];
   const head = ["No", "Nama", "Kategori", "Meja", "Diundang (orang)", "Konfirmasi", "Akan hadir (orang)", "Alasan berhalangan", "Datang hari H (orang)", "Jam datang", "Ucapan"];
   const detail: Value[][] = [head, ...rows.map((r, i) => [i + 1, r[0], r[11], r[12], r[2], r[5], r[6], r[16], r[9], r[10], r[7]])];
@@ -52,7 +76,7 @@ export function attendanceReport(title: string, invitees: Invitee[], guests: Gue
     "xl/workbook.xml": `${xml}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets><sheet name="Ringkasan" sheetId="1" r:id="rId1"/><sheet name="Daftar Tamu" sheetId="2" r:id="rId2"/></sheets></workbook>`,
     "xl/_rels/workbook.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${[1, 2].map((i) => `<Relationship Id="rId${i}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId3" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
     "xl/styles.xml": styles,
-    "xl/worksheets/sheet1.xml": sheet([38, 14, 10], summary, [0, summary.findIndex((r) => r[0] === "Kehadiran hari H (dari absensi)")], `Laporan Kehadiran ${title}`),
+    "xl/worksheets/sheet1.xml": sheet([38, 14, 10, 10], summary, [0, summary.findIndex((r) => r[0] === "Kehadiran hari H (dari absensi)")], `Laporan Kehadiran ${title}`),
     "xl/worksheets/sheet2.xml": sheet([6, 30, 12, 8, 12, 18, 12, 36, 14, 10, 50], detail, [0], `Daftar Tamu ${title}`),
   });
 }

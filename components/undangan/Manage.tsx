@@ -72,14 +72,14 @@ export default function Manage({ slug }: { slug: string }) {
     write(OWNED, { slug, key });
     router.push("/undangan/buat");
   }
-  async function report() {
+  async function report(format: "pdf" | "xlsx") {
     setMessage("");
     try {
-      const res = await fetch(`/api/undangan/${slug}/laporan`, { headers: { "x-kunci": key }, cache: "no-store" });
+      const res = await fetch(`/api/undangan/${slug}/laporan?format=${format}`, { headers: { "x-kunci": key }, cache: "no-store" });
       if (!res.ok) throw new Error();
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
-      a.href = url; a.download = `laporan-${slug}.xlsx`; a.click();
+      a.href = url; a.download = `laporan-${slug}.${format}`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch { setMessage("Gagal membuat laporan. Coba lagi."); }
   }
@@ -106,7 +106,10 @@ export default function Manage({ slug }: { slug: string }) {
           ))}
         </div>
         <p className="text-center text-xs text-muted">Diperbarui otomatis · terakhir {updated}</p>
-        <button type="button" className={secondary} onClick={report}>Unduh laporan untuk mempelai (Excel)</button>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" className={secondary} onClick={() => report("pdf")}>Laporan PDF (1 halaman)</button>
+          <button type="button" className={secondary} onClick={() => report("xlsx")}>Laporan Excel</button>
+        </div>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
         <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
