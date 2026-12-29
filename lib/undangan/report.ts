@@ -9,7 +9,7 @@ const percent = (n: number, of: number) => (of ? `${Math.round((n / of) * 100)}%
 
 /** Angka laporan; dipakai Excel dan PDF. Persentase dihitung dari undangan yang ada di daftar. */
 export function summarize(invitees: Invitee[], guests: Guest[], present: Present[]) {
-  // Kolom guestTable: 0 nama, 2 diundang, 3 tautan, 5 kehadiran, 6 jumlah, 7 ucapan, 9 datang, 10 jam, 11 VIP, 12 meja, 16 alasan.
+  // Kolom guestTable: 0 nama, 2 diundang, 3 tautan, 5 kehadiran, 6 jumlah, 7 ucapan, 9 datang, 10 jam, 11 VIP, 12 meja, 16 alasan, 17 cara dicatat.
   const rows = guestTable(invitees, guests, "-", present).slice(1);
   const listed = rows.filter((r) => r[3] !== "(tidak ada di daftar)");
   const sum = (list: Value[][], i: number) => list.reduce((n, r) => n + (Number(r[i]) || 0), 0);
@@ -32,6 +32,7 @@ export function summarize(invitees: Invitee[], guests: Guest[], present: Present
   ];
   const day: Value[][] = [
     line("Hadir", came, sum(came, 9)),
+    ...["Scan QR", "Input manual"].map((how) => { const list = came.filter((r) => r[17] === how); return line(`   • lewat ${how}`, list, sum(list, 9)); }),
     line("Tidak hadir", absent),
     ...REASONS.map((label) => line(`   • ${label}`, told.filter((r) => reasonOf(r) === label))),
     line("   • Berhalangan tanpa alasan", told.filter((r) => !r[16])),
@@ -54,8 +55,8 @@ export function attendanceReport(title: string, invitees: Invitee[], guests: Gue
     ["Kehadiran hari H (dari absensi)", "Undangan", "Orang", "Persen"],
     ...day,
   ];
-  const head = ["No", "Nama", "Kategori", "Meja", "Diundang (orang)", "Konfirmasi", "Akan hadir (orang)", "Alasan berhalangan", "Datang hari H (orang)", "Jam datang", "Ucapan"];
-  const detail: Value[][] = [head, ...rows.map((r, i) => [i + 1, r[0], r[11], r[12], r[2], r[5], r[6], r[16], r[9], r[10], r[7]])];
+  const head = ["No", "Nama", "Kategori", "Meja", "Diundang (orang)", "Konfirmasi", "Akan hadir (orang)", "Alasan berhalangan", "Datang hari H (orang)", "Jam datang", "Ucapan", "Cara dicatat"];
+  const detail: Value[][] = [head, ...rows.map((r, i) => [i + 1, r[0], r[11], r[12], r[2], r[5], r[6], r[16], r[9], r[10], r[7], r[3] === "(tidak ada di daftar)" && r[17] ? `${r[17]} (di luar daftar)` : r[17]])];
 
   const esc = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, " ").toWellFormed().replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   // Teks ditulis sebagai teks biasa, jadi nama atau alasan yang diawali "=" tidak menjadi rumus.
@@ -77,6 +78,6 @@ export function attendanceReport(title: string, invitees: Invitee[], guests: Gue
     "xl/_rels/workbook.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${[1, 2].map((i) => `<Relationship Id="rId${i}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId3" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
     "xl/styles.xml": styles,
     "xl/worksheets/sheet1.xml": sheet([38, 14, 10, 10], summary, [0, summary.findIndex((r) => r[0] === "Kehadiran hari H (dari absensi)")], `Laporan Kehadiran ${title}`),
-    "xl/worksheets/sheet2.xml": sheet([6, 30, 12, 8, 12, 18, 12, 36, 14, 10, 50], detail, [0], `Daftar Tamu ${title}`),
+    "xl/worksheets/sheet2.xml": sheet([6, 30, 12, 8, 12, 18, 12, 36, 14, 10, 50, 28], detail, [0], `Daftar Tamu ${title}`),
   });
 }

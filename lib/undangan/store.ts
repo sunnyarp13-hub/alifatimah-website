@@ -31,7 +31,7 @@ async function rest(query: string, init: RequestInit = {}, prefer = "return=mini
   return text ? JSON.parse(text) : null;
 }
 
-interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string; gate?: string; staff?: string; souvenir?: boolean }
+interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string; gate?: string; staff?: string; souvenir?: boolean; manual?: boolean }
 interface PhotoRow { slug: string; n: number; data: string; version: number; x?: number; y?: number }
 export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
 type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[]; foto?: PhotoRow[] };
@@ -208,13 +208,19 @@ export async function listPresent(slug: string): Promise<Present[]> {
   const rows: PresentRow[] = online()
     ? await rest(`hadir?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
     : ((await load()).hadir ?? []).filter((h) => h.slug === slug).reverse();
-  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at, gate: h.gate ?? "", staff: h.staff ?? "", souvenir: h.souvenir === true }));
+  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at, gate: h.gate ?? "", staff: h.staff ?? "", souvenir: h.souvenir === true, manual: h.manual }));
 }
 
 /** Nama yang sama tidak dicatat dua kali: waktu kedatangan pertama yang dipakai. */
-export async function addPresent(slug: string, name: string, count: number, gate: string, staff: string) {
-  const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, gate, staff, souvenir: false, created_at: new Date().toISOString() };
-  if (online()) await rest("hadir", { method: "POST", body: JSON.stringify(next) }, "return=minimal,resolution=ignore-duplicates");
+export async function addPresent(slug: string, name: string, count: number, gate: string, staff: string, manual: boolean) {
+  const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, gate, staff, manual, souvenir: false, created_at: new Date().toISOString() };
+  if (online()) {
+    const base: PresentRow = { ...next };
+    delete base.manual;
+    const insert = (row: object) => rest("hadir", { method: "POST", body: JSON.stringify(row) }, "return=minimal,resolution=ignore-duplicates");
+    // Kolom manual baru ada setelah supabase/manual.sql dijalankan; absensi tidak boleh gagal karenanya.
+    await insert(next).catch(() => insert(base));
+  }
   else await mutate((db) => { if (!(db.hadir ??= []).some((h) => h.slug === slug && h.name_key === next.name_key)) db.hadir.push(next); });
 }
 

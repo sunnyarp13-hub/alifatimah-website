@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present, vipLabel } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present, vipLabel, recordedBy } from "@/lib/undangan/details";
 import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, guestLink, inviteText, whatsapp } from "./client";
 import CopyButton from "./CopyButton";
@@ -99,7 +99,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
       const answers = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g]));
       const rows = guestList.map((g) => {
         const a = answers.get(g.name.toLowerCase());
-        return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Masih Ragu", count: a?.attendance === "hadir" ? a.count : "", reason: a?.reason ?? "", arrived: present.find((p) => p.name.toLowerCase() === g.name.toLowerCase())?.count ?? "" };
+        return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Masih Ragu", count: a?.attendance === "hadir" ? a.count : "", reason: a?.reason ?? "", arrived: present.find((p) => p.name.toLowerCase() === g.name.toLowerCase())?.count ?? "", how: recordedBy(present.find((p) => p.name.toLowerCase() === g.name.toLowerCase())) };
       });
       const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, title, guests: rows }) });
       if (!res.ok) throw new Error();

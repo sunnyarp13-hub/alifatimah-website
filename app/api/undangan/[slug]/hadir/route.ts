@@ -37,7 +37,7 @@ export async function POST(request: Request, { params }: Context) {
     const pax = (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase())?.pax || 10;
     const gate = typeof body?.gate === "string" ? body.gate.trim().slice(0, 30) : "";
     const staff = typeof body?.staff === "string" ? body.staff.trim().slice(0, 30) : "";
-    await addPresent(slug, name, Math.min(pax, Math.max(1, Math.round(Number(body?.count)) || 1)), gate, staff);
+    await addPresent(slug, name, Math.min(pax, Math.max(1, Math.round(Number(body?.count)) || 1)), gate, staff, body?.manual === true);
     after(() => syncSheet(slug, new URL(request.url).origin));
     return Response.json({ present: await listPresent(slug) });
   } catch (e) { return storeError(e); }

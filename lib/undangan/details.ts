@@ -108,7 +108,10 @@ export function sanitizeInvitees(input: unknown): Invitee[] {
 }
 
 /** Tamu yang benar-benar datang di hari H. */
-export interface Present { name: string; count: number; createdAt: string; gate: string; staff: string; souvenir: boolean }
+export interface Present { name: string; count: number; createdAt: string; gate: string; staff: string; souvenir: boolean; manual?: boolean }
+
+/** Cara kehadiran dicatat; kosong bila kolomnya belum ada di database. */
+export const recordedBy = (p: Present | undefined) => (p?.manual === undefined ? "" : p.manual ? "Input manual" : "Scan QR");
 
 export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);
