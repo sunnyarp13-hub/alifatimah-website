@@ -76,9 +76,21 @@ const same = (a: string, b: string) => timingSafeEqual(createHash("sha256").upda
 /** Kunci admin Alifatimah per undangan; tautan kelola klien tetap berlaku. Ganti ADMIN_PASSWORD untuk mencabutnya. */
 const adminOf = (keyHash: string) => (adminReady() ? createHmac("sha256", process.env.ADMIN_PASSWORD!).update(`${keyHash}:admin`).digest("base64url") : "");
 const owns = (r: Row, key: string) => Boolean(key) && (same(hash(key), r.key_hash) || (adminReady() && same(key, adminOf(r.key_hash))));
+/** Kunci dari pintu klien. Mencabut kode mematikan kunci ini. */
+const clientOf = (keyHash: string, code: string) => (adminReady() ? createHmac("sha256", process.env.ADMIN_PASSWORD!).update(`${keyHash}:klien:${code}`).digest("base64url") : "");
+export async function clientKey(slug: string, code: string) {
+  const r = await row(slug);
+  return r ? clientOf(r.key_hash, code) : "";
+}
+async function canManage(r: Row, key: string) {
+  if (owns(r, key)) return true;
+  if (!key || !adminReady()) return false;
+  const codes: AccessCode[] = online() ? await rest(`kode?slug=eq.${r.slug}&select=*`) : ((await load()).kode ?? []).filter((k) => k.slug === r.slug);
+  return codes.some((k) => same(key, clientOf(r.key_hash, k.code)));
+}
 export async function isOwner(slug: string, key: string) {
   const r = await row(slug);
-  return Boolean(r && owns(r, key));
+  return r ? canManage(r, key) : false;
 }
 export async function adminKey(slug: string) {
   const r = await row(slug);
@@ -114,15 +126,8 @@ async function claim(code: string, slug: string) {
   return won;
 }
 
-export async function resetKey(slug: string) {
-  const key = randomBytes(18).toString("base64url");
-  if (online()) await rest(`undangan?slug=eq.${slug}`, { method: "PATCH", body: JSON.stringify({ key_hash: hash(key) }) });
-  else await mutate((db) => { Object.assign(db.undangan.find((u) => u.slug === slug) ?? {}, { key_hash: hash(key) }); });
-  return key;
-}
-
 /** Nama yang dipakai halaman tetap di bawah /undangan. */
-const RESERVED = ["admin", "buat", "foto", "hadir", "kelola", "lihat", "sapa", "studio", "tema", "u", "aisyah-ahmad", "aisyah-ahmad-noir"];
+const RESERVED = ["admin", "buat", "masuk", "foto", "hadir", "kelola", "lihat", "sapa", "studio", "tema", "u", "aisyah-ahmad", "aisyah-ahmad-noir"];
 export const slugTaken = async (slug: string) => RESERVED.includes(slug) || Boolean(await row(slug));
 
 /** `null` bila kode sudah dipakai. */
@@ -190,7 +195,7 @@ export async function staffKey(slug: string) {
 export async function isStaff(slug: string, key: string) {
   const r = await row(slug);
   if (!r || !key) return false;
-  return same(key, staffOf(r.key_hash)) || owns(r, key);
+  return same(key, staffOf(r.key_hash)) || canManage(r, key);
 }
 
 export async function listPresent(slug: string): Promise<Present[]> {

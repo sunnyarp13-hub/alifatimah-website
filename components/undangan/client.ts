@@ -5,6 +5,9 @@ import { sanitizeDetails, type Details } from "@/lib/undangan/details";
 export const DRAFT = "alifatimah-studio";
 export const EVENT = "alifatimah-acara";
 export const OWNED = "alifatimah-undangan-saya";
+export const STEP = "alifatimah-langkah";
+export const CODE = "alifatimah-kode";
+export const LINK = "alifatimah-tautan";
 export type Owned = { slug: string; key: string };
 
 export function read(key: string): unknown {

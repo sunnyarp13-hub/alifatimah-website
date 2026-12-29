@@ -1,0 +1,23 @@
+/** Pergantian undangan di satu HP: draf milik undangan lain tidak boleh terbawa. */
+import { CODE, DRAFT, EVENT, LINK, loadOwned, OWNED, read, STEP, write } from "./client";
+import { draftSource } from "./photos";
+import { saveSongDraft } from "./songDraft";
+import { SLOT_COUNT } from "@/lib/undangan/details";
+
+async function clearDraft() {
+  for (const key of [DRAFT, EVENT, OWNED, STEP, LINK, CODE]) localStorage.removeItem(key);
+  for (let n = 0; n < SLOT_COUNT; n++) await draftSource.remove(n).catch(() => {});
+  await saveSongDraft(null);
+}
+
+/** Menyiapkan form untuk undangan baru dengan kode ini. Draf dengan kode yang sama dipertahankan. */
+export async function startNew(code: string) {
+  const before = String(read(CODE) ?? "");
+  if (loadOwned() || (before && before !== code)) await clearDraft();
+  write(CODE, code);
+}
+
+/** Sebelum membuka undangan yang sudah ada. */
+export async function openExisting(slug: string) {
+  if (loadOwned()?.slug !== slug) await clearDraft();
+}

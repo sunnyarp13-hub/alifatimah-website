@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/scene/renderer";
 import type { SceneConfig } from "@/lib/scene/config";
 import { MAX_AGENDA, MAX_GIFTS, SLOT, STORY_SLOTS, type Agenda, type Details, type Story } from "@/lib/undangan/details";
 import { MAX_SONG, MAX_SONG_SECONDS, SONG_PART } from "@/lib/undangan/music";
-import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write } from "../client";
+import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write, CODE, LINK, STEP } from "../client";
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
 import StickerStudio from "../StickerStudio";
@@ -21,17 +21,16 @@ import { field, primary, secondary } from "./ui";
 
 const STEPS = ["Mempelai", "Cerita & foto", "Acara", "Terbitkan"] as const;
 const AR_RUM = "“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.” (QS. Ar-Rum: 21)";
-const STEP = "alifatimah-langkah";
-const CODE = "alifatimah-kode";
-const LINK = "alifatimah-tautan";
 
 /** Form untuk HP: semua isian opsional kecuali nama panggilan, lalu terbitkan. */
 export default function Wizard() {
   const [config, setConfig] = useState(loadDesign);
   const [details, setDetails] = useState(loadDetails);
   const [owned, setOwned] = useState(loadOwned);
+  // Tanpa kode dan tanpa undangan: harus lewat pintu klien dulu.
+  const [locked] = useState(() => !loadOwned() && !read(CODE));
   const [step, setStep] = useState(() => Math.min(STEPS.length - 1, Math.max(0, Math.floor(Number(read(STEP)) || 0))));
-  const [code, setCode] = useState(() => String(read(CODE) ?? ""));
+  const [code] = useState(() => String(read(CODE) ?? ""));
   const [link, setLink] = useState(() => String(read(LINK) ?? ""));
   // Pengguna harus menyatakan data sudah benar sebelum dipublikasikan.
   const [checked, setChecked] = useState(false);
@@ -61,6 +60,8 @@ export default function Wizard() {
     return () => { alive = false; };
   }, []);
 
+  useEffect(() => { if (locked) location.replace("/undangan/masuk"); }, [locked]);
+
   const patch = (p: Partial<SceneConfig>) => { setSaved(false); setChecked(false); setConfig((c) => ({ ...c, ...p })); };
   const event = (p: Partial<Details>) => { setSaved(false); setChecked(false); setDetails((d) => ({ ...d, ...p })); };
   const go = (n: number) => { setStep(n); setMessage(""); body.current?.scrollTo(0, 0); };
@@ -87,21 +88,10 @@ export default function Wizard() {
     event({ music: "upload" });
   }
 
-  async function recover() {
-    setBusy(true); setMessage("");
-    try {
-      const res = await fetch("/api/undangan/pulihkan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message ?? "Gagal memulihkan.");
-      write(OWNED, { slug: data.slug, key: data.key });
-      router.push(`/undangan/kelola/${data.slug}#k=${data.key}`);
-    } catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); setBusy(false); }
-  }
-
   async function publish() {
     if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama panggilan kedua mempelai dulu."); }
     const target = owned;
-    if (!target && !code.trim()) return setMessage("Masukkan kode akses dari Alifatimah.");
+    if (!target && !code.trim()) return router.push("/undangan/masuk");
     if (!target && details.music === "upload" && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
     setBusy(true); setMessage("");
     try {
@@ -131,6 +121,8 @@ export default function Wizard() {
     } catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); }
     finally { setBusy(false); }
   }
+
+  if (locked) return null;
 
   const origin = location.origin;
   const agendaText = details.agenda.map((a) => [a.name, a.time, a.place].filter(Boolean).join(" ")).filter(Boolean).join("; ");
@@ -298,12 +290,7 @@ export default function Wizard() {
                 </dl>
               </div>
               <label className="flex min-h-11 items-center gap-2 text-sm font-semibold"><input type="checkbox" className="size-5 accent-violet" checked={checked} onChange={(e) => setChecked(e.target.checked)} />Data sudah saya periksa dan benar</label>
-              {!owned && (
-                <label className="block text-sm font-medium">Kode akses
-                  <input className={`${field} mt-1 font-mono uppercase`} autoCapitalize="characters" autoComplete="off" maxLength={20} placeholder="ALF-XXXX-XXXX" value={code} onChange={(e) => setCode(e.target.value)} />
-                  <span className="mt-1 block text-xs font-normal text-muted">Khusus klien Alifatimah. Satu kode untuk satu undangan.</span>
-                </label>
-              )}
+              {!owned && <p className="text-sm">Kode akses: <b className="font-mono">{code}</b> · <Link className="underline" href="/undangan/masuk">Ganti kode</Link></p>}
               {!owned && (
                 <label className="block text-sm font-medium">Nama tautan sendiri (opsional)
                   <input className={`${field} mt-1`} autoCapitalize="none" autoComplete="off" maxLength={60} placeholder="zahra-hasan" value={link} onChange={(e) => setLink(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))} />
@@ -311,8 +298,7 @@ export default function Wizard() {
                 </label>
               )}
               <button type="button" className={primary} disabled={busy || !checked} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Terbitkan perubahan" : "Terbitkan undangan"}</button>
-              {!owned && <button type="button" className="text-sm underline" disabled={busy || !code.trim()} onClick={() => confirm("Terbitkan tautan kelola baru? Tautan kelola yang lama tidak berlaku lagi.") && recover()}>Sudah pernah membuat? Pulihkan tautan kelola</button>}
-              {owned && <button type="button" className="text-sm underline" onClick={() => { if (!confirm("Lepas undangan ini dari perangkat? Simpan dulu tautan kelolanya.")) return; localStorage.removeItem(OWNED); setOwned(null); setSaved(false); }}>Pakai kode lain (undangan baru)</button>}
+              {owned && <button type="button" className="text-sm underline" onClick={() => router.push("/undangan/masuk")}>Pakai kode lain</button>}
               <Card title="Buku Tamu (aktif, gratis)" hint="Unduh template, isi nama tamu, lalu impor. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
                 <div className="grid grid-cols-2 gap-2">
                   <a className={`${secondary} inline-flex items-center justify-center text-center`} href={`/undangan/template-daftar-tamu.xlsx${owned ? `?undangan=${owned.slug}` : ""}`} download="template-daftar-tamu.xlsx">Unduh template Excel</a>

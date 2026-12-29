@@ -1,10 +1,14 @@
 "use client";
 
+// Navigasi penuh disengaja (lihat catatan Safari di ClientLogin).
+/* eslint-disable @next/next/no-location-assign-relative-destination */
+
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { AccessCode } from "@/lib/undangan/store";
 import { copy, whatsapp } from "./client";
 import { field, primary, secondary } from "./scene/ui";
+import { startNew } from "./session";
 
 const SESSION = "alifatimah-admin";
 
@@ -33,7 +37,7 @@ export default function Admin() {
   }
   const refresh = async () => { setCodes((await call("GET")).codes); sessionStorage.setItem(SESSION, password); };
   const submit = (work: () => Promise<void>) => (e: FormEvent) => { e.preventDefault(); run(work); };
-  const invite = (k: AccessCode) => `Assalamu'alaikum ${k.client},\n\nIni kode akses undangan digital Anda: ${k.code}\nBuat undangan di: ${location.origin}/undangan/buat`;
+  const invite = (k: AccessCode) => `Assalamu'alaikum ${k.client},\n\nIni kode akses undangan digital Anda: ${k.code}\nBuat dan kelola undangan di: ${location.origin}/undangan/masuk`;
 
   return (
     <div className="min-h-screen bg-[#f7f1f9] px-4 pb-16 pt-8 text-ink">
@@ -64,12 +68,13 @@ export default function Admin() {
                 <div className="flex flex-wrap items-center gap-2">
                   <a className={secondary} href={whatsapp(invite(k))} target="_blank" rel="noopener noreferrer">Kirim WA</a>
                   <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(k.code)) && setMessage("Kode disalin.")}>Salin kode</button>
+                  {!k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { await startNew(k.code); router.push("/undangan/buat"); })}>Buat undangannya</button>}
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/${k.slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan</a>}
-                  {k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?kelola=${encodeURIComponent(slug)}`); router.push(`/undangan/kelola/${slug}#k=${key}`); })}>Kelola &amp; ubah</button>}
+                  {k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?kelola=${encodeURIComponent(slug)}`); location.assign(`/undangan/kelola/${slug}#k=${key}`); })}>Kelola &amp; ubah</button>}
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/foto/${k.slug}`}>Atur foto</a>}
                   {k.slug && <button type="button" className="min-h-11 px-2 text-sm underline" disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?petugas=${encodeURIComponent(slug)}`); setStaff((s) => ({ ...s, [slug]: `${location.origin}/undangan/hadir/${slug}#p=${key}` })); })}>Tautan petugas</button>}
                   <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy}
-                    onClick={() => confirm(`Cabut kode ${k.client}?${k.slug ? " Undangannya tetap ada, tetapi tautan kelola tidak bisa dipulihkan lagi." : ""}`) && run(async () => { await call("DELETE", { code: k.code }); await refresh(); })}>Cabut</button>
+                    onClick={() => confirm(`Cabut kode ${k.client}?${k.slug ? " Undangannya tetap ada, tetapi klien tidak bisa masuk lagi dengan kode ini." : ""}`) && run(async () => { await call("DELETE", { code: k.code }); await refresh(); })}>Cabut</button>
                 </div>
                 {k.slug && staff[k.slug] && (
                   <div className="grid gap-2 rounded-xl bg-[#f7f1f9] p-3">

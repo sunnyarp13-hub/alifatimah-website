@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const body = await readBody(request, 3_500_000);
   if (!body) return fail(413, "Data tidak valid atau gambar terlalu besar.");
   const code = cleanCode(body.code);
-  const used = "Kode ini sudah dipakai. Gunakan tautan kelola Anda, atau pulihkan tautan.";
+  const used = "Kode ini sudah dipakai. Masuk lewat \"Saya Klien\" untuk membukanya.";
   const custom = typeof body.link === "string" ? body.link.trim().toLowerCase() : "";
   if (custom && !validSlug(custom)) return fail(400, "Nama tautan: 3-60 karakter, huruf kecil, angka, dan tanda hubung.");
   try {
