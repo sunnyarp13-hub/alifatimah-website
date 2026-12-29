@@ -1,7 +1,7 @@
 /** Satu tabel undangan untuk unduhan Excel dan Google Sheet. */
 import { ATTENDANCE, type Guest, type Invitee, type Present } from "./details";
 
-export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi", "Datang hari H (orang)", "Jam datang"];
+export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi", "Datang hari H (orang)", "Jam datang", "Kategori", "Meja", "Pintu masuk", "Petugas", "Suvenir"];
 
 /** `guests` berurutan dari yang terbaru; jawaban terakhir tiap nama yang dipakai. */
 export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: string, present: Present[] = []): (string | number)[][] {
@@ -9,10 +9,15 @@ export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: strin
   for (const g of guests) if (!replies.has(g.name.toLowerCase())) replies.set(g.name.toLowerCase(), g);
   const listed = new Set(invitees.map((i) => i.name.toLowerCase()));
   const reply = (r: Guest | undefined) => (r ? [ATTENDANCE[r.attendance], r.count, r.message, new Date(r.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })] : ["Belum konfirmasi", "", "", ""]);
+  const info = new Map(invitees.map((i) => [i.name.toLowerCase(), i]));
   const arrived = new Map(present.map((p) => [p.name.toLowerCase(), p]));
   const seen = (name: string) => {
     const p = arrived.get(name.toLowerCase());
-    return p ? [p.count, new Date(p.createdAt).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })] : ["", ""];
+    const i = info.get(name.toLowerCase());
+    return [
+      ...(p ? [p.count, new Date(p.createdAt).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })] : ["", ""]),
+      i?.vip ? "VIP" : "", i?.table ?? "", p?.gate ?? "", p?.staff ?? "", p?.souvenir ? "Sudah diambil" : "",
+    ];
   };
   // Tamu yang datang tanpa ada di daftar maupun buku tamu.
   const walkIns = present.filter((p) => !listed.has(p.name.toLowerCase()) && !replies.has(p.name.toLowerCase()));

@@ -1,21 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import type { Present } from "@/lib/undangan/details";
 import { read, write } from "./client";
+import { loadStaffKey, saveStaffKey, type StaffData as Data } from "./staff";
 import { field, primary, secondary } from "./scene/ui";
 
-type Data = { title: string; invitees: { name: string; pax: number }[]; present: Present[] };
+const GATE = "alifatimah-pintu";
+const STAFF = "alifatimah-nama-petugas";
 const time = (iso: string) => new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
 
 /** Meja penerima tamu: pindai QR dengan kamera, atau cari nama. */
 export default function CheckIn({ slug }: { slug: string }) {
-  const store = `alifatimah-petugas-${slug}`;
-  const [key, setKey] = useState(() => {
-    const fromHash = location.hash.startsWith("#p=") ? location.hash.slice(3) : "";
-    if (fromHash) write(store, fromHash);
-    return fromHash || (read(store) as string | null) || "";
-  });
+  const [key, setKey] = useState(() => loadStaffKey(slug));
+  const [gate, setGate] = useState(() => String(read(GATE) ?? ""));
+  const [staff, setStaff] = useState(() => String(read(STAFF) ?? ""));
   const [scanned, setScanned] = useState(() => (new URLSearchParams(location.search).get("t") ?? "").trim().slice(0, 60));
   const [data, setData] = useState<Data | null>(null);
   const [search, setSearch] = useState("");
@@ -36,12 +34,17 @@ export default function CheckIn({ slug }: { slug: string }) {
     try { setData(await call("GET")); setMessage(""); }
     catch (e) { explain(e); }
   }, [call]);
-  useEffect(() => { const t = setTimeout(refresh, 0); return () => clearTimeout(t); }, [refresh]);
+  // Muat ulang berkala agar catatan dari pintu lain ikut terlihat.
+  useEffect(() => {
+    const first = setTimeout(refresh, 0);
+    const again = setInterval(() => document.visibilityState === "visible" && refresh(), 10_000);
+    return () => { clearTimeout(first); clearInterval(again); };
+  }, [refresh]);
 
-  async function change(method: "POST" | "DELETE", name: string, people = 1) {
+  async function change(method: "POST" | "DELETE" | "PATCH", name: string, extra: object = {}) {
     setBusy(true); setMessage("");
     try {
-      const { present } = await call(method, { name, count: people });
+      const { present } = await call(method, { name, ...extra });
       setData((d) => d && { ...d, present });
     } catch (e) { explain(e); }
     finally { setBusy(false); }
@@ -52,7 +55,7 @@ export default function CheckIn({ slug }: { slug: string }) {
     e.preventDefault();
     const found = /#p=([A-Za-z0-9_-]+)/.exec(pasted)?.[1];
     if (!found) return setMessage("Tautan petugas tidak lengkap. Salin seluruh tautannya.");
-    write(store, found);
+    saveStaffKey(slug, found);
     setMessage("");
     setKey(found);
   }
@@ -74,7 +77,8 @@ export default function CheckIn({ slug }: { slug: string }) {
   const here = new Map(data.present.map((p) => [p.name.toLowerCase(), p]));
   const invited = data.invitees.find((g) => g.name.toLowerCase() === scanned.toLowerCase());
   const arrived = here.get(scanned.toLowerCase());
-  const people = count || invited?.pax || 1;
+  const max = invited?.pax || 10;
+  const people = Math.min(count || invited?.pax || 1, max);
   const query = search.trim().toLowerCase();
   const matches = query ? data.invitees.filter((g) => g.name.toLowerCase().includes(query)).slice(0, 30) : [];
 
@@ -87,19 +91,36 @@ export default function CheckIn({ slug }: { slug: string }) {
           <p className="mt-1 text-sm">{data.present.length} dari {data.invitees.length} undangan · {data.present.reduce((n, p) => n + p.count, 0)} orang</p>
         </div>
         {message && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+        <label className="text-sm">Nama petugas
+          <input className={`${field} mt-1`} maxLength={30} autoComplete="name" placeholder="Nama Anda" value={staff} onChange={(e) => { setStaff(e.target.value); write(STAFF, e.target.value); }} />
+        </label>
+        <div className="flex items-end gap-2">
+          <label className="flex-1 text-sm">Nama pintu (opsional)
+            <input className={`${field} mt-1`} maxLength={30} placeholder="Pintu utama" value={gate} onChange={(e) => { setGate(e.target.value); write(GATE, e.target.value); }} />
+          </label>
+          <a className={secondary} href={`/undangan/sapa/${slug}`} target="_blank" rel="noopener">Layar sapa</a>
+        </div>
 
         {scanned && (
           <div className={`grid gap-3 rounded-2xl border-2 bg-white p-5 text-center ${arrived ? "border-emerald-600" : invited ? "border-violet" : "border-amber-500"}`}>
             <p className="break-words font-serif text-3xl">{scanned}</p>
+            {invited?.vip && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold text-ink">VIP</p>}
+            {invited?.table && <p className="text-lg font-semibold">Meja {invited.table}</p>}
             {!invited && <p className="text-sm font-semibold text-amber-700">Tidak ada di daftar undangan</p>}
             {arrived ? (
-              <p role="status" className="font-semibold text-emerald-700">✓ Sudah hadir, {arrived.count} orang, pukul {time(arrived.createdAt)}</p>
+              <>
+                <p role="status" className="font-semibold text-emerald-700">✓ Sudah hadir, {arrived.count} orang, pukul {time(arrived.createdAt)}{arrived.gate && `, ${arrived.gate}`}{arrived.staff && ` · oleh ${arrived.staff}`}</p>
+                <label className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold">
+                  <input type="checkbox" className="size-5 accent-violet" checked={arrived.souvenir} disabled={busy} onChange={(e) => change("PATCH", arrived.name, { souvenir: e.target.checked })} />Suvenir sudah diambil
+                </label>
+              </>
             ) : (
               <>
                 <label className="text-sm">Jumlah orang datang{invited?.pax ? ` (diundang ${invited.pax})` : ""}
-                  <select className={`${field} mt-1`} value={people} onChange={(e) => setCount(Number(e.target.value))}>{Array.from({ length: 10 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}</select>
+                  <select className={`${field} mt-1`} value={people} onChange={(e) => setCount(Number(e.target.value))}>{Array.from({ length: max }, (_, i) => <option key={i + 1}>{i + 1}</option>)}</select>
                 </label>
-                <button type="button" className={primary} disabled={busy} onClick={() => change("POST", scanned, people)}>Tandai hadir</button>
+                <button type="button" className={primary} disabled={busy || !staff.trim()} onClick={() => change("POST", scanned, { count: people, gate, staff })}>Tandai hadir</button>
+                {!staff.trim() && <p className="text-sm text-amber-700">Isi nama petugas di atas dulu.</p>}
               </>
             )}
             <button type="button" className="text-sm underline" onClick={() => { setScanned(""); setCount(0); history.replaceState(history.state, "", location.pathname); refresh(); }}>Tamu berikutnya</button>
@@ -123,7 +144,7 @@ export default function CheckIn({ slug }: { slug: string }) {
         <ul className="grid gap-2">
           {data.present.map((p) => (
             <li key={p.name} className="flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm">
-              <span className="mr-auto break-words">{p.name} · {p.count} orang · {time(p.createdAt)}</span>
+              <button type="button" className="mr-auto min-h-11 break-words text-left" onClick={() => { setScanned(p.name); scrollTo(0, 0); }}>{p.name} · {p.count} orang · {time(p.createdAt)}{p.gate && ` · ${p.gate}`}{p.staff && ` · ${p.staff}`}{p.souvenir && " · 🎁"}</button>
               <button type="button" className="min-h-11 px-2 text-red-700 underline" disabled={busy} onClick={() => confirm(`Batalkan kehadiran ${p.name}?`) && change("DELETE", p.name)}>Batal</button>
             </li>
           ))}

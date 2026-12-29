@@ -30,9 +30,10 @@ async function rest(query: string, init: RequestInit = {}, prefer = "return=mini
   return text ? JSON.parse(text) : null;
 }
 
-interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string }
+interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string; gate?: string; staff?: string; souvenir?: boolean }
+interface PhotoRow { slug: string; n: number; data: string; version: number; x?: number; y?: number }
 export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
-type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[] };
+type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[]; foto?: PhotoRow[] };
 const online = () => {
   if (SUPABASE && SECRET) return true;
   // Di Vercel sistem file tidak menetap, jadi tanpa database fitur ini dimatikan.
@@ -111,11 +112,13 @@ export async function resetKey(slug: string) {
   return key;
 }
 
+export const slugTaken = async (slug: string) => Boolean(await row(slug));
+
 /** `null` bila kode sudah dipakai. */
-export async function createInvitation(code: string, design: SceneConfig, details: Details) {
+export async function createInvitation(code: string, design: SceneConfig, details: Details, custom = "") {
   const base = `${design.bride} ${design.groom}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "undangan";
   // Akhiran acak agar tautan tamu tidak mudah ditebak.
-  const slug = `${base}-${randomBytes(3).toString("hex")}`;
+  const slug = custom || `${base}-${randomBytes(3).toString("hex")}`;
   const key = randomBytes(18).toString("base64url");
   const next: Row = { slug, key_hash: hash(key), design, details };
   if (online()) await rest("undangan", { method: "POST", body: JSON.stringify(next) });
@@ -185,14 +188,44 @@ export async function listPresent(slug: string): Promise<Present[]> {
   const rows: PresentRow[] = online()
     ? await rest(`hadir?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
     : ((await load()).hadir ?? []).filter((h) => h.slug === slug).reverse();
-  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at }));
+  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at, gate: h.gate ?? "", staff: h.staff ?? "", souvenir: h.souvenir === true }));
 }
 
 /** Nama yang sama tidak dicatat dua kali: waktu kedatangan pertama yang dipakai. */
-export async function addPresent(slug: string, name: string, count: number) {
-  const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, created_at: new Date().toISOString() };
+export async function addPresent(slug: string, name: string, count: number, gate: string, staff: string) {
+  const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, gate, staff, souvenir: false, created_at: new Date().toISOString() };
   if (online()) await rest("hadir", { method: "POST", body: JSON.stringify(next) }, "return=minimal,resolution=ignore-duplicates");
   else await mutate((db) => { if (!(db.hadir ??= []).some((h) => h.slug === slug && h.name_key === next.name_key)) db.hadir.push(next); });
+}
+
+export async function setSouvenir(slug: string, name: string, souvenir: boolean) {
+  const nameKey = name.toLowerCase();
+  if (online()) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(nameKey)}`, { method: "PATCH", body: JSON.stringify({ souvenir }) });
+  else await mutate((db) => { Object.assign(db.hadir?.find((h) => h.slug === slug && h.name_key === nameKey) ?? {}, { souvenir }); });
+}
+
+export async function listPhotos(slug: string): Promise<{ n: number; version: number; x: number; y: number }[]> {
+  if (!validSlug(slug)) return [];
+  const rows: PhotoRow[] = online() ? await rest(`foto?slug=eq.${slug}&select=n,version,x,y&order=n`) : ((await load()).foto ?? []).filter((f) => f.slug === slug);
+  return rows.map(({ n, version, x = 50, y = 50 }) => ({ n, version, x, y })).sort((a, b) => a.n - b.n);
+}
+export async function getPhoto(slug: string, n: number): Promise<Buffer | null> {
+  if (!validSlug(slug)) return null;
+  const r: PhotoRow | undefined = online() ? (await rest(`foto?slug=eq.${slug}&n=eq.${n}&select=data`))[0] : (await load()).foto?.find((f) => f.slug === slug && f.n === n);
+  return r ? Buffer.from(r.data, "base64") : null;
+}
+export async function savePhoto(slug: string, n: number, data: Buffer, x: number, y: number) {
+  const next: PhotoRow = { slug, n, data: data.toString("base64"), version: Date.now(), x, y };
+  if (online()) await rest("foto", { method: "POST", body: JSON.stringify(next) }, "return=minimal,resolution=merge-duplicates");
+  else await mutate((db) => { db.foto = [...(db.foto ?? []).filter((f) => f.slug !== slug || f.n !== n), next]; });
+}
+export async function movePhoto(slug: string, n: number, x: number, y: number) {
+  if (online()) await rest(`foto?slug=eq.${slug}&n=eq.${n}`, { method: "PATCH", body: JSON.stringify({ x, y }) });
+  else await mutate((db) => { Object.assign(db.foto?.find((f) => f.slug === slug && f.n === n) ?? {}, { x, y }); });
+}
+export async function removePhoto(slug: string, n: number) {
+  if (online()) await rest(`foto?slug=eq.${slug}&n=eq.${n}`, { method: "DELETE" });
+  else await mutate((db) => { db.foto = db.foto?.filter((f) => f.slug !== slug || f.n !== n); });
 }
 
 export async function removePresent(slug: string, name: string) {

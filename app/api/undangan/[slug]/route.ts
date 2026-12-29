@@ -8,7 +8,7 @@ type Context = { params: Promise<{ slug: string }> };
 // Hanya pemilik (pemegang kunci) yang boleh membaca daftar tamu lengkap dan mengubah undangan.
 export async function GET(request: Request, { params }: Context) {
   const { slug } = await params;
-  if (limited(request, "kelola", 120)) return fail(429, "Terlalu banyak percobaan.");
+  if (limited(request, "kelola", 600)) return fail(429, "Terlalu banyak percobaan.");
   try {
     if (!(await isOwner(slug, request.headers.get("x-kunci") ?? ""))) return fail(403, "Tautan kelola tidak cocok.");
     return Response.json({ invitation: await getInvitation(slug), guests: await listGuests(slug), invitees: await getInvitees(slug), sheet: await getSheet(slug), staff: await staffKey(slug), present: await listPresent(slug).catch(() => null) });

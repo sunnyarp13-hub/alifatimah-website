@@ -69,7 +69,10 @@ export function toInvitees(rows: string[][]): Invitee[] {
   if (!filled.length) return [];
   const head = filled[0].map((v) => v.trim().toLowerCase());
   let name = head.findIndex((v) => /^(nama|name)\b/.test(v));
-  let phone = head.findIndex((v) => /(wa\b|whatsapp|\bhp\b|telp|telepon|nomor|phone)/.test(v));
+  // "Nomor meja" bukan nomor telepon.
+  let phone = head.findIndex((v) => !/meja/.test(v) && /(wa\b|whatsapp|\bhp\b|telp|telepon|nomor|phone)/.test(v));
+  const vip = head.findIndex((v) => /(vip|kategori)/.test(v));
+  const table = head.findIndex((v) => /(meja|table)/.test(v));
   let pax = head.findIndex((v) => /(jumlah|orang|pax)/.test(v));
   const hasHead = name >= 0;
   if (!hasHead) {
@@ -81,7 +84,7 @@ export function toInvitees(rows: string[][]): Invitee[] {
   return filled.slice(hasHead ? 1 : 0).map((r) => {
     let number = (r[phone] ?? "").trim();
     if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
-    return { name: (r[name] ?? "").trim(), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false };
+    return { name: (r[name] ?? "").trim(), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "" };
   }).filter((g) => g.name);
 }
 

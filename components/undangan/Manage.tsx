@@ -7,6 +7,8 @@ import { ATTENDANCE, sanitizeDetails, type Guest, type Invitee, type Present } f
 import type { Invitation } from "@/lib/undangan/store";
 import { DRAFT, EVENT, OWNED, copy, loadOwned, write } from "./client";
 import { downloadCsv } from "./csv";
+import PhotoEditor from "./PhotoEditor";
+import { usePhotos } from "./photos";
 import GuestList from "./GuestList";
 import SheetSync from "./SheetSync";
 import { primary, secondary } from "./scene/ui";
@@ -19,6 +21,9 @@ export default function Manage({ slug }: { slug: string }) {
     return fromHash || (saved?.slug === slug ? saved.key : "");
   });
   const [data, setData] = useState<{ invitation: Invitation; guests: Guest[]; invitees: Invitee[]; sheet: string; staff: string; present: Present[] | null } | null>(null);
+  const [mine] = useState(() => ({ slug, key }));
+  const { source, photos, setPhotos, error: photoError } = usePhotos(mine);
+  const [updated, setUpdated] = useState("");
   const [message, setMessage] = useState("");
 
   const refresh = useCallback(async () => {
@@ -26,11 +31,16 @@ export default function Manage({ slug }: { slug: string }) {
       const res = await fetch(`/api/undangan/${slug}`, { headers: { "x-kunci": key }, cache: "no-store" });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) return setMessage(body.message ?? "Gagal memuat.");
-      setData(body); setMessage("");
+      setData(body); setUpdated(new Date().toLocaleTimeString("id-ID"));
     } catch { setMessage("Tidak ada koneksi. Coba lagi."); }
   }, [slug, key]);
 
-  useEffect(() => { const t = setTimeout(refresh, 0); return () => clearTimeout(t); }, [refresh]);
+  // Angka diperbarui sendiri selama halaman terbuka di layar.
+  useEffect(() => {
+    const first = setTimeout(refresh, 0);
+    const again = setInterval(() => document.visibilityState === "visible" && refresh(), 10_000);
+    return () => { clearTimeout(first); clearInterval(again); };
+  }, [refresh]);
 
   if (!data) return <p role="status" className="grid min-h-screen place-content-center bg-[#f7f1f9] px-6 text-center text-ink">{message || "Memuat…"}</p>;
 
@@ -38,7 +48,21 @@ export default function Manage({ slug }: { slug: string }) {
   const title = `${invitation.design.bride} & ${invitation.design.groom}`;
   const guestUrl = `${location.origin}/undangan/u/${slug}`;
   const bookUrl = `${guestUrl}/tamu`;
-  const coming = guests.filter((g) => g.attendance === "hadir");
+  // Jawaban terakhir tiap nama yang dihitung.
+  const latest = [...new Map([...guests].reverse().map((g) => [g.name.toLowerCase(), g])).values()];
+  const answered = new Set(latest.map((g) => g.name.toLowerCase()));
+  const arrived = present ?? [];
+  const vips = new Set(invitees.filter((g) => g.vip).map((g) => g.name.toLowerCase()));
+  const stats: [string, number | string][] = [
+    ["Tamu diundang", invitees.length],
+    ["Akan hadir (orang)", latest.filter((g) => g.attendance === "hadir").reduce((n, g) => n + g.count, 0)],
+    ["Berhalangan", latest.filter((g) => g.attendance === "tidak").length],
+    ["Belum konfirmasi", invitees.filter((g) => !answered.has(g.name.toLowerCase())).length],
+    ["Sudah datang (orang)", arrived.reduce((n, p) => n + p.count, 0)],
+    ["VIP datang", `${arrived.filter((p) => vips.has(p.name.toLowerCase())).length}/${vips.size}`],
+    ["Suvenir diambil", arrived.filter((p) => p.souvenir).length],
+    ["Ucapan", guests.filter((g) => g.message).length],
+  ];
   function edit() {
     write(DRAFT, sanitize(invitation.design));
     write(EVENT, sanitizeDetails(invitation.details));
@@ -66,14 +90,20 @@ export default function Manage({ slug }: { slug: string }) {
       <div className="mx-auto grid max-w-xl gap-4">
         <h1 className="text-center text-3xl">{title}</h1>
         {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
-        <div className="grid grid-cols-3 gap-2 text-center">
-          {[["Orang hadir", coming.reduce((n, g) => n + g.count, 0)], ["Konfirmasi", guests.length], ["Berhalangan", guests.filter((g) => g.attendance === "tidak").length]].map(([label, n]) => (
+        <div className="grid grid-cols-2 gap-2 text-center sm:grid-cols-4">
+          {stats.map(([label, n]) => (
             <div key={label} className="rounded-2xl bg-white p-3"><p className="font-serif text-3xl">{n}</p><p className="text-xs text-muted">{label}</p></div>
           ))}
         </div>
+        <p className="text-center text-xs text-muted">Diperbarui otomatis · terakhir {updated}</p>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
-        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
-        {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di Safari (iPhone) atau Chrome (Android) pada HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/absensi.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
+        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={arrived} />
+        <details className="rounded-2xl bg-white p-4" open={invitation.details.style === "foto"}>
+          <summary className="min-h-11 cursor-pointer py-2 text-2xl">Foto undangan</summary>
+          {photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">Galeri belum aktif: jalankan supabase/fitur-baru.sql di Supabase.</p> : <PhotoEditor source={source} photos={photos} onChange={setPhotos} />}
+        </details>
+        {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di Safari (iPhone) atau Chrome (Android) pada HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/fitur-baru.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
+        {linkCard("Layar sapa", "Buka di laptop atau TV dekat pintu masuk: nama tamu muncul begitu petugas menandai hadir.", `${location.origin}/undangan/sapa/${slug}#p=${staff}`)}
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
         {linkCard("Tautan undangan", "Dikirim ke tamu: animasi, detail acara, dan buku tamu.", guestUrl)}
         {linkCard("Tautan buku tamu saja", "Untuk di meja penerima tamu atau dijadikan QR.", bookUrl)}

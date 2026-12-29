@@ -14,10 +14,11 @@ export default function Admin() {
   const [client, setClient] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [staff, setStaff] = useState<Record<string, string>>({});
 
-  async function call(method: "GET" | "POST" | "DELETE", body?: object) {
+  async function call(method: "GET" | "POST" | "DELETE", body?: object, query = "") {
     // Header hanya menerima ASCII, jadi kata sandi dikodekan.
-    const res = await fetch("/api/undangan/admin", { method, cache: "no-store", headers: { "x-admin": encodeURIComponent(password), "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+    const res = await fetch(`/api/undangan/admin${query}`, { method, cache: "no-store", headers: { "x-admin": encodeURIComponent(password), "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message ?? "Gagal.");
     return data;
@@ -62,9 +63,21 @@ export default function Admin() {
                   <a className={secondary} href={whatsapp(invite(k))} target="_blank" rel="noopener noreferrer">Kirim WA</a>
                   <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(k.code)) && setMessage("Kode disalin.")}>Salin kode</button>
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/u/${k.slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan</a>}
+                  {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/foto/${k.slug}`}>Atur foto</a>}
+                  {k.slug && <button type="button" className="min-h-11 px-2 text-sm underline" disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?petugas=${encodeURIComponent(slug)}`); setStaff((s) => ({ ...s, [slug]: `${location.origin}/undangan/hadir/${slug}#p=${key}` })); })}>Tautan petugas</button>}
                   <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy}
                     onClick={() => confirm(`Cabut kode ${k.client}?${k.slug ? " Undangannya tetap ada, tetapi tautan kelola tidak bisa dipulihkan lagi." : ""}`) && run(async () => { await call("DELETE", { code: k.code }); await refresh(); })}>Cabut</button>
                 </div>
+                {k.slug && staff[k.slug] && (
+                  <div className="grid gap-2 rounded-xl bg-[#f7f1f9] p-3">
+                    <p className="text-xs text-muted">Untuk petugas WO pada hari H. Buka di Safari atau Chrome, lalu isi nama petugas.</p>
+                    <p className="break-all text-sm">{staff[k.slug]}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a className={secondary} href={whatsapp(`Tautan petugas absensi ${k.client}:\n${staff[k.slug]}\nBuka di Safari (iPhone) atau Chrome (Android).`)} target="_blank" rel="noopener noreferrer">Kirim ke petugas</a>
+                      <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(staff[k.slug!])) && setMessage("Tautan petugas disalin.")}>Salin</button>
+                    </div>
+                  </div>
+                )}
               </div>
             ))}
           </>

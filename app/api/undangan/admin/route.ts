@@ -1,6 +1,6 @@
 import { adminReady, cleanCode, isAdmin, newCode } from "@/lib/undangan/codes";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
-import { addCode, listCodes, removeCode } from "@/lib/undangan/store";
+import { addCode, listCodes, removeCode, staffKey } from "@/lib/undangan/store";
 
 function refuse(request: Request) {
   if (limited(request, "admin", 100)) return fail(429, "Terlalu banyak percobaan. Coba lagi nanti.");
@@ -11,8 +11,12 @@ function refuse(request: Request) {
 export async function GET(request: Request) {
   const no = refuse(request);
   if (no) return no;
-  try { return Response.json({ codes: await listCodes() }); }
-  catch (e) { return storeError(e); }
+  const slug = new URL(request.url).searchParams.get("petugas");
+  try {
+    if (slug === null) return Response.json({ codes: await listCodes() });
+    const key = await staffKey(slug);
+    return key ? Response.json({ key }) : fail(404, "Undangan tidak ditemukan.");
+  } catch (e) { return storeError(e); }
 }
 
 export async function POST(request: Request) {

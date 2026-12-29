@@ -1,5 +1,5 @@
-/** File MP3 terlalu besar untuk localStorage, jadi draftnya disimpan di IndexedDB. */
-function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest) {
+/** Berkas terlalu besar untuk localStorage, jadi draftnya disimpan di IndexedDB. */
+export function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRequest) {
   return new Promise<T>((resolve, reject) => {
     const open = indexedDB.open("alifatimah-draft", 1);
     open.onupgradeneeded = () => open.result.createObjectStore("berkas");

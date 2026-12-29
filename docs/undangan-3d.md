@@ -98,3 +98,13 @@ Pembuatan undangan butuh kode (`supabase/kode-akses.sql`). Admin: `/undangan/adm
 ## QR dan absensi hari H
 
 Setiap tamu di daftar punya QR (`/undangan/hadir/<slug>?t=Nama`), tampil di halaman undangannya dan bisa dicetak. Petugas membuka tautan petugas (`#p=<kunci>`) sekali, lalu memindai dengan kamera HP. Tabel `hadir` ada di `supabase/absensi.sql`.
+
+## Fitur tambahan
+
+Jalankan `supabase/fitur-baru.sql` (pengganti `absensi.sql`). VIP, nomor meja, dan batas orang ada di daftar undangan. Tiket QR muncul setelah tamu menjawab hadir. Petugas: nama pintu, suvenir, layar sapa `/undangan/sapa/<slug>`. Galeri maks. 6 foto (≤300 KB, dikecilkan di perangkat). Lagu MP3 maks. 3 MB. Amplop digital hanya menampilkan rekening. Nama tautan sendiri hanya saat publikasi pertama.
+
+## Tema Foto
+
+`details.style`: "foto" (bawaan undangan baru) atau "kartun". Tempat foto: 0-5 galeri, 6 sampul, 7 pria, 8 wanita, 9-11 latar. Posisi x/y dalam persen. Sebelum publikasi foto disimpan sebagai draf di perangkat. Admin mengubah foto klien lewat `/undangan/foto/<slug>`.
+
+Petugas mengisi nama (tercatat di kolom `staff` dan ekspor). Admin mengambil tautan petugas dari daftar kode.

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Invitation from "@/components/undangan/Invitation";
 import { formatDate } from "@/lib/scene/renderer";
-import { getInvitation, getInvitees, listGuests } from "@/lib/undangan/store";
+import { getInvitation, getInvitees, listGuests, listPhotos } from "@/lib/undangan/store";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ to?: string | string[] }> };
 
@@ -24,8 +24,14 @@ async function Guest({ params, searchParams }: Props) {
   if (!data) notFound();
   const { to } = await searchParams;
   // Tamu lain hanya melihat nama dan ucapan, bukan rincian kehadiran.
-  const wishes = (await listGuests(slug)).filter((g) => g.message).slice(0, 100).map(({ name, message }) => ({ name, message }));
+  const guests = await listGuests(slug);
+  const wishes = guests.filter((g) => g.message).slice(0, 100).map(({ name, message }) => ({ name, message }));
   const name = (typeof to === "string" ? to : "").slice(0, 60);
   const found = name ? (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase()) : undefined;
-  return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} qrName={found?.name ?? ""} design={data.design} details={data.details} wishes={wishes} />;
+  // Tiket QR muncul bila jawaban terakhir tamu ini "hadir".
+  const reply = found && guests.find((g) => g.name.toLowerCase() === found.name.toLowerCase());
+  const ticket = found && { name: found.name, vip: found.vip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0 };
+  // Galeri dilewati bila tabel foto belum dibuat.
+  const photos = await listPhotos(slug).catch(() => []);
+  return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} ticket={ticket ?? null} photos={photos} design={data.design} details={data.details} wishes={wishes} />;
 }

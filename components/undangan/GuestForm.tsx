@@ -7,7 +7,7 @@ import { chip, field, primary } from "./scene/ui";
 export type Wish = { name: string; message: string };
 
 /** Buku tamu: konfirmasi kehadiran sekaligus ucapan. */
-export default function GuestForm({ slug, to = "", pax = 0, initial }: { slug: string; to?: string; pax?: number; initial: Wish[] }) {
+export default function GuestForm({ slug, to = "", pax = 0, initial, onReply }: { slug: string; to?: string; pax?: number; initial: Wish[]; onReply?: (name: string, attendance: Attendance, count: number) => void }) {
   const [name, setName] = useState(to);
   const [attendance, setAttendance] = useState<Attendance>("hadir");
   const [count, setCount] = useState(pax || 1);
@@ -24,6 +24,7 @@ export default function GuestForm({ slug, to = "", pax = 0, initial }: { slug: s
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message ?? "Gagal mengirim.");
       if (data.guest.message) setWishes((w) => [{ name: data.guest.name, message: data.guest.message }, ...w]);
+      onReply?.(data.guest.name, data.guest.attendance, data.guest.count);
       setState("done");
     } catch (err) { setState("idle"); setError(err instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (err as Error).message); }
   }
@@ -47,7 +48,7 @@ export default function GuestForm({ slug, to = "", pax = 0, initial }: { slug: s
           </div>
           {attendance !== "tidak" && (
             <label className="text-sm font-medium">Jumlah orang
-              <select className={`${field} mt-1`} value={count} onChange={(e) => setCount(Number(e.target.value))}>{Array.from({ length: Math.max(5, pax) }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}</select>
+              <select className={`${field} mt-1`} value={count} onChange={(e) => setCount(Number(e.target.value))}>{Array.from({ length: pax || 5 }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}</select>
             </label>
           )}
           <label className="text-sm font-medium">Ucapan &amp; doa

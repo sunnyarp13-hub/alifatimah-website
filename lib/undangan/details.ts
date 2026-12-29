@@ -1,8 +1,17 @@
 import { youtubeId } from "./music";
 
 /** Data acara dan buku tamu. Dipakai di server dan klien; semua masukan dianggap tidak dipercaya. */
-export interface Details { akad: string; resepsi: string; venue: string; address: string; maps: string; note: string; music: string }
-export const EMPTY_DETAILS: Details = { akad: "", resepsi: "", venue: "", address: "", maps: "", note: "", music: "" };
+export interface Details { akad: string; resepsi: string; venue: string; address: string; maps: string; note: string; music: string; gifts: Gift[]; style: "foto" | "kartun" }
+/** Amplop digital: hanya ditampilkan, tidak ada pembayaran lewat situs. */
+export interface Gift { bank: string; number: string; holder: string }
+export const MAX_GIFTS = 3;
+export const MAX_PHOTOS = 6;
+export const MAX_PHOTO = 300_000;
+/** Nomor tempat foto: 0-5 galeri, sisanya untuk tema Foto. */
+export const SLOT = { cover: 6, groom: 7, bride: 8, couple: 9, event: 10, closing: 11 } as const;
+export const SLOT_COUNT = 12;
+export const percent = (v: unknown) => { const n = v === null || v === "" ? NaN : Number(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 50; };
+export const EMPTY_DETAILS: Details = { akad: "", resepsi: "", venue: "", address: "", maps: "", note: "", music: "", gifts: [], style: "kartun" };
 
 export const ATTENDANCE = { hadir: "Insya Allah hadir", ragu: "Masih ragu", tidak: "Berhalangan" } as const;
 export type Attendance = keyof typeof ATTENDANCE;
@@ -20,18 +29,26 @@ export function sanitizeDetails(input: unknown): Details {
     maps: /^https:\/\/\S+$/.test(maps) ? maps : "",
     note: text(d.note, 300),
     music: music === "upload" || youtubeId(music) ? music : "",
+    // Undangan lama tanpa pilihan gaya tetap tampil sebagai kartun.
+    style: d.style === "foto" ? "foto" : "kartun",
+    // Baris kosong dipertahankan selama mengisi; yang kosong tidak ditampilkan.
+    gifts: (Array.isArray(d.gifts) ? d.gifts : []).slice(0, MAX_GIFTS).map((v) => {
+      const g = obj(v);
+      const keep = (x: unknown, max: number) => (typeof x === "string" ? x.slice(0, max) : "");
+      return { bank: keep(g.bank, 30), number: keep(g.number, 30), holder: keep(g.holder, 60) };
+    }),
   };
 }
 
 /** Daftar tamu yang diundang (disusun pemilik). */
 /** `pax`: jumlah orang yang diundang; 0 = tidak ditentukan. */
-export interface Invitee { name: string; phone: string; pax: number; sent: boolean }
+export interface Invitee { name: string; phone: string; pax: number; sent: boolean; vip: boolean; table: string }
 export const MAX_INVITEES = 1000;
 export function sanitizeInvitees(input: unknown): Invitee[] {
   const seen = new Set<string>();
   return (Array.isArray(input) ? input : []).slice(0, MAX_INVITEES * 2).map((v) => {
     const g = obj(v);
-    return { name: text(g.name, 60), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true };
+    return { name: text(g.name, 60), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true, vip: g.vip === true, table: text(g.table, 10) };
   }).filter((g) => {
     // Satu nama satu tautan.
     const key = g.name.toLowerCase();
@@ -42,7 +59,7 @@ export function sanitizeInvitees(input: unknown): Invitee[] {
 }
 
 /** Tamu yang benar-benar datang di hari H. */
-export interface Present { name: string; count: number; createdAt: string }
+export interface Present { name: string; count: number; createdAt: string; gate: string; staff: string; souvenir: boolean }
 
 export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);

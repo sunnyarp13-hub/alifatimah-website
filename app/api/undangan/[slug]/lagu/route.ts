@@ -23,11 +23,11 @@ export async function GET(request: Request, { params }: Context) {
 export async function PUT(request: Request, { params }: Context) {
   const { slug } = await params;
   if (limited(request, "lagu", 20)) return fail(429, "Terlalu banyak unggahan. Coba lagi sebentar.");
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_SONG) return fail(413, "Lagu terlalu besar (maksimal 4 MB).");
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_SONG) return fail(413, "Lagu terlalu besar (maksimal 3 MB).");
   try {
     if (!(await isOwner(slug, request.headers.get("x-kunci") ?? ""))) return fail(403, "Tautan kelola tidak cocok.");
     const data = Buffer.from(await request.arrayBuffer());
-    if (data.length > MAX_SONG) return fail(413, "Lagu terlalu besar (maksimal 4 MB).");
+    if (data.length > MAX_SONG) return fail(413, "Lagu terlalu besar (maksimal 3 MB).");
     if (!isMp3(data)) return fail(400, "File bukan MP3.");
     await saveSong(slug, data);
     return Response.json({ ok: true });
