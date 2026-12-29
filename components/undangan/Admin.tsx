@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { AccessCode } from "@/lib/undangan/store";
 import { copy, whatsapp } from "./client";
@@ -7,8 +8,9 @@ import { field, primary, secondary } from "./scene/ui";
 
 const SESSION = "alifatimah-admin";
 
-/** Membuat dan mencabut kode akses klien. */
+/** Membuat dan mencabut kode akses klien, serta membuka undangan mereka. */
 export default function Admin() {
+  const router = useRouter();
   const [password, setPassword] = useState(() => sessionStorage.getItem(SESSION) ?? "");
   const [codes, setCodes] = useState<AccessCode[] | null>(null);
   const [client, setClient] = useState("");
@@ -63,6 +65,7 @@ export default function Admin() {
                   <a className={secondary} href={whatsapp(invite(k))} target="_blank" rel="noopener noreferrer">Kirim WA</a>
                   <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(k.code)) && setMessage("Kode disalin.")}>Salin kode</button>
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/${k.slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan</a>}
+                  {k.slug && <button type="button" className={primary} disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?kelola=${encodeURIComponent(slug)}`); router.push(`/undangan/kelola/${slug}#k=${key}`); })}>Kelola &amp; ubah</button>}
                   {k.slug && <a className="min-h-11 content-center px-2 text-sm underline" href={`/undangan/foto/${k.slug}`}>Atur foto</a>}
                   {k.slug && <button type="button" className="min-h-11 px-2 text-sm underline" disabled={busy} onClick={() => run(async () => { const slug = k.slug!; const { key } = await call("GET", undefined, `?petugas=${encodeURIComponent(slug)}`); setStaff((s) => ({ ...s, [slug]: `${location.origin}/undangan/hadir/${slug}#p=${key}` })); })}>Tautan petugas</button>}
                   <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy}

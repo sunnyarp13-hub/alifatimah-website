@@ -3,9 +3,10 @@
  * - Online: Supabase (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY), skema di supabase/schema.sql.
  * - Komputer lokal tanpa Supabase: file .data/undangan.json.
  */
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { adminReady } from "./codes";
 import { sanitize, type SceneConfig } from "@/lib/scene/config";
 import { sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invitee, type Present } from "./details";
 
@@ -71,9 +72,17 @@ export async function getInvitation(slug: string): Promise<Invitation | null> {
   return r ? { slug: r.slug, design: sanitize(r.design), details: sanitizeDetails(r.details) } : null;
 }
 
+const same = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+/** Kunci admin Alifatimah per undangan; tautan kelola klien tetap berlaku. Ganti ADMIN_PASSWORD untuk mencabutnya. */
+const adminOf = (keyHash: string) => (adminReady() ? createHmac("sha256", process.env.ADMIN_PASSWORD!).update(`${keyHash}:admin`).digest("base64url") : "");
+const owns = (r: Row, key: string) => Boolean(key) && (same(hash(key), r.key_hash) || (adminReady() && same(key, adminOf(r.key_hash))));
 export async function isOwner(slug: string, key: string) {
   const r = await row(slug);
-  return Boolean(r && key && timingSafeEqual(Buffer.from(hash(key)), Buffer.from(r.key_hash)));
+  return Boolean(r && owns(r, key));
+}
+export async function adminKey(slug: string) {
+  const r = await row(slug);
+  return r ? adminOf(r.key_hash) : "";
 }
 
 export async function listCodes(): Promise<AccessCode[]> {
@@ -181,8 +190,7 @@ export async function staffKey(slug: string) {
 export async function isStaff(slug: string, key: string) {
   const r = await row(slug);
   if (!r || !key) return false;
-  const match = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
-  return match(key, staffOf(r.key_hash)) || match(hash(key), r.key_hash);
+  return same(key, staffOf(r.key_hash)) || owns(r, key);
 }
 
 export async function listPresent(slug: string): Promise<Present[]> {

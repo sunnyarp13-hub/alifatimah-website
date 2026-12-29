@@ -8,6 +8,7 @@ import type { Invitation } from "@/lib/undangan/store";
 import { DRAFT, EVENT, OWNED, copy, loadOwned, write } from "./client";
 import { downloadCsv } from "./csv";
 import PhotoEditor from "./PhotoEditor";
+import { saveSongDraft } from "./songDraft";
 import { usePhotos } from "./photos";
 import GuestList from "./GuestList";
 import SheetSync from "./SheetSync";
@@ -63,7 +64,9 @@ export default function Manage({ slug }: { slug: string }) {
     ["Suvenir diambil", arrived.filter((p) => p.souvenir).length],
     ["Ucapan", guests.filter((g) => g.message).length],
   ];
-  function edit() {
+  async function edit() {
+    // Lagu draf milik undangan lain tidak boleh ikut terunggah ke sini.
+    await saveSongDraft(null);
     write(DRAFT, sanitize(invitation.design));
     write(EVENT, sanitizeDetails(invitation.details));
     write(OWNED, { slug, key });
