@@ -44,9 +44,9 @@ export default function SheetSync({ slug, ownerKey, initial }: { slug: string; o
     <div className="grid gap-3 rounded-2xl bg-white p-4">
       <div>
         <h2 className="text-2xl">Google Sheet otomatis</h2>
-        <p className="text-xs text-muted">{connected ? "Tersambung. Konfirmasi tamu masuk sendiri ke tab \"Undangan Digital\"." : "Sekali pasang, konfirmasi tamu masuk sendiri ke spreadsheet Anda."}</p>
+        <p className="text-xs text-muted">{connected ? "Tersambung. Nama yang Anda impor, link undangannya, dan konfirmasi tamu masuk sendiri ke tab \"Undangan Digital\"." : "Sekali pasang: setiap nama yang diimpor langsung masuk ke spreadsheet Anda, lengkap dengan kolom link undangan."}</p>
       </div>
-      <details open={!connected}>
+      <details>
         <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Cara memasang (sekali saja, lebih mudah di komputer)</summary>
         <ol className="grid list-decimal gap-1 pl-5 text-sm">
           <li>Buka Google Sheet baru, lalu menu <b>Ekstensi → Apps Script</b>.</li>

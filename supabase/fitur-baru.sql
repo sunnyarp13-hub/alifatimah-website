@@ -22,7 +22,7 @@ create table if not exists public.foto (
 alter table public.foto add column if not exists x int not null default 50;
 alter table public.foto add column if not exists y int not null default 50;
 alter table public.foto drop constraint if exists foto_n_check;
-alter table public.foto add constraint foto_n_check check (n between 0 and 11);
+alter table public.foto add constraint foto_n_check check (n between 0 and 15);
 alter table public.hadir enable row level security;
 alter table public.foto enable row level security;
 grant select, insert, update, delete on public.hadir, public.foto to service_role;

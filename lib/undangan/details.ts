@@ -1,42 +1,81 @@
+
 import { youtubeId } from "./music";
 
 /** Data acara dan buku tamu. Dipakai di server dan klien; semua masukan dianggap tidak dipercaya. */
-export interface Details { akad: string; resepsi: string; venue: string; address: string; maps: string; note: string; music: string; gifts: Gift[]; style: "foto" | "kartun" }
+export interface Details {
+  title: string; quote: string; family: string;
+  brideFull: string; brideParents: string; brideIg: string; groomFull: string; groomParents: string; groomIg: string;
+  stories: Story[]; agenda: Agenda[];
+  note: string; music: string; gifts: Gift[]; giftAddress: string;
+  /** Salinan agenda dalam bentuk lama, agar data tetap terbaca oleh versi situs sebelumnya. */
+  akad: string; resepsi: string; venue: string; address: string; maps: string;
+}
+/** `slot`: nomor foto milik cerita ini, tetap sama walau cerita lain dihapus. */
+export interface Story { slot: number; title: string; text: string }
+/** `date` kosong berarti memakai tanggal utama undangan. */
+export interface Agenda { name: string; date: string; time: string; place: string; address: string; maps: string }
 /** Amplop digital: hanya ditampilkan, tidak ada pembayaran lewat situs. */
 export interface Gift { bank: string; number: string; holder: string }
 export const MAX_GIFTS = 3;
+export const MAX_AGENDA = 4;
 export const MAX_PHOTOS = 6;
 export const MAX_PHOTO = 300_000;
-/** Nomor tempat foto: 0-5 galeri, sisanya untuk tema Foto. */
-export const SLOT = { cover: 6, groom: 7, bride: 8, couple: 9, event: 10, closing: 11 } as const;
-export const SLOT_COUNT = 12;
+/** Nomor tempat foto: 0-5 galeri, lalu sampul dan mempelai; 12-15 love story. 9-11 dipakai versi lama. */
+export const SLOT = { cover: 6, groom: 7, bride: 8 } as const;
+export const STORY_SLOTS = [12, 13, 14, 15] as const;
+export const SLOT_COUNT = 16;
 export const percent = (v: unknown) => { const n = v === null || v === "" ? NaN : Number(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 50; };
-export const EMPTY_DETAILS: Details = { akad: "", resepsi: "", venue: "", address: "", maps: "", note: "", music: "", gifts: [], style: "kartun" };
+export const EMPTY_DETAILS: Details = { title: "", quote: "", family: "", brideFull: "", brideParents: "", brideIg: "", groomFull: "", groomParents: "", groomIg: "", stories: [], agenda: [], note: "", music: "", gifts: [], giftAddress: "", akad: "", resepsi: "", venue: "", address: "", maps: "" };
 
 export const ATTENDANCE = { hadir: "Insya Allah hadir", ragu: "Masih ragu", tidak: "Berhalangan" } as const;
 export type Attendance = keyof typeof ATTENDANCE;
 export interface Guest { name: string; attendance: Attendance; count: number; message: string; createdAt: string }
+/** Ucapan tanpa konfirmasi disimpan sebagai "ragu" 0 orang; tidak boleh menimpa jawaban kehadiran. */
+export const isWishOnly = (g: { attendance: Attendance; count: number }) => g.attendance === "ragu" && g.count === 0;
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const obj = (v: unknown) => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
+const list = (v: unknown) => (Array.isArray(v) ? v : []).map(obj);
+// Hanya tautan https yang boleh jadi tombol peta.
+const https = (v: unknown) => { const s = text(v, 500); return /^https:\/\/\S+$/.test(s) ? s : ""; };
+/** Nama akun Instagram dari "@nama" atau tautan profil. */
+export const igHandle = (v: unknown) => { const s = text(v, 200).replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/^@/, "").split(/[/?#]/)[0]; return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : ""; };
+
+/** Undangan lama hanya punya jam akad/resepsi dan satu tempat. */
+function oldAgenda(d: Record<string, unknown>): Agenda[] {
+  const at = { date: "", place: text(d.venue, 80), address: text(d.address, 200), maps: https(d.maps) };
+  const timed = ([["Akad", d.akad], ["Resepsi", d.resepsi]] as const).map(([name, time]) => ({ name, time: text(time, 40), ...at })).filter((a) => a.time);
+  return timed.length || !(at.place || at.address || at.maps) ? timed : [{ name: "Acara", time: "", ...at }];
+}
 
 export function sanitizeDetails(input: unknown): Details {
   const d = obj(input);
-  const maps = text(d.maps, 500), music = text(d.music, 300);
+  const music = text(d.music, 300);
+  const agenda = !Array.isArray(d.agenda) ? oldAgenda(d) : list(d.agenda).slice(0, MAX_AGENDA).map((a) => ({
+    name: text(a.name, 40), date: /^\d{4}-\d{2}-\d{2}$/.test(String(a.date)) ? String(a.date) : "", time: text(a.time, 40),
+    place: text(a.place, 80), address: text(a.address, 200), maps: https(a.maps),
+  }));
+  const used = new Set<number>();
+  const stories = list(d.stories).map((s) => ({ slot: Number(s.slot), title: text(s.title, 60), text: text(s.text, 400) }))
+    .filter((s) => (STORY_SLOTS as readonly number[]).includes(s.slot) && !used.has(s.slot) && Boolean(used.add(s.slot)));
+  const main = agenda[0];
   return {
-    akad: text(d.akad, 40), resepsi: text(d.resepsi, 40), venue: text(d.venue, 80), address: text(d.address, 200),
-    // Hanya tautan https yang boleh jadi tombol peta.
-    maps: /^https:\/\/\S+$/.test(maps) ? maps : "",
+    title: text(d.title, 80), quote: text(d.quote, 1500), family: text(d.family, 200),
+    brideFull: text(d.brideFull, 60), brideParents: text(d.brideParents, 120), brideIg: igHandle(d.brideIg),
+    groomFull: text(d.groomFull, 60), groomParents: text(d.groomParents, 120), groomIg: igHandle(d.groomIg),
+    stories, agenda,
     note: text(d.note, 300),
+    // Tautan YouTube lama tetap disimpan walau tidak diputar lagi.
     music: music === "upload" || youtubeId(music) ? music : "",
-    // Undangan lama tanpa pilihan gaya tetap tampil sebagai kartun.
-    style: d.style === "foto" ? "foto" : "kartun",
     // Baris kosong dipertahankan selama mengisi; yang kosong tidak ditampilkan.
     gifts: (Array.isArray(d.gifts) ? d.gifts : []).slice(0, MAX_GIFTS).map((v) => {
       const g = obj(v);
       const keep = (x: unknown, max: number) => (typeof x === "string" ? x.slice(0, max) : "");
       return { bank: keep(g.bank, 30), number: keep(g.number, 30), holder: keep(g.holder, 60) };
     }),
+    giftAddress: text(d.giftAddress, 200),
+    akad: agenda.find((a) => /akad/i.test(a.name))?.time ?? "", resepsi: agenda.find((a) => /resepsi/i.test(a.name))?.time ?? "",
+    venue: main?.place ?? "", address: main?.address ?? "", maps: main?.maps ?? "",
   };
 }
 
@@ -65,6 +104,7 @@ export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);
   const name = text(g.name, 60);
   if (!name) return null;
+  if (g.wish === true) { const message = text(g.message, 300); return message ? { name, attendance: "ragu", count: 0, message } : null; }
   const attendance = typeof g.attendance === "string" && Object.hasOwn(ATTENDANCE, g.attendance) ? (g.attendance as Attendance) : "ragu";
   const count = attendance === "tidak" ? 0 : Math.min(10, Math.max(1, Math.round(Number(g.count)) || 1));
   return { name, attendance, count, message: text(g.message, 300) };

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { sanitize } from "@/lib/scene/config";
-import { ATTENDANCE, sanitizeDetails, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
+import { ATTENDANCE, isWishOnly, sanitizeDetails, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
 import type { Invitation } from "@/lib/undangan/store";
 import { DRAFT, EVENT, OWNED, copy, loadOwned, write } from "./client";
 import { downloadCsv } from "./csv";
@@ -49,7 +49,7 @@ export default function Manage({ slug }: { slug: string }) {
   const guestUrl = `${location.origin}/undangan/u/${slug}`;
   const bookUrl = `${guestUrl}/tamu`;
   // Jawaban terakhir tiap nama yang dihitung.
-  const latest = [...new Map([...guests].reverse().map((g) => [g.name.toLowerCase(), g])).values()];
+  const latest = [...new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g])).values()];
   const answered = new Set(latest.map((g) => g.name.toLowerCase()));
   const arrived = present ?? [];
   const vips = new Set(invitees.filter((g) => g.vip).map((g) => g.name.toLowerCase()));
@@ -70,7 +70,7 @@ export default function Manage({ slug }: { slug: string }) {
     router.push("/undangan/buat");
   }
   function download() {
-    const rows = [["Nama", "Kehadiran", "Jumlah", "Ucapan", "Waktu"], ...guests.map((g) => [g.name, ATTENDANCE[g.attendance], g.count, g.message, new Date(g.createdAt).toLocaleString("id-ID")])];
+    const rows = [["Nama", "Kehadiran", "Jumlah", "Ucapan", "Waktu"], ...guests.map((g) => [g.name, isWishOnly(g) ? "Ucapan saja" : ATTENDANCE[g.attendance], g.count, g.message, new Date(g.createdAt).toLocaleString("id-ID")])];
     downloadCsv(`buku-tamu-${slug}.csv`, rows);
   }
   const linkCard = (label: string, hint: string, url: string) => (
@@ -98,18 +98,18 @@ export default function Manage({ slug }: { slug: string }) {
         <p className="text-center text-xs text-muted">Diperbarui otomatis · terakhir {updated}</p>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
         <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={arrived} />
-        <details className="rounded-2xl bg-white p-4" open={invitation.details.style === "foto"}>
+        <SheetSync slug={slug} ownerKey={key} initial={sheet} />
+        <details className="rounded-2xl bg-white p-4" open>
           <summary className="min-h-11 cursor-pointer py-2 text-2xl">Foto undangan</summary>
           {photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">Galeri belum aktif: jalankan supabase/fitur-baru.sql di Supabase.</p> : <PhotoEditor source={source} photos={photos} onChange={setPhotos} />}
         </details>
         {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di Safari (iPhone) atau Chrome (Android) pada HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/fitur-baru.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
         {linkCard("Layar sapa", "Buka di laptop atau TV dekat pintu masuk: nama tamu muncul begitu petugas menandai hadir.", `${location.origin}/undangan/sapa/${slug}#p=${staff}`)}
-        <SheetSync slug={slug} ownerKey={key} initial={sheet} />
-        {linkCard("Tautan undangan", "Dikirim ke tamu: animasi, detail acara, dan buku tamu.", guestUrl)}
+        {linkCard("Tautan undangan", "Dikirim ke tamu: undangan, konfirmasi hadir, dan ucapan.", guestUrl)}
         {linkCard("Tautan buku tamu saja", "Untuk di meja penerima tamu atau dijadikan QR.", bookUrl)}
         <div className="grid gap-2">
           <div className="flex items-center gap-2">
-            <h2 className="mr-auto text-2xl">Buku tamu</h2>
+            <h2 className="mr-auto text-2xl">Jawaban & ucapan</h2>
             <button type="button" className="min-h-11 px-2 text-sm underline" onClick={refresh}>Muat ulang</button>
             {guests.length > 0 && <button type="button" className={secondary} onClick={download}>Unduh Excel</button>}
           </div>
@@ -117,7 +117,7 @@ export default function Manage({ slug }: { slug: string }) {
           {guests.map((g, i) => (
             <div key={i} className="rounded-2xl bg-white p-4">
               <p className="font-semibold">{g.name}</p>
-              <p className="text-xs text-muted">{ATTENDANCE[g.attendance]}{g.count > 0 && ` · ${g.count} orang`}</p>
+              <p className="text-xs text-muted">{isWishOnly(g) ? "Ucapan" : ATTENDANCE[g.attendance]}{g.count > 0 && ` · ${g.count} orang`}</p>
               {g.message && <p className="mt-1 whitespace-pre-line break-words text-sm">{g.message}</p>}
             </div>
           ))}

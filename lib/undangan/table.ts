@@ -1,14 +1,21 @@
 /** Satu tabel undangan untuk unduhan Excel dan Google Sheet. */
-import { ATTENDANCE, type Guest, type Invitee, type Present } from "./details";
+import { ATTENDANCE, isWishOnly, type Guest, type Invitee, type Present } from "./details";
 
 export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi", "Datang hari H (orang)", "Jam datang", "Kategori", "Meja", "Pintu masuk", "Petugas", "Suvenir"];
 
 /** `guests` berurutan dari yang terbaru; jawaban terakhir tiap nama yang dipakai. */
 export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: string, present: Present[] = []): (string | number)[][] {
   const replies = new Map<string, Guest>();
+  const wishes = new Map<string, string>();
+  for (const g of guests) {
+    const key = g.name.toLowerCase();
+    if (g.message && !wishes.has(key)) wishes.set(key, g.message);
+    if (!isWishOnly(g) && !replies.has(key)) replies.set(key, g);
+  }
+  // Yang hanya mengirim ucapan tetap masuk tabel.
   for (const g of guests) if (!replies.has(g.name.toLowerCase())) replies.set(g.name.toLowerCase(), g);
   const listed = new Set(invitees.map((i) => i.name.toLowerCase()));
-  const reply = (r: Guest | undefined) => (r ? [ATTENDANCE[r.attendance], r.count, r.message, new Date(r.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })] : ["Belum konfirmasi", "", "", ""]);
+  const reply = (r: Guest | undefined) => (r && !isWishOnly(r) ? [ATTENDANCE[r.attendance], r.count, wishes.get(r.name.toLowerCase()) ?? "", new Date(r.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })] : ["Belum konfirmasi", "", r?.message ?? "", ""]);
   const info = new Map(invitees.map((i) => [i.name.toLowerCase(), i]));
   const arrived = new Map(present.map((p) => [p.name.toLowerCase(), p]));
   const seen = (name: string) => {

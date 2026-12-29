@@ -3,26 +3,25 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BRIDE_LOOKS, BRIDE_STYLES, GROOM_LOOKS, GROOM_STYLES, THEMES, themeConfig, type SceneConfig } from "@/lib/scene/config";
-import { drawScene, formatDate } from "@/lib/scene/renderer";
-import { MAX_GIFTS, SLOT, type Details } from "@/lib/undangan/details";
-import { MAX_SONG, youtubeId } from "@/lib/undangan/music";
+import { formatDate } from "@/lib/scene/renderer";
+import type { SceneConfig } from "@/lib/scene/config";
+import { MAX_AGENDA, MAX_GIFTS, SLOT, STORY_SLOTS, type Agenda, type Details, type Story } from "@/lib/undangan/details";
+import { MAX_SONG } from "@/lib/undangan/music";
 import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write } from "../client";
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
-import PhotoEditor from "../PhotoEditor";
+import { Card, Gallery, PhotoSlot, SHAPE } from "../PhotoEditor";
 import { serverSource, uploadDraft, usePhotos } from "../photos";
 import { Picture } from "../PhotoTheme";
-import ScenePlayer from "./ScenePlayer";
-import { Choice, chip, field, primary, secondary } from "./ui";
-import { useScene } from "./useScene";
+import { field, primary, secondary } from "./ui";
 
-const STEPS = ["Acara", "Tema & lagu", "Pengantin", "Bagikan"] as const;
+const STEPS = ["Mempelai", "Cerita & foto", "Acara", "Terbitkan"] as const;
+const AR_RUM = "“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.” (QS. Ar-Rum: 21)";
 const STEP = "alifatimah-langkah";
 const CODE = "alifatimah-kode";
 const LINK = "alifatimah-tautan";
 
-/** Form singkat untuk HP: isi data, pilih tema dan baju, lalu dapat tautan. */
+/** Form untuk HP: semua isian opsional kecuali nama panggilan, lalu terbitkan. */
 export default function Wizard() {
   const [config, setConfig] = useState(loadDesign);
   const [details, setDetails] = useState(loadDetails);
@@ -37,19 +36,10 @@ export default function Wizard() {
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState("");
   const [previewing, setPreviewing] = useState(false);
-  const { assets, fonts, error } = useScene(config);
   // File MP3 baru diunggah setelah undangan tersimpan.
   const [song, setSong] = useState<{ file: File; url: string } | null>(null);
-  const [youtube, setYoutube] = useState(() => (details.music.startsWith("https://") ? details.music : ""));
-  const canvas = useRef<HTMLCanvasElement>(null);
   const { source, photos, setPhotos, error: photoError } = usePhotos(owned);
-  const foto = details.style === "foto";
   const body = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const g = previewing ? null : canvas.current?.getContext("2d");
-    if (g && assets && fonts) drawScene(g, config, assets, fonts, 0, { still: true });
-  }, [config, assets, fonts, previewing, foto]);
 
   useEffect(() => {
     const save = () => { write(DRAFT, config); write(EVENT, details); write(STEP, step); write(CODE, code); write(LINK, link); };
@@ -67,15 +57,12 @@ export default function Wizard() {
   }, []);
 
   const patch = (p: Partial<SceneConfig>) => { setSaved(false); setChecked(false); setConfig((c) => ({ ...c, ...p })); };
-  const couple = (p: Partial<SceneConfig["couple"]>) => { setSaved(false); setChecked(false); setConfig((c) => ({ ...c, couple: { ...c.couple, ...p } })); };
   const event = (p: Partial<Details>) => { setSaved(false); setChecked(false); setDetails((d) => ({ ...d, ...p })); };
   const go = (n: number) => { setStep(n); setMessage(""); body.current?.scrollTo(0, 0); };
-
-  function pickTheme(id: string) {
-    const next = themeConfig(id);
-    const look = next.couple.pose === config.couple.pose ? {} : { pose: next.couple.pose, suit: next.couple.suit, dress: next.couple.dress, hijab: next.couple.hijab };
-    patch({ ...next, bride: config.bride, groom: config.groom, date: config.date, headline: config.headline, subline: config.subline, couple: { ...config.couple, ...look } });
-  }
+  const saveDraft = () => {
+    const ok = [write(DRAFT, config), write(EVENT, details), write(STEP, step), write(CODE, code), write(LINK, link)].every(Boolean);
+    setMessage(ok ? `Draft tersimpan di HP ini.${owned ? " Tamu belum melihat perubahan sampai Anda tekan Terbitkan." : ""}` : "Draft gagal disimpan. Matikan mode penyamaran lalu coba lagi.");
+  };
 
   function pickSong(file: File | undefined) {
     if (!file) return;
@@ -84,7 +71,6 @@ export default function Wizard() {
     setMessage("");
     setSong((old) => { if (old) URL.revokeObjectURL(old.url); return { file, url: URL.createObjectURL(file) }; });
     saveSongDraft(file);
-    setYoutube("");
     event({ music: "upload" });
   }
 
@@ -100,7 +86,7 @@ export default function Wizard() {
   }
 
   async function publish() {
-    if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama kedua pengantin dulu."); }
+    if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama panggilan kedua mempelai dulu."); }
     const target = owned;
     if (!target && !code.trim()) return setMessage("Masukkan kode akses dari Alifatimah.");
     if (!target && details.music === "upload" && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
@@ -120,25 +106,25 @@ export default function Wizard() {
         if (!up.ok) throw new Error(`Undangan tersimpan, tetapi lagu gagal diunggah: ${(await up.json().catch(() => ({}))).message ?? "coba lagi."}`);
       }
       saveSongDraft(null);
-      if (foto) {
-        const server = serverSource(mine.slug, { "x-kunci": mine.key });
-        setMessage("Mengunggah foto… jangan tutup halaman ini.");
-        try { await uploadDraft(server); setPhotos(await server.load()); }
-        catch (e) { throw new Error(`Undangan tersimpan, tetapi foto gagal diunggah: ${(e as Error).message}`); }
-        setMessage("");
-      }
+      const server = serverSource(mine.slug, { "x-kunci": mine.key });
+      setMessage("Mengunggah foto… jangan tutup halaman ini.");
+      try { await uploadDraft(server); setPhotos(await server.load()); }
+      catch (e) { throw new Error(`Undangan tersimpan, tetapi foto gagal diunggah: ${(e as Error).message}`); }
+      setMessage("");
       setSaved(true);
     } catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); }
     finally { setBusy(false); }
   }
 
   const origin = location.origin;
+  const agendaText = details.agenda.map((a) => [a.name, a.time, a.place].filter(Boolean).join(" ")).filter(Boolean).join("; ");
   const review: [string, string, number][] = [
-    ["Pengantin", `${config.bride} & ${config.groom}`, 0], ["Tanggal", formatDate(config.date), 0], ["Akad", details.akad, 0], ["Resepsi", details.resepsi, 0],
-    ["Tempat", details.venue, 0], ["Alamat", details.address, 0], ["Peta", details.maps, 0], ["Pesan", details.note, 0],
-    ["Tema", foto ? "Foto" : (THEMES.find((t) => t.id === config.theme)?.name ?? ""), 1], ["Lagu", details.music === "upload" ? "File MP3" : details.music, 1],
-    ["Amplop", details.gifts.filter((g) => g.bank.trim() && g.number.trim()).map((g) => `${g.bank} ${g.number}`).join(", "), 0],
-    foto ? ["Foto", Object.keys(photos).length ? `${Object.keys(photos).length} foto` : "", 2] : ["Baju", `${GROOM_STYLES[config.couple.groomStyle]} & ${BRIDE_STYLES[config.couple.brideStyle]}${config.couple.niqab ? ", bercadar" : ""}`, 2],
+    ["Mempelai", `${config.bride} & ${config.groom}`, 0], ["Orang tua", [details.brideParents, details.groomParents].filter(Boolean).join("; "), 0],
+    ["Kutipan", details.quote.slice(0, 60), 0], ["Keluarga", details.family, 0],
+    ["Cerita", details.stories.length ? `${details.stories.length} cerita` : "", 1],
+    ["Foto", Object.keys(photos).length ? `${Object.keys(photos).length} foto` : "", 1], ["Lagu", details.music === "upload" ? "File MP3" : "", 1],
+    ["Tanggal", formatDate(config.date), 2], ["Agenda", agendaText, 2], ["Catatan", details.note, 2],
+    ["Hadiah", [...details.gifts.filter((g) => g.bank.trim() && g.number.trim()).map((g) => `${g.bank} ${g.number}`), details.giftAddress].filter(Boolean).join(", "), 2],
   ];
   const guestUrl = owned ? `${origin}/undangan/u/${owned.slug}` : "";
   const manageUrl = owned ? `${origin}/undangan/kelola/${owned.slug}#k=${owned.key}` : "";
@@ -148,34 +134,76 @@ export default function Wizard() {
       <input type={type} className={`${field} mt-1 font-normal`} maxLength={max} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
     </label>
   );
+  const area = (label: string, value: string, onChange: (v: string) => void, max: number, rows = 3, placeholder = "") => (
+    <label className="block text-sm font-medium">{label}
+      <textarea className={`${field} mt-1 py-2 font-normal`} rows={rows} maxLength={max} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+    </label>
+  );
+  const picture = { source, photos, onChange: (p: typeof photos) => { setPhotos(p); setChecked(false); } };
+  const slot = (n: number, label: string, shape: string) => (photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <PhotoSlot {...picture} n={n} label={label} shape={shape} />);
+
+  const person = (who: "bride" | "groom", title: string) => (
+    <Card title={title}>
+      {slot(SLOT[who], title === "Mempelai wanita" ? "Foto wanita" : "Foto pria", SHAPE.person)}
+      {input("Nama panggilan", config[who], (v) => patch({ [who]: v }), 24)}
+      {input("Nama lengkap", details[`${who}Full`], (v) => event({ [`${who}Full`]: v }), 60)}
+      {input("Nama orang tua", details[`${who}Parents`], (v) => event({ [`${who}Parents`]: v }), 120, who === "bride" ? "Putri dari Bapak … & Ibu …" : "Putra dari Bapak … & Ibu …")}
+      {input("Instagram", details[`${who}Ig`], (v) => event({ [`${who}Ig`]: v }), 100, "@namaakun")}
+    </Card>
+  );
+
+  const story = (s: Story, i: number) => {
+    const set = (p: Partial<Story>) => event({ stories: details.stories.map((x) => (x.slot === s.slot ? { ...x, ...p } : x)) });
+    return (
+      <div key={s.slot} className="grid gap-2 border-t border-[#eee2f1] pt-3">
+        {slot(s.slot, `Foto cerita ${i + 1}`, SHAPE.story)}
+        {input("Judul cerita", s.title, (title) => set({ title }), 60, "Awal bertemu")}
+        {area("Cerita", s.text, (text) => set({ text }), 400)}
+        <button type="button" className="min-h-11 text-sm text-red-700 underline" onClick={async () => {
+          if (!confirm("Hapus cerita ini beserta fotonya?")) return;
+          if (photos[s.slot]) setPhotos(await source.remove(s.slot));
+          event({ stories: details.stories.filter((x) => x.slot !== s.slot) });
+        }}>Hapus cerita</button>
+      </div>
+    );
+  };
+  const freeStory = STORY_SLOTS.find((n) => !details.stories.some((s) => s.slot === n));
+
+  const agenda = (a: Agenda, i: number) => {
+    const set = (p: Partial<Agenda>) => event({ agenda: details.agenda.map((x, j) => (j === i ? { ...x, ...p } : x)) });
+    return (
+      <Card key={i} title={`Agenda ${i + 1}`}>
+        {input("Nama agenda", a.name, (name) => set({ name }), 40, "Akad Nikah / Resepsi")}
+        {input("Tempat", a.place, (place) => set({ place }), 80, "Gedung / rumah")}
+        {input("Alamat", a.address, (address) => set({ address }), 200, "Diisi agar peta tampil")}
+        {input("Tautan Google Maps", a.maps, (maps) => set({ maps }), 500, "https://maps.app.goo.gl/…", "url")}
+        {input("Tanggal (kosong = tanggal utama)", a.date, (date) => set({ date }), 10, "", "date")}
+        {input("Jam", a.time, (time) => set({ time }), 40, "08.00 - 09.00 WIB")}
+        <button type="button" className="min-h-11 text-sm text-red-700 underline" onClick={() => confirm(`Hapus agenda ${i + 1}?`) && event({ agenda: details.agenda.filter((_, j) => j !== i) })}>Hapus agenda</button>
+      </Card>
+    );
+  };
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-[#f7f1f9] text-ink md:flex-row">
-      <div className="flex h-[36dvh] shrink-0 items-center justify-center bg-[#1b1420] p-2 md:h-auto md:min-w-0 md:flex-1">
-        {foto ? (
-          <button type="button" className="relative aspect-[9/16] h-full max-w-full overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_20%,#4a1a52,#170a1c_75%)] text-white" onClick={() => setPreviewing(true)} aria-label="Pratinjau tampilan HP">
-            {photos[SLOT.cover] && <Picture photo={photos[SLOT.cover]} className="absolute inset-0 h-full w-full" />}
-            <span className="absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-b from-transparent to-black/70 p-2 pb-3 text-center">
-              <span className="font-serif text-xl leading-tight">{config.bride} &amp; {config.groom}</span>
-              <span className="whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-semibold">Pratinjau HP</span>
-            </span>
-          </button>
-        ) : (
-          <button type="button" className="relative aspect-[9/16] h-full max-w-full" onClick={() => setPreviewing(true)} aria-label="Putar pratinjau undangan">
-            <canvas ref={canvas} width={720} height={1280} className="h-full w-full rounded-lg" />
-            <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">{error || (assets ? "▶ Putar" : "Menyiapkan…")}</span>
-          </button>
-        )}
+      <div className="hidden items-center justify-center bg-[#1b1420] p-4 md:flex md:min-w-0 md:flex-1">
+        <button type="button" className="relative aspect-[9/16] h-full max-w-full overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_20%,#4a1a52,#170a1c_75%)] text-white" onClick={() => setPreviewing(true)} aria-label="Pratinjau sampul">
+          {photos[SLOT.cover] && <Picture photo={photos[SLOT.cover]} className="absolute inset-0 h-full w-full" />}
+          <span className="absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-b from-transparent to-black/70 p-2 pb-6 text-center">
+            <span className="font-serif text-3xl leading-tight">{config.bride} &amp; {config.groom}</span>
+            <span className="rounded-full bg-black/60 px-3 py-1 text-xs font-semibold">Pratinjau HP</span>
+          </span>
+        </button>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col md:w-[440px] md:flex-none">
         <div className="flex items-center gap-3 border-b border-[#e5d6ea] px-4 py-2">
           <Link href="/undangan" className="text-sm underline">← Keluar</Link>
           <h1 className="text-lg">Buat Undangan</h1>
-          <span className="ml-auto text-xs text-muted">Draf tersimpan otomatis</span>
+          <button type="button" className="ml-auto min-h-10 rounded-full bg-deep px-4 text-xs font-semibold text-white" onClick={() => setPreviewing(true)}>Pratinjau HP</button>
         </div>
         <ol className="grid grid-cols-4 border-b border-[#e5d6ea] text-center text-xs">
-          {STEPS.map((s, i) => (foto && i === 2 ? "Foto" : s)).map((s, i) => (
+          {STEPS.map((s, i) => (
             <li key={s}><button type="button" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}
               className={`min-h-11 w-full border-b-2 ${i === step ? "border-violet font-bold text-violet" : "border-transparent text-muted"}`}>{i + 1}. {s}</button></li>
           ))}
@@ -183,22 +211,45 @@ export default function Wizard() {
 
         <div ref={body} className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-4">
           {message && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+          {owned && step < 3 && <p className="text-xs text-muted">Foto langsung tersimpan ke undangan yang sudah terbit. Tulisan berubah setelah Anda tekan Terbitkan.</p>}
           {step === 0 && (
             <>
-              {input("Nama panggilan pengantin wanita", config.bride, (v) => patch({ bride: v }), 24)}
-              {input("Nama panggilan pengantin pria", config.groom, (v) => patch({ groom: v }), 24)}
-              {input("Tanggal", config.date, (v) => v && patch({ date: v }), 10, "", "date")}
-              {input("Jam akad", details.akad, (v) => event({ akad: v }), 40, "08.00 - 09.00 WIB")}
-              {input("Jam resepsi", details.resepsi, (v) => event({ resepsi: v }), 40, "11.00 - 13.00 WIB")}
-              {input("Nama tempat", details.venue, (v) => event({ venue: v }), 80, "Gedung / rumah")}
-              {input("Alamat", details.address, (v) => event({ address: v }), 200)}
-              {input("Tautan Google Maps (opsional)", details.maps, (v) => event({ maps: v }), 500, "https://maps.app.goo.gl/…", "url")}
-              <label className="block text-sm font-medium">Pesan untuk tamu (opsional)
-                <textarea className={`${field} mt-1 py-2 font-normal`} rows={3} maxLength={300} value={details.note} onChange={(e) => event({ note: e.target.value })} />
-              </label>
-              <div className="grid gap-2 rounded-2xl border border-[#d9c7e0] bg-white p-4">
-                <p className="font-semibold">Amplop digital (opsional)</p>
-                <p className="text-xs text-muted">Nomor rekening atau dompet digital tampil di undangan. Tidak ada pembayaran lewat situs ini.</p>
+              <Card title="Judul & kutipan" hint="Semua isian boleh dikosongkan, kecuali nama panggilan.">
+                {input("Judul undangan", details.title, (title) => event({ title }), 80, `${config.bride} & ${config.groom}`)}
+                {area("Kutipan atau doa", details.quote, (quote) => event({ quote }), 1500, 4)}
+                {!details.quote && <button type="button" className={secondary} onClick={() => event({ quote: AR_RUM })}>Pakai QS. Ar-Rum: 21</button>}
+              </Card>
+              {person("bride", "Mempelai wanita")}
+              {person("groom", "Mempelai pria")}
+              <Card title="Keluarga pengundang">{area("Yang mengundang", details.family, (family) => event({ family }), 200, 3, "Bapak … & Ibu … beserta keluarga besar")}</Card>
+            </>
+          )}
+          {step === 1 && (
+            <>
+              <Card title="Foto sampul" hint="Layar pertama, dan gambar pratinjau saat tautan dikirim di WhatsApp.">{slot(SLOT.cover, "Sampul", SHAPE.cover)}</Card>
+              <Card title="Love story" hint="Maksimal 4 cerita.">
+                {details.stories.map(story)}
+                {freeStory !== undefined && <button type="button" className={secondary} onClick={() => event({ stories: [...details.stories, { slot: freeStory, title: "", text: "" }] })}>Tambah cerita</button>}
+              </Card>
+              <Card title="Galeri foto">{photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <Gallery {...picture} />}</Card>
+              <Card title="Lagu latar (MP3)">
+                <label className={`${secondary} cursor-pointer`}>
+                  {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 3 MB)"}
+                  <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
+                </label>
+                {details.music === "upload" && (song ? <audio controls src={song.url} className="w-full" /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
+                {details.music === "upload" && <button type="button" className="min-h-11 text-sm underline" onClick={() => event({ music: "" })}>Tanpa lagu</button>}
+              </Card>
+            </>
+          )}
+          {step === 2 && (
+            <>
+              <Card title="Tanggal utama" hint="Tampil di sampul dan dipakai untuk agenda tanpa tanggal.">{input("Tanggal", config.date, (v) => v && patch({ date: v }), 10, "", "date")}</Card>
+              {details.agenda.map(agenda)}
+              {details.agenda.length < MAX_AGENDA && <button type="button" className={secondary} onClick={() => event({ agenda: [...details.agenda, { name: details.agenda.length ? "Resepsi" : "Akad Nikah", date: "", time: "", place: details.agenda[0]?.place ?? "", address: details.agenda[0]?.address ?? "", maps: details.agenda[0]?.maps ?? "" }] })}>Tambah agenda</button>}
+              <Card title="Catatan">{area("Catatan untuk tamu", details.note, (note) => event({ note }), 300)}</Card>
+              <Card title="Hadiah" hint="Hanya ditampilkan. Tidak ada pembayaran lewat situs ini.">
+                {area("Alamat kirim hadiah", details.giftAddress, (giftAddress) => event({ giftAddress }), 200, 2)}
                 {details.gifts.map((g, i) => {
                   const set = (patch: Partial<typeof g>) => event({ gifts: details.gifts.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
                   return (
@@ -206,58 +257,12 @@ export default function Wizard() {
                       <input aria-label="Bank atau dompet digital" placeholder="Bank / dompet digital" maxLength={30} className={field} value={g.bank} onChange={(e) => set({ bank: e.target.value })} />
                       <input aria-label="Nomor rekening" placeholder="Nomor rekening" inputMode="numeric" maxLength={30} className={field} value={g.number} onChange={(e) => set({ number: e.target.value })} />
                       <input aria-label="Nama pemilik rekening" placeholder="Atas nama" maxLength={60} className={field} value={g.holder} onChange={(e) => set({ holder: e.target.value })} />
-                      <button type="button" className="text-sm text-red-700 underline" onClick={() => event({ gifts: details.gifts.filter((_, j) => j !== i) })}>Hapus rekening</button>
+                      <button type="button" className="min-h-11 text-sm text-red-700 underline" onClick={() => event({ gifts: details.gifts.filter((_, j) => j !== i) })}>Hapus rekening</button>
                     </div>
                   );
                 })}
                 {details.gifts.length < MAX_GIFTS && <button type="button" className={secondary} onClick={() => event({ gifts: [...details.gifts, { bank: "", number: "", holder: "" }] })}>Tambah rekening</button>}
-              </div>
-              <p className="text-xs text-muted">Galeri foto ditambahkan di halaman kelola setelah undangan dipublikasikan.</p>
-            </>
-          )}
-          {step === 1 && (
-            <div className="grid gap-2 rounded-2xl border border-[#d9c7e0] bg-white p-4">
-              <p className="font-semibold">Lagu latar</p>
-              <label className={`${secondary} cursor-pointer`}>
-                {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 3 MB)"}
-                <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
-              </label>
-              {details.music === "upload" && (song ? <audio controls src={song.url} className="w-full" /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
-              {input("Atau tempel tautan YouTube", youtube, (v) => { setYoutube(v); event({ music: youtubeId(v.trim()) ? v.trim() : "" }); }, 300, "https://youtu.be/…", "url")}
-              {youtube && <p className="text-xs text-muted">{youtubeId(youtube.trim()) ? "Tautan dikenali. Lagu diputar saat tamu membuka undangan." : "Tautan YouTube belum dikenali."}</p>}
-              {details.music && <button type="button" className="text-sm underline" onClick={() => { setYoutube(""); event({ music: "" }); }}>Tanpa lagu</button>}
-            </div>
-          )}
-          {step === 1 && (
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Gaya undangan">
-              <button type="button" aria-pressed={foto} className={chip(foto)} onClick={() => event({ style: "foto" })}>Foto (utama)</button>
-              <button type="button" aria-pressed={!foto} className={chip(!foto)} onClick={() => event({ style: "kartun" })}>Kartun 3D</button>
-              {foto && <p className="col-span-2 text-xs text-muted">Memakai foto asli Anda, tanpa gambar kartun. Unggah di langkah 3.</p>}
-            </div>
-          )}
-          {step === 1 && !foto && (
-            <div className="grid grid-cols-2 gap-2">
-              {THEMES.map((t) => <button key={t.id} type="button" aria-pressed={config.theme === t.id} className={chip(config.theme === t.id)} onClick={() => pickTheme(t.id)}>{t.name}</button>)}
-            </div>
-          )}
-          {step === 2 && foto && (
-            <>
-              {owned && <p className="text-xs text-muted">Foto langsung tersimpan begitu diunggah atau digeser.</p>}
-              <button type="button" className={secondary} onClick={() => setPreviewing(true)}>Pratinjau tampilan HP</button>
-              {photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <PhotoEditor source={source} photos={photos} onChange={(p) => { setPhotos(p); setChecked(false); }} />}
-            </>
-          )}
-          {step === 2 && !foto && (
-            <>
-              <Choice label="Baju pengantin pria" options={GROOM_STYLES} value={config.couple.groomStyle} onPick={(v) => couple({ groomStyle: v, ...GROOM_LOOKS[v] })} />
-              <Choice label="Baju pengantin wanita" options={BRIDE_STYLES} value={config.couple.brideStyle} onPick={(v) => couple({ brideStyle: v, ...BRIDE_LOOKS[v] })} />
-              <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5 accent-violet" checked={config.couple.niqab} onChange={(e) => couple({ niqab: e.target.checked })} />Pengantin wanita memakai cadar</label>
-              <div className="grid grid-cols-2 gap-2">
-                {([["suit", "Warna baju pria"], ["dress", "Warna baju wanita"], ["hijab", "Warna hijab"], ["skin", "Warna kulit"]] as const).map(([k, label]) => (
-                  <label key={k} className="flex items-center gap-2 text-sm"><input type="color" className="size-11 cursor-pointer rounded" value={config.couple[k]} onChange={(e) => couple({ [k]: e.target.value })} />{label}</label>
-                ))}
-              </div>
-              <Link href="/undangan/studio" className="text-sm underline">Atur lebih detail di Studio (gapura, latar, benda)</Link>
+              </Card>
             </>
           )}
           {step === 3 && (
@@ -287,9 +292,12 @@ export default function Wizard() {
                   <span className="mt-1 block break-all text-xs font-normal text-muted">{link ? `${origin}/undangan/u/${link}` : "Dibuat otomatis dari nama pengantin."} Tidak bisa diubah setelah publikasi.</span>
                 </label>
               )}
-              <button type="button" className={primary} disabled={busy || !checked} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Publikasikan perubahan" : "Publikasikan undangan"}</button>
+              <button type="button" className={primary} disabled={busy || !checked} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Terbitkan perubahan" : "Terbitkan undangan"}</button>
               {!owned && <button type="button" className="text-sm underline" disabled={busy || !code.trim()} onClick={() => confirm("Terbitkan tautan kelola baru? Tautan kelola yang lama tidak berlaku lagi.") && recover()}>Sudah pernah membuat? Pulihkan tautan kelola</button>}
               {owned && <button type="button" className="text-sm underline" onClick={() => { if (!confirm("Lepas undangan ini dari perangkat? Simpan dulu tautan kelolanya.")) return; localStorage.removeItem(OWNED); setOwned(null); setSaved(false); }}>Pakai kode lain (undangan baru)</button>}
+              <Card title="Buku Tamu (aktif, gratis)" hint="Impor Excel atau CSV. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
+                {owned ? <a className={secondary} href={manageUrl}>Impor daftar tamu →</a> : <p className="text-sm text-muted">Tersedia setelah undangan diterbitkan.</p>}
+              </Card>
               {owned && !busy && (
                 <div className="grid gap-3 rounded-2xl border border-violet bg-white p-4">
                   {saved && <p role="status" className="font-semibold text-violet">Tersimpan. Undangan siap dibagikan.</p>}
@@ -310,12 +318,11 @@ export default function Wizard() {
 
         <div className="flex gap-2 border-t border-[#e5d6ea] p-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
           {step > 0 && <button type="button" className={`${secondary} flex-1`} onClick={() => go(step - 1)}>Kembali</button>}
+          <button type="button" className={`${secondary} flex-1`} onClick={saveDraft}>Simpan Draft</button>
           {step < STEPS.length - 1 && <button type="button" className={`${primary} flex-1`} onClick={() => go(step + 1)}>Lanjut</button>}
         </div>
       </div>
-      {previewing && (foto
-        ? <PhonePreview design={config} details={details} photos={photos} onClose={() => setPreviewing(false)} />
-        : <ScenePlayer config={config} onClose={() => setPreviewing(false)} closeLabel="← Kembali" />)}
+      {previewing && <PhonePreview design={config} details={details} photos={photos} onClose={() => setPreviewing(false)} />}
     </div>
   );
 }

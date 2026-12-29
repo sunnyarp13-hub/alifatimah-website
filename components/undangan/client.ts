@@ -14,11 +14,7 @@ export function write(key: string, value: unknown) {
   try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 export const loadDesign = (): SceneConfig => { const d = read(DRAFT); return d ? sanitize(d) : themeConfig(THEMES[1].id); };
-export const loadDetails = (): Details => {
-  const raw = read(EVENT) as { style?: string } | null;
-  // Undangan baru memakai tema Foto.
-  return { ...sanitizeDetails(raw), ...(!raw?.style && !loadOwned() && { style: "foto" as const }) };
-};
+export const loadDetails = (): Details => sanitizeDetails(read(EVENT));
 export const loadOwned = (): Owned | null => {
   const o = read(OWNED) as Owned | null;
   return o && typeof o.slug === "string" && typeof o.key === "string" ? o : null;

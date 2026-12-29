@@ -108,3 +108,7 @@ Jalankan `supabase/fitur-baru.sql` (pengganti `absensi.sql`). VIP, nomor meja, d
 `details.style`: "foto" (bawaan undangan baru) atau "kartun". Tempat foto: 0-5 galeri, 6 sampul, 7 pria, 8 wanita, 9-11 latar. Posisi x/y dalam persen. Sebelum publikasi foto disimpan sebagai draf di perangkat. Admin mengubah foto klien lewat `/undangan/foto/<slug>`.
 
 Petugas mengisi nama (tercatat di kolom `staff` dan ekspor). Admin mengambil tautan petugas dari daftar kode.
+
+## Susunan undangan (rombak)
+
+Semua undangan memakai satu tampilan foto: sampul, kutipan, mempelai, love story, galeri, agenda (hitung mundur, peta), amplop, konfirmasi hadir, ucapan, bagikan. Bagian kosong tidak tampil. Data lama (jam akad/resepsi) otomatis menjadi agenda. Foto love story memakai nomor 12-15, jadi `supabase/fitur-baru.sql` terbaru harus dijalankan. Tema kartun tidak lagi dipakai di halaman tamu.

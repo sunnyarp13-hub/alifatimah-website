@@ -41,10 +41,8 @@ export function Gifts({ gifts }: { gifts: Gift[] }) {
   const [copied, setCopied] = useState("");
   return (
     <div className="grid gap-3 rounded-2xl bg-white p-5">
-      <h2 className="text-2xl">Amplop Digital</h2>
-      <p className="text-sm text-muted">Doa restu Anda sudah sangat berarti. Bila ingin memberi hadiah:</p>
       {gifts.map((g) => (
-        <div key={g.number} className="grid gap-1 border-t border-[#eee2f1] pt-3">
+        <div key={g.number} className="grid gap-1 border-t border-[#eee2f1] pt-3 first:border-0 first:pt-0">
           <p className="text-xs uppercase tracking-widest text-muted">{g.bank}</p>
           <p className="break-all font-mono text-xl">{g.number}</p>
           {g.holder && <p className="text-sm">a.n. {g.holder}</p>}

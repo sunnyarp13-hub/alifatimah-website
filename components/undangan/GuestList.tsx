@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, type Present, isWishOnly } from "@/lib/undangan/details";
 import { parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, whatsapp } from "./client";
 import { guestTable } from "@/lib/undangan/table";
@@ -26,7 +26,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
   const link = (g: Invitee) => `${guestUrl}?to=${encodeURIComponent(g.name)}`;
   const invite = (g: Invitee) => `Assalamu'alaikum ${g.name},\n\nDengan memohon rahmat Allah, kami mengundang Anda ke pernikahan ${title}:\n${link(g)}`;
   // Cocokkan dengan buku tamu lewat nama (nama di tautan terisi otomatis di formulir).
-  const replies = new Map([...guests].reverse().map((g) => [g.name.toLowerCase(), g.attendance]));
+  const replies = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g.attendance]));
   const shown = list.filter((g) => (!unsent || !g.sent) && g.name.toLowerCase().includes(search.toLowerCase()));
 
   async function save(next: Invitee[], done = "") {
@@ -64,12 +64,20 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     catch (e) { setMessage((e as Error).message); }
   }
   const change = (name: string, patch: Partial<Invitee>) => save(list.map((g) => (g.name === name ? { ...g, ...patch } : g)));
+  /** Dipisah tab, jadi saat ditempel di spreadsheet langsung terbagi ke kolom. */
+  async function copyAll() {
+    const rows = [["Nama", "Nomor WA", "Link undangan"], ...list.map((g) => [g.name, g.phone && `'${g.phone}`, link(g)])];
+    // Nama yang diawali tanda rumus tidak boleh dijalankan oleh spreadsheet.
+    const cell = (v: string) => v.replace(/[\t\r\n]+/g, " ").replace(/^[=+\-@]/, "'$&");
+    if (await copy(rows.map((r) => r.map(cell).join("\t")).join("\n"))) setMessage(`${list.length} nama dan tautan disalin. Tempel di spreadsheet.`);
+  }
   const mark = (name: string) => save(list.map((g) => (g.name === name ? { ...g, sent: true } : g)));
 
   return (
-    <div className="grid gap-3 rounded-2xl bg-white p-4">
+    <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
-        <h2 className="text-2xl">Daftar undangan</h2>
+        <h2 className="text-2xl">Buku Tamu <span className="rounded-full bg-gold px-2 align-middle font-sans text-xs font-bold text-ink">Aktif · gratis</span></h2>
+        <p className="my-1 text-sm">Impor daftar dari Excel. Tiap nama otomatis mendapat tautan undangan dan QR sendiri.</p>
         <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -88,6 +96,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
 
       {list.length > 0 && (
         <>
+          <button type="button" className={primary} onClick={copyAll}>Salin semua nama + link</button>
           <button type="button" className={secondary} onClick={() => downloadCsv(`tautan-tamu-${slug}.csv`, guestTable(list, guests, guestUrl, present))}>Unduh semua tautan (Excel)</button>
           <button type="button" className={secondary} onClick={() => setSheet(true)}>Cetak QR semua tamu</button>
           <div className="flex gap-2">

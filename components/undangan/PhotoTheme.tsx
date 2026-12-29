@@ -3,13 +3,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { SceneConfig } from "@/lib/scene/config";
 import { formatDate } from "@/lib/scene/renderer";
-import { MAX_PHOTOS, SLOT } from "@/lib/undangan/details";
+import { MAX_PHOTOS } from "@/lib/undangan/details";
 import type { Photo, Photos } from "./photos";
 
-/** Tema "Foto" khas Alifatimah: foto asli, lengkung mihrab, bintang delapan, ungu dan emas. */
+/** Gaya khas Alifatimah: foto asli, lengkung mihrab, bintang delapan, ungu dan emas. */
 type Names = Pick<SceneConfig, "bride" | "groom" | "date">;
 
-const PLUM = "bg-[radial-gradient(circle_at_50%_20%,#4a1a52,#170a1c_75%)]";
+export const PLUM = "bg-[radial-gradient(circle_at_50%_0%,#4a1a52,#170a1c_75%)]";
 
 export function Picture({ photo, alt = "", className = "" }: { photo: Photo; alt?: string; className?: string }) {
   const style: CSSProperties = { objectPosition: `${photo.x}% ${photo.y}%` };
@@ -26,24 +26,20 @@ export const Star = () => (
   </svg>
 );
 
-/** Foto latar dengan lapisan gelap tipis agar tulisan terbaca. */
-function Backdrop({ photo }: { photo?: Photo }) {
-  return photo ? (
-    <>
-      <Picture photo={photo} className="absolute inset-0 h-full w-full" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/70" />
-    </>
-  ) : <div className={`absolute inset-0 ${PLUM}`} />;
-}
-
-export function PhotoCover({ names, subline, to, photo, onOpen }: { names: Names; subline: string; to: string; photo?: Photo; onOpen?: () => void }) {
+export function PhotoCover({ names, title, to, photo, onOpen }: { names: Names; title: string; to: string; photo?: Photo; onOpen?: () => void }) {
   return (
     <div className="relative h-full w-full overflow-hidden text-white">
-      <Backdrop photo={photo} />
+      {photo ? (
+        <>
+          <Picture photo={photo} className="absolute inset-0 h-full w-full" />
+          {/* Lapisan gelap tipis agar tulisan terbaca. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/25 to-black/75" />
+        </>
+      ) : <div className={`absolute inset-0 ${PLUM}`} />}
       <div className="pointer-events-none absolute inset-3 rounded-b-2xl rounded-t-[999px] border border-gold/70" />
       <div className="relative flex h-full flex-col items-center justify-end gap-3 px-8 pb-12 text-center [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">
-        <p className="text-xs uppercase tracking-[.3em] text-gold">{subline}</p>
-        <h1 className="break-words text-5xl leading-tight">{names.bride} & {names.groom}</h1>
+        <p className="text-xs uppercase tracking-[.3em] text-gold">Undangan Pernikahan</p>
+        <h1 className="break-words text-5xl leading-tight">{title || `${names.bride} & ${names.groom}`}</h1>
         <p>{formatDate(names.date)}</p>
         <Star />
         <div>
@@ -56,42 +52,21 @@ export function PhotoCover({ names, subline, to, photo, onOpen }: { names: Names
   );
 }
 
-/** Satu bagian dengan latar fotonya; isinya di dalam panel berlengkung mihrab. */
-export function PhotoSection({ photo, title, children }: { photo?: Photo; title: string; children: ReactNode }) {
+/** Satu bagian halaman; terang dan ungu bergantian agar jelas terpisah. */
+export function Section({ title, dark = false, children }: { title?: string; dark?: boolean; children: ReactNode }) {
   return (
-    <section className="relative overflow-hidden px-4 pb-10 pt-40">
-      <Backdrop photo={photo} />
-      <div className="relative mx-auto grid max-w-md gap-4 rounded-b-3xl rounded-t-[10rem] border border-gold/60 bg-[#f7f1f9]/95 px-5 pb-8 pt-16 text-center text-ink">
-        <div><h2 className="mb-2 text-3xl text-deep">{title}</h2><Star /></div>
-        {children}
-      </div>
+    <section className={`grid gap-5 px-6 py-12 text-center ${dark ? `${PLUM} text-white` : "bg-[#fbf7f1] text-ink"}`}>
+      {title && <div><h2 className={`mb-2 text-3xl ${dark ? "text-gold" : "text-deep"}`}>{title}</h2><Star /></div>}
+      {children}
     </section>
-  );
-}
-
-export function Couple({ names, photos }: { names: Names; photos: Photos }) {
-  return (
-    <div className="grid gap-6">
-      {([[SLOT.bride, names.bride, "Mempelai wanita"], [SLOT.groom, names.groom, "Mempelai pria"]] as const).map(([n, name, role]) => (
-        <figure key={n} className="grid justify-items-center gap-2">
-          <div className="size-44 rounded-full border-2 border-gold p-1.5">
-            {photos[n]
-              ? <Picture photo={photos[n]} alt={`Foto ${name}`} className="h-full w-full rounded-full" />
-              : <div className={`grid h-full w-full place-content-center rounded-full font-serif text-6xl text-gold ${PLUM}`}>{name.charAt(0)}</div>}
-          </div>
-          <figcaption><p className="font-serif text-3xl">{name}</p><p className="text-xs uppercase tracking-widest text-muted">{role}</p></figcaption>
-        </figure>
-      ))}
-    </div>
   );
 }
 
 export function PhotoGrid({ photos, names }: { photos: Photos; names: Names }) {
   const list = Array.from({ length: MAX_PHOTOS }, (_, n) => photos[n]).filter(Boolean);
-  if (!list.length) return null;
   return (
     <div className="grid grid-cols-2 gap-2">
-      {list.map((p, i) => <Picture key={p.url} photo={p} alt={`Foto ${names.bride} & ${names.groom} ${i + 1}`} className={`w-full rounded-2xl ${list.length % 2 && i === 0 ? "col-span-2 aspect-[4/3]" : "aspect-square"}`} />)}
+      {list.map((p, i) => <Picture key={p.url} photo={p} alt={`Foto ${names.bride} & ${names.groom} ${i + 1}`} className={`w-full rounded-xl ${list.length % 2 && i === 0 ? "col-span-2 aspect-[4/5] rounded-t-[999px]" : "aspect-square"}`} />)}
     </div>
   );
 }

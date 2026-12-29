@@ -1,95 +1,113 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
-import { MAX_PHOTOS, SLOT } from "@/lib/undangan/details";
+import { MAX_PHOTOS, SLOT, STORY_SLOTS } from "@/lib/undangan/details";
 import { compress, type Photo, type PhotoSource, type Photos } from "./photos";
 import { secondary } from "./scene/ui";
 
-// Bentuk bingkai pratinjau mengikuti tampilannya di HP.
-const SECTIONS = [
-  { title: "Foto sampul", hint: "Layar pertama yang dilihat tamu.", slots: [[SLOT.cover, "Sampul", "aspect-[9/16]"]] },
-  { title: "Foto bulat mempelai", hint: "Geser sampai wajah berada di tengah.", slots: [[SLOT.bride, "Mempelai wanita", "aspect-square rounded-full"], [SLOT.groom, "Mempelai pria", "aspect-square rounded-full"]] },
-  { title: "Foto latar tiap bagian", hint: "Foto pengantin atau dekorasi. Bagian tanpa foto memakai warna Alifatimah.", slots: [[SLOT.couple, "Bagian mempelai", "aspect-[9/14]"], [SLOT.event, "Bagian acara", "aspect-[9/14]"], [SLOT.closing, "Bagian doa & buku tamu", "aspect-[9/14]"]] },
-] as const;
-
 type Props = { source: PhotoSource; photos: Photos; onChange: (p: Photos) => void };
 
-export default function PhotoEditor({ source, photos, onChange }: Props) {
+// Bentuk bingkai pratinjau mengikuti tampilannya di HP.
+export const SHAPE = { cover: "aspect-[9/16]", person: "aspect-[3/4] rounded-t-full", story: "aspect-[4/3]", square: "aspect-square" };
+
+function useWork() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-
   async function work(task: () => Promise<void>) {
     setBusy(true); setMessage("");
     try { await task(); }
     catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); }
     finally { setBusy(false); }
   }
-  async function upload(n: number, file: File) {
-    let small: Blob;
-    try { small = await compress(file, n); }
-    catch { throw new Error(`${file.name} tidak bisa dibaca. Gunakan foto JPG atau PNG.`); }
-    onChange(await source.put(n, small, 50, n === SLOT.groom || n === SLOT.bride ? 30 : 50));
-  }
-  const free = Array.from({ length: MAX_PHOTOS }, (_, n) => n).filter((n) => !photos[n]);
-
-  function picker(label: string, onPick: (files: File[]) => void, multiple = false) {
-    return (
-      <label className={`${secondary} cursor-pointer text-center ${busy ? "opacity-50" : ""}`}>
-        {label}
-        <input type="file" accept="image/*" multiple={multiple} aria-label={label} className="sr-only" disabled={busy} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onPick(files); }} />
-      </label>
-    );
-  }
-
-  function slot(n: number, label: string, shape: string) {
-    const photo = photos[n];
-    const set = (next: Photo) => onChange({ ...photos, [n]: next });
-    const commit = (p: Photo) => work(() => source.move(n, p.x, p.y));
-    return (
-      <div key={n} className="grid content-start gap-2">
-        <p className="text-sm font-semibold">{label}</p>
-        {photo ? (
-          <>
-            <Frame photo={photo} shape={shape} label={label} onMove={set} onEnd={commit} />
-            {(["x", "y"] as const).map((axis) => (
-              <label key={axis} className="grid text-xs text-muted">{axis === "x" ? "Geser kiri ↔ kanan" : "Geser atas ↕ bawah"}
-                <input type="range" min={0} max={100} value={photo[axis]} className="min-h-8 w-full accent-violet" aria-label={`${label}: ${axis === "x" ? "kiri kanan" : "atas bawah"}`}
-                  onChange={(e) => set({ ...photo, [axis]: Number(e.target.value) })} onPointerUp={(e) => commit({ ...photo, [axis]: Number(e.currentTarget.value) })} onKeyUp={(e) => commit({ ...photo, [axis]: Number(e.currentTarget.value) })} />
-              </label>
-            ))}
-            {picker(`Ganti ${label.toLowerCase()}`, ([file]) => work(() => upload(n, file)))}
-            <button type="button" className="min-h-11 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${label.toLowerCase()}?`) && work(async () => onChange(await source.remove(n)))}>Hapus</button>
-          </>
-        ) : picker(`Unggah ${label.toLowerCase()}`, ([file]) => work(() => upload(n, file)))}
-      </div>
-    );
-  }
-
-  return (
-    <div className="grid gap-4">
+  const status = (
+    <>
       {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
       {busy && <p role="status" className="text-sm text-muted">Menyimpan…</p>}
-      {SECTIONS.map((s) => (
-        <section key={s.title} className="grid gap-3 rounded-2xl border border-[#d9c7e0] bg-white p-4">
-          <div><h2 className="text-xl">{s.title}</h2><p className="text-xs text-muted">{s.hint}</p></div>
-          <div className="grid grid-cols-2 items-start gap-3">{s.slots.map(([n, label, shape]) => slot(n, label, shape))}</div>
-        </section>
-      ))}
-      <section className="grid gap-3 rounded-2xl border border-[#d9c7e0] bg-white p-4">
-        <div><h2 className="text-xl">Galeri foto</h2><p className="text-xs text-muted">{MAX_PHOTOS - free.length} dari {MAX_PHOTOS} foto. Dikecilkan otomatis.</p></div>
-        <div className="grid grid-cols-2 items-start gap-3">{Array.from({ length: MAX_PHOTOS }, (_, n) => n).filter((n) => photos[n]).map((n) => slot(n, `Galeri ${n + 1}`, "aspect-square"))}</div>
-        {free.length > 0 && picker("Tambah foto galeri", (files) => work(async () => {
-          let latest = photos;
-          for (const [i, file] of files.slice(0, free.length).entries()) {
-            let small: Blob;
-            try { small = await compress(file, free[i]); }
-            catch { throw new Error(`${file.name} tidak bisa dibaca. Gunakan foto JPG atau PNG.`); }
-            latest = await source.put(free[i], small, 50, 50);
-            onChange(latest);
-          }
-          if (files.length > free.length) setMessage(`Maksimal ${MAX_PHOTOS} foto galeri.`);
-        }), true)}
-      </section>
+    </>
+  );
+  return { busy, work, status, setMessage };
+}
+
+async function shrink(file: File, n: number) {
+  try { return await compress(file, n); }
+  catch { throw new Error(`${file.name} tidak bisa dibaca. Gunakan foto JPG atau PNG.`); }
+}
+
+function Picker({ label, busy, multiple = false, onPick }: { label: string; busy: boolean; multiple?: boolean; onPick: (files: File[]) => void }) {
+  return (
+    <label className={`${secondary} cursor-pointer text-center ${busy ? "opacity-50" : ""}`}>
+      {label}
+      <input type="file" accept="image/*" multiple={multiple} aria-label={label} className="sr-only" disabled={busy} onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onPick(files); }} />
+    </label>
+  );
+}
+
+/** Satu tempat foto: unggah, geser, ganti, hapus. */
+export function PhotoSlot({ source, photos, onChange, n, label, shape }: Props & { n: number; label: string; shape: string }) {
+  const { busy, work, status } = useWork();
+  const photo = photos[n];
+  const set = (next: Photo) => onChange({ ...photos, [n]: next });
+  const commit = (p: Photo) => work(() => source.move(n, p.x, p.y));
+  const upload = ([file]: File[]) => work(async () => {
+    const portrait = n === SLOT.groom || n === SLOT.bride;
+    onChange(await source.put(n, await shrink(file, n), 50, portrait ? 30 : 50));
+  });
+  return (
+    <div className="grid content-start gap-2">
+      <p className="text-sm font-semibold">{label}</p>
+      {status}
+      {photo ? (
+        <>
+          <Frame photo={photo} shape={shape} label={label} onMove={set} onEnd={commit} />
+          {(["x", "y"] as const).map((axis) => (
+            <label key={axis} className="grid text-xs text-muted">{axis === "x" ? "Geser kiri ↔ kanan" : "Geser atas ↕ bawah"}
+              <input type="range" min={0} max={100} value={photo[axis]} className="min-h-8 w-full accent-violet" aria-label={`${label}: ${axis === "x" ? "kiri kanan" : "atas bawah"}`}
+                onChange={(e) => set({ ...photo, [axis]: Number(e.target.value) })} onPointerUp={(e) => commit({ ...photo, [axis]: Number(e.currentTarget.value) })} onKeyUp={(e) => commit({ ...photo, [axis]: Number(e.currentTarget.value) })} />
+            </label>
+          ))}
+          <Picker label={`Ganti ${label.toLowerCase()}`} busy={busy} onPick={upload} />
+          <button type="button" className="min-h-11 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${label.toLowerCase()}?`) && work(async () => onChange(await source.remove(n)))}>Hapus foto</button>
+        </>
+      ) : <Picker label={`Unggah ${label.toLowerCase()}`} busy={busy} onPick={upload} />}
+    </div>
+  );
+}
+
+export function Gallery(props: Props) {
+  const { source, photos, onChange } = props;
+  const { busy, work, status, setMessage } = useWork();
+  const all = Array.from({ length: MAX_PHOTOS }, (_, n) => n);
+  const free = all.filter((n) => !photos[n]);
+  const add = (files: File[]) => work(async () => {
+    for (const [i, file] of files.slice(0, free.length).entries()) onChange(await source.put(free[i], await shrink(file, free[i]), 50, 50));
+    if (files.length > free.length) setMessage(`Maksimal ${MAX_PHOTOS} foto galeri.`);
+  });
+  return (
+    <div className="grid gap-3">
+      <p className="text-xs text-muted">{MAX_PHOTOS - free.length} dari {MAX_PHOTOS} foto. Dikecilkan otomatis.</p>
+      {status}
+      <div className="grid grid-cols-2 items-start gap-3">{all.filter((n) => photos[n]).map((n) => <PhotoSlot key={n} {...props} n={n} label={`Galeri ${n + 1}`} shape={SHAPE.square} />)}</div>
+      {free.length > 0 && <Picker label="Tambah foto galeri" busy={busy} multiple onPick={add} />}
+    </div>
+  );
+}
+
+export const Card = ({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) => (
+  <section className="grid gap-3 rounded-2xl border border-[#d9c7e0] bg-white p-4">
+    <div><h2 className="text-xl">{title}</h2>{hint && <p className="text-xs text-muted">{hint}</p>}</div>
+    {children}
+  </section>
+);
+
+/** Semua foto sekaligus, untuk halaman kelola dan admin. */
+export default function PhotoEditor(props: Props) {
+  const slot = (n: number, label: string, shape: string) => <PhotoSlot key={n} {...props} n={n} label={label} shape={shape} />;
+  return (
+    <div className="grid gap-4">
+      <Card title="Foto sampul" hint="Layar pertama, dan gambar pratinjau di WhatsApp."><div className="grid grid-cols-2 items-start gap-3">{slot(SLOT.cover, "Sampul", SHAPE.cover)}</div></Card>
+      <Card title="Foto mempelai" hint="Geser sampai wajah berada di tengah."><div className="grid grid-cols-2 items-start gap-3">{slot(SLOT.bride, "Mempelai wanita", SHAPE.person)}{slot(SLOT.groom, "Mempelai pria", SHAPE.person)}</div></Card>
+      <Card title="Foto love story" hint="Urutannya mengikuti cerita di langkah Cerita & foto."><div className="grid grid-cols-2 items-start gap-3">{STORY_SLOTS.map((n, i) => slot(n, `Cerita ${i + 1}`, SHAPE.story))}</div></Card>
+      <Card title="Galeri foto"><Gallery {...props} /></Card>
     </div>
   );
 }

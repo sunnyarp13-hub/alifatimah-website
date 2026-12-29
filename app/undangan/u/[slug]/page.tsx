@@ -3,15 +3,22 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Invitation from "@/components/undangan/Invitation";
 import { formatDate } from "@/lib/scene/renderer";
+import { isWishOnly, SLOT } from "@/lib/undangan/details";
 import { getInvitation, getInvitees, listGuests, listPhotos } from "@/lib/undangan/store";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ to?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const data = await getInvitation((await params).slug).catch(() => null);
+  const { slug } = await params;
+  const data = await getInvitation(slug).catch(() => null);
   if (!data) return { title: "Undangan", robots: { index: false, follow: false } };
-  const title = `Undangan ${data.design.bride} & ${data.design.groom}`;
-  return { title, description: formatDate(data.design.date), openGraph: { title, description: formatDate(data.design.date) }, robots: { index: false, follow: false } };
+  const title = data.details.title || `Undangan ${data.design.bride} & ${data.design.groom}`;
+  const description = [formatDate(data.design.date), data.details.venue].filter(Boolean).join(" · ");
+  // Pratinjau WhatsApp memakai foto sampul; tanpa itu foto galeri pertama.
+  const photos = await listPhotos(slug).catch(() => []);
+  const photo = photos.find((p) => p.n === SLOT.cover) ?? photos.find((p) => p.n < SLOT.cover);
+  const images = [photo ? `/api/undangan/${slug}/foto?n=${photo.n}&v=${photo.version}` : "/images/hero-poster.jpg"];
+  return { title, description, openGraph: { title, description, images }, twitter: { card: "summary_large_image", title, description, images }, robots: { index: false, follow: false } };
 }
 
 export default function GuestPage(props: Props) {
@@ -28,9 +35,9 @@ async function Guest({ params, searchParams }: Props) {
   const wishes = guests.filter((g) => g.message).slice(0, 100).map(({ name, message }) => ({ name, message }));
   const name = (typeof to === "string" ? to : "").slice(0, 60);
   const found = name ? (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase()) : undefined;
-  // Tiket QR muncul bila jawaban terakhir tamu ini "hadir".
-  const reply = found && guests.find((g) => g.name.toLowerCase() === found.name.toLowerCase());
-  const ticket = found && { name: found.name, vip: found.vip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0 };
+  // Tamu di daftar langsung mendapat QR; disembunyikan bila jawaban terakhirnya "berhalangan".
+  const reply = found && guests.find((g) => !isWishOnly(g) && g.name.toLowerCase() === found.name.toLowerCase());
+  const ticket = found && { name: found.name, vip: found.vip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0, declined: reply?.attendance === "tidak" };
   // Galeri dilewati bila tabel foto belum dibuat.
   const photos = await listPhotos(slug).catch(() => []);
   return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} ticket={ticket ?? null} photos={photos} design={data.design} details={data.details} wishes={wishes} />;
