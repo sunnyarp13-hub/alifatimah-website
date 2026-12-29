@@ -69,11 +69,21 @@ h1 em, h2 em {
   to { background-position: 100% 0; }
 }
 
+/* Butiran cahaya di sampul 3D. */
+.mote {
+  opacity: 0;
+  animation: mote 6s ease-in-out infinite;
+}
+
+@keyframes mote {
+  50% { opacity: .8; transform: translateY(-24px); }
+}
+
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .foil { animation: none !important; }
+  .marquee-track, .foil, .mote { animation: none !important; }
 }

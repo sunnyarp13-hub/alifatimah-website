@@ -16,7 +16,7 @@ export default function PhonePreview({ design, details, photos, onClose }: { des
     <div role="dialog" aria-label="Pratinjau tampilan HP" className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-3 bg-black/85 p-3">
       <button type="button" className="min-h-11 rounded-full bg-white px-6 text-sm font-semibold text-ink" onClick={onClose}>← Kembali</button>
       <div style={lookVars(look)} className={`${lookFonts} h-[min(700px,calc(100dvh-6rem))] w-full max-w-[360px] overflow-y-auto rounded-[2rem] border-4 border-[#2b1830] bg-[#170a1c]`}>
-        <div className="h-full"><PhotoCover names={design} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={look} stickers={details.stickers} /></div>
+        <div className="h-full"><PhotoCover names={design} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={look} stickers={details.stickers} live /></div>
         <InvitationSheet preview design={design} details={details} photos={photos} rsvp={note("Formulir konfirmasi dan tiket QR tampil di sini.")} wishes={note("Ucapan dari tamu tampil di sini.")} />
       </div>
     </div>

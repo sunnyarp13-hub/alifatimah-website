@@ -7,6 +7,7 @@ import { MAX_PHOTOS } from "@/lib/undangan/details";
 import type { Decor, Look } from "@/lib/undangan/looks";
 import { stickerUrl, type Sticker } from "@/lib/undangan/stickers";
 import { Corners, Scenery } from "./Decor";
+import { layer, perspective, useTilt } from "./tilt";
 import type { Photo, Photos } from "./photos";
 
 /** Tampilan undangan: foto asli dan hiasan sesuai tema. */
@@ -35,7 +36,8 @@ export function StickerImage({ sticker }: { sticker: Sticker }) {
   return <img src={stickerUrl(sticker.id)} alt="" draggable={false} className="h-full w-full drop-shadow-[0_6px_8px_rgb(0_0_0/.3)]" style={{ transform: `rotate(${sticker.turn}deg)${sticker.flip ? " scaleX(-1)" : ""}` }} />;
 }
 
-export function PhotoCover({ names, title, to, photo, look, stickers = [], onOpen }: { names: Names; title: string; to: string; photo?: Photo; look: Look; stickers?: Sticker[]; onOpen?: () => void }) {
+export function PhotoCover({ names, title, to, photo, look, stickers = [], live = false, onOpen }: { names: Names; title: string; to: string; photo?: Photo; look: Look; stickers?: Sticker[]; live?: boolean; onOpen?: () => void }) {
+  const stage = useTilt(live);
   // Di atas foto selalu tulisan terang; tanpa foto mengikuti latar tema.
   const light = Boolean(photo) || look.coverText.toLowerCase() > "#c";
   const color = photo ? "#ffffff" : look.coverText;
@@ -49,43 +51,55 @@ export function PhotoCover({ names, title, to, photo, look, stickers = [], onOpe
   const foil: CSSProperties = { backgroundImage: `linear-gradient(105deg, ${tone} 0%, ${shine} 30%, ${tone} 55%, ${shine} 80%, ${tone} 100%)`, filter: light ? "drop-shadow(0 2px 6px rgb(0 0 0 / .55))" : "drop-shadow(0 1px 0 rgb(255 255 255 / .7))" };
   const shadow = light ? "[text-shadow:0_1px_8px_rgb(0_0_0/.6)]" : "";
   return (
-    <div className="relative h-full w-full overflow-hidden" style={{ color }}>
-      {photo ? (
-        <>
-          <Picture photo={photo} className="absolute inset-0 h-full w-full" />
-          {/* Lapisan gelap tipis agar tulisan terbaca. */}
-          <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(to bottom, rgb(0 0 0 / .25), transparent 28%, rgb(0 0 0 / .5) 55%, ${look.dark[1]}f2 88%)` }} />
-        </>
-      ) : (
-        <>
-          <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(to bottom, ${look.sky[0]}, ${look.sky[1]})` }} />
-          <Scenery decor={look.decor} className="opacity-90" />
-        </>
-      )}
-      {["mihrab", "garis", "kisi"].includes(look.decor) && <div className={`pointer-events-none absolute inset-3 rounded-b-2xl border border-gold/70 ${look.decor === "garis" ? "rounded-t-2xl" : "rounded-t-[999px]"}`} />}
-      {look.decor === "deco" && <div className="pointer-events-none absolute inset-3 border border-gold/70 outline outline-1 -outline-offset-8 outline-gold/40" />}
-      <Corners decor={look.decor} />
-      <div className={`relative flex h-full flex-col items-center gap-3 overflow-y-auto px-8 pb-10 pt-6 text-center ${photo ? "justify-end" : "justify-center"} ${shadow}`}>
-        <p className="text-[11px] uppercase tracking-[.45em]">Undangan Pernikahan</p>
-        {title ? <h1 className="foil break-words py-1 text-6xl leading-[1.15]" style={{ ...foil, fontFamily: "var(--look-script)" }}>{title}</h1> : (
-          <h1 className="grid w-full justify-items-center break-words [container-type:inline-size]" style={{ fontFamily: "var(--look-script)" }}>
-            <span className="foil max-w-full px-2 pb-1 leading-[1.15]" style={{ ...foil, fontSize: size }}>{names.bride}</span>
-            <span className="text-3xl leading-none">&amp;</span>
-            <span className="foil max-w-full px-2 pb-1 leading-[1.15]" style={{ ...foil, fontSize: size }}>{names.groom}</span>
-          </h1>
-        )}
-        <p className="border-y border-current/40 px-5 py-1 text-sm tracking-[.2em]">{formatDate(names.date)}</p>
-        <div className="mt-2">
-          <p className="text-sm opacity-80">Kepada Yth.</p>
-          <p className="font-serif text-2xl">{to || "Bapak/Ibu/Saudara/i"}</p>
+    <div className="relative h-full w-full select-none overflow-hidden" style={{ color, background: look.dark[1], ...perspective(live) }}>
+      {/* Panggung 3D: tiap lapisan punya kedalaman sendiri. */}
+      <div ref={stage} className={`absolute inset-0 ${live ? "[transform-style:preserve-3d]" : ""}`}>
+        <div className={`absolute ${live ? "-inset-[6%]" : "inset-0"}`} style={layer(live, -90)}>
+          {photo ? <Picture photo={photo} className="absolute inset-0 h-full w-full" /> : <div className="absolute inset-0" style={{ backgroundImage: `linear-gradient(to bottom, ${look.sky[0]}, ${look.sky[1]})` }} />}
         </div>
-        <button type="button" className={`relative z-20 mt-2 min-h-12 shrink-0 rounded-full px-8 font-semibold shadow-lg [text-shadow:none] ${light ? "bg-gold text-ink" : "bg-deep text-white"}`} onClick={onOpen}>Buka Undangan</button>
+        {/* Lapisan gelap tipis agar tulisan terbaca. */}
+        {photo && <div className={`absolute ${live ? "-inset-[6%]" : "inset-0"}`} style={{ ...layer(live, -60), backgroundImage: `linear-gradient(to bottom, rgb(0 0 0 / .25), transparent 28%, rgb(0 0 0 / .5) 55%, ${look.dark[1]}f2 88%)` }} />}
+        {!photo && <div className="pointer-events-none absolute inset-0" style={layer(live, -30)}><Scenery decor={look.decor} className="opacity-90" /></div>}
+        <div className="pointer-events-none absolute inset-0" style={layer(live, 15)}>
+          {["mihrab", "garis", "kisi"].includes(look.decor) && <div className={`absolute inset-3 rounded-b-2xl border border-gold/70 ${look.decor === "garis" ? "rounded-t-2xl" : "rounded-t-[999px]"}`} />}
+          {look.decor === "deco" && <div className="absolute inset-3 border border-gold/70 outline outline-1 -outline-offset-8 outline-gold/40" />}
+        </div>
+        <div className="pointer-events-none absolute inset-0" style={layer(live, 45)}><Corners decor={look.decor} /></div>
+        {live && <Motes />}
+        <div className={`relative flex h-full flex-col items-center gap-3 overflow-y-auto px-8 pb-10 pt-6 text-center ${photo ? "justify-end" : "justify-center"} ${shadow}`} style={layer(live, 40)}>
+          <p className="text-[11px] uppercase tracking-[.45em]">Undangan Pernikahan</p>
+          {title ? <h1 className="foil break-words py-1 text-6xl leading-[1.15]" style={{ ...foil, fontFamily: "var(--look-script)" }}>{title}</h1> : (
+            <h1 className="grid w-full justify-items-center break-words [container-type:inline-size]" style={{ fontFamily: "var(--look-script)" }}>
+              <span className="foil max-w-full px-2 pb-1 leading-[1.15]" style={{ ...foil, fontSize: size }}>{names.bride}</span>
+              <span className="text-3xl leading-none">&amp;</span>
+              <span className="foil max-w-full px-2 pb-1 leading-[1.15]" style={{ ...foil, fontSize: size }}>{names.groom}</span>
+            </h1>
+          )}
+          <p className="border-y border-current/40 px-5 py-1 text-sm tracking-[.2em]">{formatDate(names.date)}</p>
+          <div className="mt-2">
+            <p className="text-sm opacity-80">Kepada Yth.</p>
+            <p className="font-serif text-2xl">{to || "Bapak/Ibu/Saudara/i"}</p>
+          </div>
+          <button type="button" className={`relative z-20 mt-2 min-h-12 shrink-0 rounded-full px-8 font-semibold shadow-lg [text-shadow:none] ${light ? "bg-gold text-ink" : "bg-deep text-white"}`} onClick={onOpen}>Buka Undangan</button>
+        </div>
+        {/* Hiasan pilihan klien; paling depan dan tidak menghalangi ketukan. */}
+        <div className="pointer-events-none absolute inset-0 z-10" style={layer(live, 90)}>
+          {stickers.map((s, i) => <div key={i} aria-hidden="true" className="absolute aspect-square" style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.size}%`, transform: "translate(-50%, -50%)" }}><StickerImage sticker={s} /></div>)}
+        </div>
       </div>
-      {/* Hiasan pilihan klien; tidak menghalangi ketukan. */}
-      {stickers.map((s, i) => <div key={i} aria-hidden="true" className="pointer-events-none absolute z-10 aspect-square" style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.size}%`, transform: "translate(-50%, -50%)" }}><StickerImage sticker={s} /></div>)}
     </div>
   );
 }
+
+/** Butiran cahaya melayang di berbagai kedalaman, supaya kesan ruangnya terasa. */
+const Motes = () => (
+  <>
+    {Array.from({ length: 14 }, (_, i) => (
+      <span key={i} aria-hidden="true" className="mote pointer-events-none absolute rounded-full bg-gold"
+        style={{ left: `${(i * 37 + 9) % 96}%`, top: `${(i * 53 + 7) % 92}%`, width: 3 + (i % 4) * 2, height: 3 + (i % 4) * 2, translate: `0 0 ${-60 + (i % 5) * 40}px`, animationDelay: `${-i * 0.9}s` }} />
+    ))}
+  </>
+);
 
 /** Satu bagian halaman; terang dan gelap bergantian agar jelas terpisah. */
 export function Section({ title, dark = false, decor, children }: { title?: string; dark?: boolean; decor?: Decor; children: ReactNode }) {
