@@ -68,7 +68,7 @@ export function useTilt(on: boolean) {
 }
 
 /**
- * Halaman isi: tiap kartu dan foto berputar sendiri dengan gerak yang sama seperti sampul,
+ * Halaman isi: tiap kartu dan foto berputar sendiri, separuh sudut sampul agar tidak pusing,
  * dan menegak saat digulir ke tengah layar. Menggulir naik-turun tetap seperti biasa.
  */
 export function useDeck() {
@@ -89,10 +89,10 @@ export function useDeck() {
         // Kartu yang tinggi diputar lebih kecil agar tidak meleset jauh.
         const scroll = limit((box.top + box.height / 2 - middle) / innerHeight);
         const tall = Math.min(1, 320 / Math.max(box.height, 1));
-        child.style.transform = `perspective(${EYE}px) rotateY(${(x * 18).toFixed(2)}deg) rotateX(${((-y * 12 + scroll * 32) * tall).toFixed(2)}deg) translateZ(${(14 - Math.abs(scroll) * 60).toFixed(1)}px)`;
+        child.style.transform = `perspective(${EYE}px) rotateY(${(x * 9).toFixed(2)}deg) rotateX(${((-y * 6 + scroll * 16) * tall).toFixed(2)}deg) translateZ(${(7 - Math.abs(scroll) * 30).toFixed(1)}px)`;
       }
       // Hiasan di sudut bergerak berlawanan, memberi kesan jauh.
-      el.style.setProperty("--shift", `${(-x * 22).toFixed(1)}px`);
+      el.style.setProperty("--shift", `${(-x * 11).toFixed(1)}px`);
       frame = requestAnimationFrame(draw);
     };
     // Hanya bagian yang terlihat yang dihitung, supaya hemat baterai.
