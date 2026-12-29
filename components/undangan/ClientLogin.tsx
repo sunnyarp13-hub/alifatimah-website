@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { waLink } from "@/lib/site";
-import { CODE, read } from "./client";
+import { ADMIN_SESSION, CODE, read } from "./client";
 import { field, primary } from "./scene/ui";
 import { openExisting, startNew } from "./session";
 
@@ -18,6 +18,8 @@ export default function ClientLogin() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setMessage("");
+    // HP yang dipakai bergantian: sisa masuk admin tidak boleh ikut terpakai klien.
+    sessionStorage.removeItem(ADMIN_SESSION);
     try {
       const res = await fetch("/api/undangan/masuk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
       const data = await res.json().catch(() => ({}));

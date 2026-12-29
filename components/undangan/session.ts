@@ -1,5 +1,5 @@
 /** Pergantian undangan di satu HP: draf milik undangan lain tidak boleh terbawa. */
-import { CODE, DRAFT, EVENT, LINK, loadOwned, OWNED, read, STEP, write } from "./client";
+import { ADMIN_SESSION, CODE, DRAFT, EVENT, LINK, loadOwned, OWNED, read, STEP, write } from "./client";
 import { draftSource } from "./photos";
 import { saveSongDraft } from "./songDraft";
 import { SLOT_COUNT } from "@/lib/undangan/details";
@@ -15,6 +15,12 @@ export async function startNew(code: string) {
   const before = String(read(CODE) ?? "");
   if (loadOwned() || (before && before !== code)) await clearDraft();
   write(CODE, code);
+}
+
+/** Admin keluar: kata sandi dan sisa undangan klien di HP ini dihapus. */
+export async function signOut() {
+  sessionStorage.removeItem(ADMIN_SESSION);
+  await clearDraft();
 }
 
 /** Sebelum membuka undangan yang sudah ada. */

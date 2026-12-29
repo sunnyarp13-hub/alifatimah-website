@@ -73,11 +73,16 @@ export async function getInvitation(slug: string): Promise<Invitation | null> {
 }
 
 const same = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+/**
+ * Turunan memakai rahasia server juga, bukan kata sandi admin saja: pemegang satu kunci
+ * tidak boleh bisa menebak-nebak kata sandi admin dari kunci itu.
+ */
+const derive = (data: string) => (adminReady() ? createHmac("sha256", `${SECRET ?? ""}\n${process.env.ADMIN_PASSWORD}`).update(data).digest("base64url") : "");
 /** Kunci admin Alifatimah per undangan; tautan kelola klien tetap berlaku. Ganti ADMIN_PASSWORD untuk mencabutnya. */
-const adminOf = (keyHash: string) => (adminReady() ? createHmac("sha256", process.env.ADMIN_PASSWORD!).update(`${keyHash}:admin`).digest("base64url") : "");
+const adminOf = (keyHash: string) => derive(`${keyHash}:admin`);
 const owns = (r: Row, key: string) => Boolean(key) && (same(hash(key), r.key_hash) || (adminReady() && same(key, adminOf(r.key_hash))));
 /** Kunci dari pintu klien. Mencabut kode mematikan kunci ini. */
-const clientOf = (keyHash: string, code: string) => (adminReady() ? createHmac("sha256", process.env.ADMIN_PASSWORD!).update(`${keyHash}:klien:${code}`).digest("base64url") : "");
+const clientOf = (keyHash: string, code: string) => derive(`${keyHash}:klien:${code}`);
 export async function clientKey(slug: string, code: string) {
   const r = await row(slug);
   return r ? clientOf(r.key_hash, code) : "";

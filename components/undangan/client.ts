@@ -8,6 +8,7 @@ export const OWNED = "alifatimah-undangan-saya";
 export const STEP = "alifatimah-langkah";
 export const CODE = "alifatimah-kode";
 export const LINK = "alifatimah-tautan";
+export const ADMIN_SESSION = "alifatimah-admin";
 export type Owned = { slug: string; key: string };
 
 export function read(key: string): unknown {

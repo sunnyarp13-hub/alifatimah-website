@@ -6,11 +6,11 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import type { AccessCode } from "@/lib/undangan/store";
-import { copy, whatsapp } from "./client";
+import { ADMIN_SESSION, copy, whatsapp } from "./client";
 import { field, primary, secondary } from "./scene/ui";
-import { startNew } from "./session";
+import { signOut, startNew } from "./session";
 
-const SESSION = "alifatimah-admin";
+const SESSION = ADMIN_SESSION;
 
 /** Membuat dan mencabut kode akses klien, serta membuka undangan mereka. */
 export default function Admin() {
@@ -59,6 +59,7 @@ export default function Admin() {
               </label>
               <button type="submit" className={primary} disabled={busy}>Buat kode</button>
             </form>
+            <button type="button" className={secondary} onClick={async () => { await signOut(); setCodes(null); setPassword(""); setStaff({}); }}>Keluar dari admin</button>
             <p className="text-sm text-muted">{codes.length} kode · {codes.filter((k) => k.slug).length} sudah dipakai</p>
             {codes.map((k) => (
               <div key={k.code} className="grid gap-2 rounded-2xl bg-white p-4">
