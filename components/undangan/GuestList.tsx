@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, type Present, isWishOnly } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly } from "@/lib/undangan/details";
 import { parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, whatsapp } from "./client";
-import { guestTable } from "@/lib/undangan/table";
-import { downloadCsv } from "./csv";
 import Qr, { checkInUrl } from "./Qr";
 import QrSheet from "./QrSheet";
 import { chip, field, primary, secondary } from "./scene/ui";
 
 /** Impor daftar undangan; setiap nama mendapat tautan pribadinya sendiri. */
-export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests, present }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[]; present: Present[] }) {
+export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[] }) {
   const [list, setList] = useState(initial);
   const [paste, setPaste] = useState("");
   const [search, setSearch] = useState("");
@@ -71,13 +69,32 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     const cell = (v: string) => v.replace(/[\t\r\n]+/g, " ").replace(/^[=+\-@]/, "'$&");
     if (await copy(rows.map((r) => r.map(cell).join("\t")).join("\n"))) setMessage(`${list.length} nama dan tautan disalin. Tempel di spreadsheet.`);
   }
+  /** Excel dengan susunan template, linknya sudah jadi dan bisa diklik. */
+  async function downloadLinks() {
+    setBusy(true); setMessage("");
+    try {
+      const answers = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g]));
+      const rows = list.map((g) => {
+        const a = answers.get(g.name.toLowerCase());
+        return { ...g, reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Belum Konfirmasi", count: a?.attendance === "hadir" ? a.count : "" };
+      });
+      const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, guests: rows }) });
+      if (!res.ok) throw new Error();
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url; a.download = `daftar-tamu-${slug}.xlsx`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setMessage(`Excel berisi ${list.length} link sudah diunduh.`);
+    } catch { setMessage("Gagal membuat file. Coba lagi."); }
+    finally { setBusy(false); }
+  }
   const mark = (name: string) => save(list.map((g) => (g.name === name ? { ...g, sent: true } : g)));
 
   return (
     <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
         <h2 className="text-2xl">Buku Tamu <span className="rounded-full bg-gold px-2 align-middle font-sans text-xs font-bold text-ink">Aktif · gratis</span></h2>
-        <p className="my-1 text-sm">Unduh template, isi nama tamu, lalu impor. Tiap nama otomatis mendapat tautan undangan dan QR sendiri.</p>
+        <p className="my-1 text-sm">Unduh template, isi nama tamu, lalu impor. Setelah itu unduh Excel berisi link; tiap nama punya tautan undangan dan QR sendiri.</p>
         <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -85,7 +102,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
           Impor Excel / CSV
           <input type="file" accept=".xlsx,.xls,.csv,.txt" className="sr-only" disabled={busy} onChange={(e) => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
-        <a className={`${secondary} inline-flex items-center justify-center text-center`} href={`/undangan/template-daftar-tamu.xlsx?undangan=${slug}`} download="template-daftar-tamu.xlsx">Unduh template Excel</a>
+        <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
       </div>
       <details>
         <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>
@@ -97,7 +114,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
       {list.length > 0 && (
         <>
           <button type="button" className={primary} onClick={copyAll}>Salin semua nama + link</button>
-          <button type="button" className={secondary} onClick={() => downloadCsv(`tautan-tamu-${slug}.csv`, guestTable(list, guests, guestUrl, present))}>Unduh semua tautan (Excel)</button>
+          <button type="button" className={secondary} disabled={busy} onClick={downloadLinks}>Unduh Excel berisi link</button>
           <button type="button" className={secondary} onClick={() => setSheet(true)}>Cetak QR semua tamu</button>
           <div className="flex gap-2">
             <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />

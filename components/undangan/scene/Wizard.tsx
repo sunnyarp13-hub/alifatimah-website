@@ -309,7 +309,7 @@ export default function Wizard() {
               {owned && <button type="button" className="text-sm underline" onClick={() => router.push("/undangan/masuk")}>Pakai kode lain</button>}
               <Card title="Buku Tamu (aktif, gratis)" hint="Unduh template, isi nama tamu, lalu impor. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
                 <div className="grid grid-cols-2 gap-2">
-                  <a className={`${secondary} inline-flex items-center justify-center text-center`} href={`/undangan/template-daftar-tamu.xlsx${owned ? `?undangan=${owned.slug}` : ""}`} download="template-daftar-tamu.xlsx">Unduh template Excel</a>
+                  <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
                   {owned && <a className={`${primary} inline-flex items-center justify-center text-center`} href={manageUrl}>Impor daftar tamu →</a>}
                 </div>
                 {!owned && <p className="text-sm text-muted">Impor tersedia setelah undangan diterbitkan. Template sudah bisa diunduh dan diisi sekarang.</p>}

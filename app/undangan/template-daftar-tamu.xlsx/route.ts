@@ -1,12 +1,27 @@
-import { guestTemplate } from "@/lib/undangan/template";
+import { guestTemplate, type Filled } from "@/lib/undangan/template";
 
-/** `?undangan=slug` mengisi kolom Link Undangan dengan alamat undangan itu. */
-export function GET(request: Request) {
-  const url = new URL(request.url);
-  const slug = url.searchParams.get("undangan") ?? "";
-  // Slug masuk ke rumus Excel: hanya huruf, angka, dan tanda hubung.
-  const link = /^[a-z0-9-]{1,80}$/.test(slug) ? `${url.origin}/undangan/${slug}` : "";
-  return new Response(new Uint8Array(guestTemplate(link)), {
-    headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Content-Disposition": 'attachment; filename="template-daftar-tamu.xlsx"' },
+const file = (filled: Filled[], name: string) =>
+  new Response(new Uint8Array(guestTemplate(filled)), {
+    headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Content-Disposition": `attachment; filename="${name}"` },
   });
+
+/** Template kosong. */
+export const GET = () => file([], "template-daftar-tamu.xlsx");
+
+/** Daftar dari pengirim menjadi Excel berisi link. Tidak membaca atau menyimpan data apa pun. */
+export async function POST(request: Request) {
+  const body = await request.text();
+  if (body.length > 300_000) return new Response("Daftar terlalu besar.", { status: 413 });
+  let data: { slug?: unknown; guests?: unknown };
+  try { data = JSON.parse(body) ?? {}; } catch { return new Response("Data tidak terbaca.", { status: 400 }); }
+  const slug = String(data.slug ?? "");
+  if (!/^[a-z0-9-]{1,80}$/.test(slug) || !Array.isArray(data.guests)) return new Response("Data tidak lengkap.", { status: 400 });
+  // Karakter kendali membuat file Excel rusak.
+  const text = (v: unknown, max: number) => String(v ?? "").replace(/[\u0000-\u001f\ufffe\uffff]/g, " ").slice(0, max);
+  const base = `${new URL(request.url).origin}/undangan/${slug}`;
+  const filled = data.guests.slice(0, 500).map((g): Filled => {
+    const name = text(g?.name, 60).toWellFormed();
+    return { name, phone: text(g?.phone, 20), pax: Number(g?.pax) || 0, vip: g?.vip === true, sent: g?.sent === true, reply: text(g?.reply, 20), count: Number(g?.count) || "", link: `${base}?to=${encodeURIComponent(name)}` };
+  });
+  return file(filled, `daftar-tamu-${slug}.xlsx`);
 }

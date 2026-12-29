@@ -1,54 +1,55 @@
 /** Template daftar tamu (.xlsx) dibuat tanpa pustaka tambahan. */
 import { crc32, deflateRawSync } from "node:zlib";
 
-type Value = string | number;
+/** Rumus ditandai terpisah: nama tamu yang diawali "=" tetap dibaca sebagai teks. */
+type Value = string | number | { f: string };
 
-/** `link` = alamat undangan; bila ada, kolom Link Undangan terisi sendiri dari nama tamu. */
-export function guestTemplate(link = "") {
+export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; link: string };
+
+/** Tanpa `filled`: template kosong. Dengan `filled`: daftar tamu berisi link jadi yang bisa diklik. */
+export function guestTemplate(filled: Filled[] = []) {
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const col = (i: number) => String.fromCharCode(65 + i);
   const cell = (r: number, i: number, v: Value, s: number) => {
     const at = `r="${col(i)}${r}" s="${s}"`;
     if (v === "") return `<c ${at}/>`;
     if (typeof v === "number") return `<c ${at}><v>${v}</v></c>`;
-    if (v[0] === "=") return `<c ${at}><f>${esc(v.slice(1))}</f></c>`;
+    if (typeof v === "object") return `<c ${at}><f>${esc(v.f)}</f></c>`;
     return `<c ${at} t="inlineStr"><is><t>${esc(v)}</t></is></c>`;
   };
   const row = (r: number, values: Value[], style: number | ((i: number) => number), ht?: number) => `<row r="${r}"${ht ? ` ht="${ht}" customHeight="1"` : ""}>${values.map((v, i) => cell(r, i, v, typeof style === "function" ? style(i) : style)).join("")}</row>`;
   const widths = (w: number[]) => `<cols>${w.map((n, i) => `<col min="${i + 1}" max="${i + 1}" width="${n}" customWidth="1"/>`).join("")}</cols>`;
-  const sheet = (body: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${body}</worksheet>`;
+  const sheet = (body: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${body}</worksheet>`;
 
   const head = ["No", "Nama Tamu", "Pihak", "Kategori", "Jumlah Undangan (orang)", "No. HP / WhatsApp", "Alamat", "Status Undangan", "Konfirmasi RSVP", "Jumlah Hadir (orang)", "Link Undangan"];
-  // SUBSTITUTE (bukan ENCODEURL) supaya jalan di Excel HP/Mac dan Google Sheets.
-  const linkFormula = (r: number) => {
-    if (!link) return "";
-    const name = [["%", "%25"], [" ", "%20"], ["&", "%26"], ["#", "%23"], ["+", "%2B"]].reduce((f, [a, b]) => `SUBSTITUTE(${f},"${a}","${b}")`, `LEFT(TRIM(B${r}),60)`);
-    return `=IF(TRIM(B${r})="","","${link}?to="&${name})`;
-  };
   const FIRST = 6, LAST = 505;
   // Kolom F (nomor HP) berformat teks supaya angka 0 di depan tidak hilang.
   const bodyStyle = (i: number) => (i === 5 ? 4 : 3);
   let rows = row(1, ["DAFTAR TAMU UNDANGAN PERNIKAHAN"], 1, 24)
-    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar), lalu isi No. HP / WhatsApp. " + (link ? "Link Undangan terisi sendiri, tinggal salin dan kirim." : "Agar Link Undangan terisi, unduh template dari halaman kelola setelah undangan terbit.") + " Impor file ini di Buku Tamu supaya tamu mendapat QR. Baris 5 hanya contoh."], 6, 34)
+    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar), lalu isi No. HP / WhatsApp. " + (filled.length ? "Link Undangan sudah jadi: klik untuk mengecek, atau salin dan kirim ke tamunya. Menambah tamu: tulis di baris kosong, impor lagi, lalu unduh ulang." : "Kolom Link Undangan biarkan kosong. Setelah diisi, simpan, impor di Buku Tamu, lalu tekan \"Unduh Excel berisi link\". Baris 5 hanya contoh.")], 6, 34)
     + row(4, head, 2, 32)
-    + row(5, ["Contoh", "Bapak Budi Santoso & Keluarga", "Mempelai Pria", "Keluarga", 2, "081234567890", "Bandung", "Belum Dikirim", "Belum Konfirmasi", "", linkFormula(5)], 5);
-  for (let r = FIRST; r <= LAST; r++) rows += row(r, [r - FIRST + 1, "", "", "", "", "", "", "", "", "", linkFormula(r)], bodyStyle);
+    + row(5, ["Contoh", "Bapak Budi Santoso & Keluarga", "Mempelai Pria", "Keluarga", 2, "081234567890", "Bandung", "Belum Dikirim", "Belum Konfirmasi", "", ""], 5);
+  for (let r = FIRST; r <= LAST; r++) {
+    const g = filled[r - FIRST];
+    rows += row(r, [r - FIRST + 1, g?.name ?? "", "", g?.vip ? "VIP" : "", g?.pax || "", g?.phone ?? "", "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.link ?? ""], g ? (i) => (i === 10 ? 7 : bodyStyle(i)) : bodyStyle);
+  }
+  const links = filled.map((_, i) => `<hyperlink ref="K${FIRST + i}" r:id="rId${i + 1}"/>`).join("");
   const list = (c: string, values: string) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${c}5:${c}${LAST}"><formula1>"${values}"</formula1></dataValidation>`;
   const validations = [list("C", "Mempelai Pria,Mempelai Wanita"), list("D", "Keluarga,Teman,Rekan Kerja,Tetangga,VIP,Lainnya"), list("H", "Belum Dikirim,Sudah Dikirim"), list("I", "Belum Konfirmasi,Hadir,Tidak Hadir"),
     `<dataValidation type="whole" allowBlank="1" showErrorMessage="1" error="Isi angka 1 sampai 10." sqref="E5:E${LAST}"><formula1>1</formula1><formula2>10</formula2></dataValidation>`];
   const guests = sheet(`<sheetViews><sheetView workbookViewId="0" tabSelected="1"><pane xSplit="2" ySplit="4" topLeftCell="C5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`
-    + widths([8, 32, 17, 14, 14, 20, 28, 16, 18, 13, 90]) + `<sheetData>${rows}</sheetData><mergeCells count="2"><mergeCell ref="A1:K1"/><mergeCell ref="A2:K2"/></mergeCells><dataValidations count="${validations.length}">${validations.join("")}</dataValidations>`);
+    + widths([8, 32, 17, 14, 14, 20, 28, 16, 18, 13, 90]) + `<sheetData>${rows}</sheetData><mergeCells count="2"><mergeCell ref="A1:K1"/><mergeCell ref="A2:K2"/></mergeCells><dataValidations count="${validations.length}">${validations.join("")}</dataValidations>` + (links && `<hyperlinks>${links}</hyperlinks>`));
 
   const r = (c: string) => `'Daftar Tamu'!$${c}$${FIRST}:$${c}$${LAST}`;
-  const totals = [["Jumlah undangan (nama)", `=COUNTA(${r("B")})`], ["Total orang diundang", `=SUM(${r("E")})`], ["Undangan sudah dikirim", `=COUNTIF(${r("H")},"Sudah Dikirim")`], ["Konfirmasi hadir", `=COUNTIF(${r("I")},"Hadir")`], ["Konfirmasi tidak hadir", `=COUNTIF(${r("I")},"Tidak Hadir")`], ["Total orang hadir", `=SUM(${r("J")})`]];
+  const totals = [["Jumlah undangan (nama)", { f: `COUNTA(${r("B")})` }], ["Total orang diundang", { f: `SUM(${r("E")})` }], ["Undangan sudah dikirim", { f: `COUNTIF(${r("H")},"Sudah Dikirim")` }], ["Konfirmasi hadir", { f: `COUNTIF(${r("I")},"Hadir")` }], ["Konfirmasi tidak hadir", { f: `COUNTIF(${r("I")},"Tidak Hadir")` }], ["Total orang hadir", { f: `SUM(${r("J")})` }]];
   const summary = sheet(widths([34, 14]) + `<sheetData>${row(1, ["RINGKASAN TAMU"], 1, 24)}${row(3, ["Keterangan", "Jumlah"], 2)}${totals.map((t, i) => row(i + 4, t, 3)).join("")}</sheetData>`);
 
   const xf = (font: number, fill: number, border: number, extra = "", align = 'vertical="center"') => `<xf numFmtId="0" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0" ${extra}><alignment ${align}/></xf>`;
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
-    + `<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF4B2354"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF7A6B80"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF5B4A61"/><name val="Calibri"/></font></fonts>`
+    + `<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF4B2354"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF7A6B80"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF5B4A61"/><name val="Calibri"/></font><font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/></font></fonts>`
     + `<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6B3A78"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF4EEF6"/></patternFill></fill></fills>`
     + `<borders count="2"><border/><border><left style="thin"><color rgb="FFD9CCE0"/></left><right style="thin"><color rgb="FFD9CCE0"/></right><top style="thin"><color rgb="FFD9CCE0"/></top><bottom style="thin"><color rgb="FFD9CCE0"/></bottom></border></borders>`
-    + `<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7">${xf(0, 0, 0)}${xf(1, 0, 0)}${xf(2, 2, 1, "", 'horizontal="center" vertical="center" wrapText="1"')}${xf(0, 0, 1)}<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1"/>${xf(3, 3, 1)}${xf(4, 0, 0, "", 'vertical="center" wrapText="1"')}</cellXfs></styleSheet>`;
+    + `<cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="8">${xf(0, 0, 0)}${xf(1, 0, 0)}${xf(2, 2, 1, "", 'horizontal="center" vertical="center" wrapText="1"')}${xf(0, 0, 1)}<xf numFmtId="49" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1"/>${xf(3, 3, 1)}${xf(4, 0, 0, "", 'vertical="center" wrapText="1"')}${xf(5, 0, 1)}</cellXfs></styleSheet>`;
 
   const ns = "http://schemas.openxmlformats.org", ss = "application/vnd.openxmlformats-officedocument.spreadsheetml";
   const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
@@ -58,6 +59,7 @@ export function guestTemplate(link = "") {
     "xl/workbook.xml": `${xml}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets><sheet name="Daftar Tamu" sheetId="1" r:id="rId1"/><sheet name="Ringkasan" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'Daftar Tamu'!$4:$4</definedName></definedNames><calcPr fullCalcOnLoad="1"/></workbook>`,
     "xl/_rels/workbook.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${[1, 2].map((i) => `<Relationship Id="rId${i}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId3" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
     "xl/styles.xml": styles, "xl/worksheets/sheet1.xml": guests, "xl/worksheets/sheet2.xml": summary,
+    ...(filled.length && { "xl/worksheets/_rels/sheet1.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${filled.map((g, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/hyperlink" Target="${esc(g.link)}" TargetMode="External"/>`).join("")}</Relationships>` }),
   };
   const parts: Buffer[] = [], central: Buffer[] = []; let at = 0;
   for (const [name, text] of Object.entries(files)) {
