@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
 import { parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, whatsapp } from "./client";
 import { guestTable } from "@/lib/undangan/table";
 import { downloadCsv } from "./csv";
+import Qr, { checkInUrl } from "./Qr";
+import QrSheet from "./QrSheet";
 import { chip, field, primary, secondary } from "./scene/ui";
 
 /** Impor daftar undangan; setiap nama mendapat tautan pribadinya sendiri. */
-export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[] }) {
+export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests, present }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[]; present: Present[] }) {
   const [list, setList] = useState(initial);
   const [paste, setPaste] = useState("");
   const [search, setSearch] = useState("");
@@ -17,6 +19,8 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
   const [limit, setLimit] = useState(50);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [qr, setQr] = useState("");
+  const [sheet, setSheet] = useState(false);
 
   const link = (g: Invitee) => `${guestUrl}?to=${encodeURIComponent(g.name)}`;
   const invite = (g: Invitee) => `Assalamu'alaikum ${g.name},\n\nDengan memohon rahmat Allah, kami mengundang Anda ke pernikahan ${title}:\n${link(g)}`;
@@ -82,7 +86,8 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
 
       {list.length > 0 && (
         <>
-          <button type="button" className={secondary} onClick={() => downloadCsv(`tautan-tamu-${slug}.csv`, guestTable(list, guests, guestUrl))}>Unduh semua tautan (Excel)</button>
+          <button type="button" className={secondary} onClick={() => downloadCsv(`tautan-tamu-${slug}.csv`, guestTable(list, guests, guestUrl, present))}>Unduh semua tautan (Excel)</button>
+          <button type="button" className={secondary} onClick={() => setSheet(true)}>Cetak QR semua tamu</button>
           <div className="flex gap-2">
             <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />
             <button type="button" aria-pressed={unsent} className={`${chip(unsent)} whitespace-nowrap`} onClick={() => setUnsent((v) => !v)}>Belum dikirim</button>
@@ -97,8 +102,10 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
                   <div className="flex flex-wrap items-center gap-2">
                     <a className={secondary} href={whatsapp(invite(g), g.phone)} target="_blank" rel="noopener noreferrer" onClick={() => mark(g.name)}>Kirim WA</a>
                     <button type="button" className="min-h-11 px-2 text-sm underline" onClick={async () => (await copy(link(g))) && setMessage(`Tautan untuk ${g.name} disalin.`)}>Salin tautan</button>
+                    <button type="button" aria-expanded={qr === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setQr((n) => (n === g.name ? "" : g.name))}>QR</button>
                     <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${g.name} dari daftar?`) && save(list.filter((x) => x.name !== g.name))}>Hapus</button>
                   </div>
+                  {qr === g.name && <Qr value={checkInUrl(location.origin, slug, g.name)} label={`QR ${g.name}`} className="mx-auto w-48" />}
                 </li>
               );
             })}
@@ -106,6 +113,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
           {shown.length > limit && <button type="button" className={secondary} onClick={() => setLimit((n) => n + 100)}>Tampilkan lagi ({shown.length - limit})</button>}
         </>
       )}
+      {sheet && <QrSheet slug={slug} names={list.map((g) => g.name)} onClose={() => setSheet(false)} />}
     </div>
   );
 }

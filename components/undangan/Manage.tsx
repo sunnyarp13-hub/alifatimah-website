@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { sanitize } from "@/lib/scene/config";
-import { ATTENDANCE, sanitizeDetails, type Guest, type Invitee } from "@/lib/undangan/details";
+import { ATTENDANCE, sanitizeDetails, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
 import type { Invitation } from "@/lib/undangan/store";
 import { DRAFT, EVENT, OWNED, copy, loadOwned, write } from "./client";
 import { downloadCsv } from "./csv";
@@ -18,7 +18,7 @@ export default function Manage({ slug }: { slug: string }) {
     const saved = loadOwned();
     return fromHash || (saved?.slug === slug ? saved.key : "");
   });
-  const [data, setData] = useState<{ invitation: Invitation; guests: Guest[]; invitees: Invitee[]; sheet: string } | null>(null);
+  const [data, setData] = useState<{ invitation: Invitation; guests: Guest[]; invitees: Invitee[]; sheet: string; staff: string; present: Present[] | null } | null>(null);
   const [message, setMessage] = useState("");
 
   const refresh = useCallback(async () => {
@@ -34,7 +34,7 @@ export default function Manage({ slug }: { slug: string }) {
 
   if (!data) return <p role="status" className="grid min-h-screen place-content-center bg-[#f7f1f9] px-6 text-center text-ink">{message || "Memuat…"}</p>;
 
-  const { invitation, guests, invitees, sheet } = data;
+  const { invitation, guests, invitees, sheet, staff, present } = data;
   const title = `${invitation.design.bride} & ${invitation.design.groom}`;
   const guestUrl = `${location.origin}/undangan/u/${slug}`;
   const bookUrl = `${guestUrl}/tamu`;
@@ -72,7 +72,8 @@ export default function Manage({ slug }: { slug: string }) {
           ))}
         </div>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
-        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} />
+        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
+        {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/absensi.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
         {linkCard("Tautan undangan", "Dikirim ke tamu: animasi, detail acara, dan buku tamu.", guestUrl)}
         {linkCard("Tautan buku tamu saja", "Untuk di meja penerima tamu atau dijadikan QR.", bookUrl)}

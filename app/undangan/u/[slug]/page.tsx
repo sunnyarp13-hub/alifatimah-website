@@ -26,6 +26,6 @@ async function Guest({ params, searchParams }: Props) {
   // Tamu lain hanya melihat nama dan ucapan, bukan rincian kehadiran.
   const wishes = (await listGuests(slug)).filter((g) => g.message).slice(0, 100).map(({ name, message }) => ({ name, message }));
   const name = (typeof to === "string" ? to : "").slice(0, 60);
-  const pax = name ? ((await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase())?.pax ?? 0) : 0;
-  return <Invitation slug={slug} to={name} pax={pax} design={data.design} details={data.details} wishes={wishes} />;
+  const found = name ? (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase()) : undefined;
+  return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} qrName={found?.name ?? ""} design={data.design} details={data.details} wishes={wishes} />;
 }

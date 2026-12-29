@@ -1,7 +1,7 @@
 import { sanitize } from "@/lib/scene/config";
 import { sanitizeDetails } from "@/lib/undangan/details";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
-import { getInvitation, getInvitees, getSheet, isOwner, listGuests, updateInvitation } from "@/lib/undangan/store";
+import { getInvitation, getInvitees, getSheet, isOwner, listGuests, listPresent, staffKey, updateInvitation } from "@/lib/undangan/store";
 
 type Context = { params: Promise<{ slug: string }> };
 
@@ -11,7 +11,7 @@ export async function GET(request: Request, { params }: Context) {
   if (limited(request, "kelola", 120)) return fail(429, "Terlalu banyak percobaan.");
   try {
     if (!(await isOwner(slug, request.headers.get("x-kunci") ?? ""))) return fail(403, "Tautan kelola tidak cocok.");
-    return Response.json({ invitation: await getInvitation(slug), guests: await listGuests(slug), invitees: await getInvitees(slug), sheet: await getSheet(slug) });
+    return Response.json({ invitation: await getInvitation(slug), guests: await listGuests(slug), invitees: await getInvitees(slug), sheet: await getSheet(slug), staff: await staffKey(slug), present: await listPresent(slug).catch(() => null) });
   } catch (e) { return storeError(e); }
 }
 

@@ -8,12 +8,13 @@ import { formatDate } from "@/lib/scene/renderer";
 import type { Details } from "@/lib/undangan/details";
 import { youtubeId } from "@/lib/undangan/music";
 import GuestForm, { type Wish } from "./GuestForm";
+import Qr, { checkInUrl } from "./Qr";
 import { primary, secondary } from "./scene/ui";
 
 const Player = dynamic(() => import("./scene/ScenePlayer"), { ssr: false });
 
 /** Halaman tamu: sampul, animasi, lalu detail acara dan buku tamu. */
-export default function Invitation({ slug, to, pax, design, details, wishes }: { slug: string; to: string; pax: number; design: SceneConfig; details: Details; wishes: Wish[] }) {
+export default function Invitation({ slug, to, pax, qrName, design, details, wishes }: { slug: string; to: string; pax: number; qrName: string; design: SceneConfig; details: Details; wishes: Wish[] }) {
   const [view, setView] = useState<"cover" | "play" | "detail">("cover");
   const names = `${design.bride} & ${design.groom}`;
   const audio = useRef<HTMLAudioElement>(null);
@@ -81,6 +82,14 @@ export default function Invitation({ slug, to, pax, design, details, wishes }: {
         )}
         {details.note && <p className="whitespace-pre-line">{details.note}</p>}
         <button type="button" className={primary} onClick={() => setView("play")}>▶ Putar undangan lagi</button>
+        {qrName && (
+          <div className="grid gap-2 rounded-2xl bg-white p-5">
+            <h2 className="text-2xl">QR kehadiran Anda</h2>
+            <Qr value={checkInUrl(location.origin, slug, qrName)} label={`QR kehadiran ${qrName}`} className="mx-auto w-56" />
+            <p className="font-semibold">{qrName}</p>
+            <p className="text-sm text-muted">Tunjukkan di meja penerima tamu. Simpan tangkapan layarnya.</p>
+          </div>
+        )}
         <div id="buku-tamu">
           <h2 className="mb-3 text-2xl">Buku Tamu</h2>
           <GuestForm slug={slug} to={to} pax={pax} initial={wishes} />

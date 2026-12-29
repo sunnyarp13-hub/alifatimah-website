@@ -41,6 +41,9 @@ export function sanitizeInvitees(input: unknown): Invitee[] {
   }).slice(0, MAX_INVITEES);
 }
 
+/** Tamu yang benar-benar datang di hari H. */
+export interface Present { name: string; count: number; createdAt: string }
+
 export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);
   const name = text(g.name, 60);

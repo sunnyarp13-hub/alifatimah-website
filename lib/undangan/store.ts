@@ -7,7 +7,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { sanitize, type SceneConfig } from "@/lib/scene/config";
-import { sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invitee } from "./details";
+import { sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invitee, type Present } from "./details";
 
 export interface Invitation { slug: string; design: SceneConfig; details: Details }
 interface Row { slug: string; key_hash: string; design: unknown; details: unknown; invitees?: unknown; sheet?: string; song?: string }
@@ -30,8 +30,9 @@ async function rest(query: string, init: RequestInit = {}, prefer = "return=mini
   return text ? JSON.parse(text) : null;
 }
 
+interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string }
 export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
-type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[] };
+type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[] };
 const online = () => {
   if (SUPABASE && SECRET) return true;
   // Di Vercel sistem file tidak menetap, jadi tanpa database fitur ini dimatikan.
@@ -164,6 +165,40 @@ export async function saveSong(slug: string, data: Buffer) {
   const song = data.toString("base64");
   if (online()) await rest(`undangan?slug=eq.${slug}`, { method: "PATCH", body: JSON.stringify({ song }) });
   else await mutate((db) => { Object.assign(db.undangan.find((u) => u.slug === slug) ?? {}, { song }); });
+}
+
+/** Kunci petugas penerima tamu: diturunkan dari kunci pemilik, hanya untuk absensi. */
+const staffOf = (keyHash: string) => createHash("sha256").update(`${keyHash}:petugas`).digest("base64url").slice(0, 32);
+export async function staffKey(slug: string) {
+  const r = await row(slug);
+  return r ? staffOf(r.key_hash) : "";
+}
+export async function isStaff(slug: string, key: string) {
+  const r = await row(slug);
+  if (!r || !key) return false;
+  const match = (a: string, b: string) => timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
+  return match(key, staffOf(r.key_hash)) || match(hash(key), r.key_hash);
+}
+
+export async function listPresent(slug: string): Promise<Present[]> {
+  if (!validSlug(slug)) return [];
+  const rows: PresentRow[] = online()
+    ? await rest(`hadir?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
+    : ((await load()).hadir ?? []).filter((h) => h.slug === slug).reverse();
+  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at }));
+}
+
+/** Nama yang sama tidak dicatat dua kali: waktu kedatangan pertama yang dipakai. */
+export async function addPresent(slug: string, name: string, count: number) {
+  const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, created_at: new Date().toISOString() };
+  if (online()) await rest("hadir", { method: "POST", body: JSON.stringify(next) }, "return=minimal,resolution=ignore-duplicates");
+  else await mutate((db) => { if (!(db.hadir ??= []).some((h) => h.slug === slug && h.name_key === next.name_key)) db.hadir.push(next); });
+}
+
+export async function removePresent(slug: string, name: string) {
+  const nameKey = name.toLowerCase();
+  if (online()) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(nameKey)}`, { method: "DELETE" });
+  else await mutate((db) => { db.hadir = db.hadir?.filter((h) => h.slug !== slug || h.name_key !== nameKey); });
 }
 
 export async function addGuest(slug: string, guest: Omit<Guest, "createdAt">) {

@@ -1,18 +1,26 @@
 /** Satu tabel undangan untuk unduhan Excel dan Google Sheet. */
-import { ATTENDANCE, type Guest, type Invitee } from "./details";
+import { ATTENDANCE, type Guest, type Invitee, type Present } from "./details";
 
-export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi"];
+export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi", "Datang hari H (orang)", "Jam datang"];
 
 /** `guests` berurutan dari yang terbaru; jawaban terakhir tiap nama yang dipakai. */
-export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: string): (string | number)[][] {
+export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: string, present: Present[] = []): (string | number)[][] {
   const replies = new Map<string, Guest>();
   for (const g of guests) if (!replies.has(g.name.toLowerCase())) replies.set(g.name.toLowerCase(), g);
   const listed = new Set(invitees.map((i) => i.name.toLowerCase()));
   const reply = (r: Guest | undefined) => (r ? [ATTENDANCE[r.attendance], r.count, r.message, new Date(r.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })] : ["Belum konfirmasi", "", "", ""]);
+  const arrived = new Map(present.map((p) => [p.name.toLowerCase(), p]));
+  const seen = (name: string) => {
+    const p = arrived.get(name.toLowerCase());
+    return p ? [p.count, new Date(p.createdAt).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })] : ["", ""];
+  };
+  // Tamu yang datang tanpa ada di daftar maupun buku tamu.
+  const walkIns = present.filter((p) => !listed.has(p.name.toLowerCase()) && !replies.has(p.name.toLowerCase()));
   return [
     HEADER,
-    ...invitees.map((i) => [i.name, i.phone, i.pax || "", `${guestUrl}?to=${encodeURIComponent(i.name)}`, i.sent ? "Sudah dikirim" : "Belum", ...reply(replies.get(i.name.toLowerCase()))]),
+    ...invitees.map((i) => [i.name, i.phone, i.pax || "", `${guestUrl}?to=${encodeURIComponent(i.name)}`, i.sent ? "Sudah dikirim" : "Belum", ...reply(replies.get(i.name.toLowerCase())), ...seen(i.name)]),
     // Tamu yang mengisi buku tamu tetapi tidak ada di daftar.
-    ...[...replies].filter(([name]) => !listed.has(name)).map(([, r]) => [r.name, "", "", "(tidak ada di daftar)", "", ...reply(r)]),
+    ...[...replies].filter(([name]) => !listed.has(name)).map(([, r]) => [r.name, "", "", "(tidak ada di daftar)", "", ...reply(r), ...seen(r.name)]),
+    ...walkIns.map((p) => [p.name, "", "", "(tidak ada di daftar)", "", ...reply(undefined), ...seen(p.name)]),
   ];
 }

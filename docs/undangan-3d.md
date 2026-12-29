@@ -94,3 +94,7 @@ Pemilik memasang Apps Script (kodenya ada di `components/undangan/SheetSync.tsx`
 ## Kode akses
 
 Pembuatan undangan butuh kode (`supabase/kode-akses.sql`). Admin: `/undangan/admin`, kata sandi dari env `ADMIN_PASSWORD` (min. 8 karakter, server saja). Satu kode satu undangan; kode yang sama bisa memulihkan tautan kelola. Unduh video dan tautan pratinjau disembunyikan di perangkat yang belum punya undangan (pembatas tampilan saja).
+
+## QR dan absensi hari H
+
+Setiap tamu di daftar punya QR (`/undangan/hadir/<slug>?t=Nama`), tampil di halaman undangannya dan bisa dicetak. Petugas membuka tautan petugas (`#p=<kunci>`) sekali, lalu memindai dengan kamera HP. Tabel `hadir` ada di `supabase/absensi.sql`.
