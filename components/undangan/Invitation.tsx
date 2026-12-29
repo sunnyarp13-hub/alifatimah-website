@@ -11,7 +11,7 @@ import { shows } from "@/lib/undangan/sections";
 import { useQuiet } from "./quiet";
 import { toPhotos, type ServerPhoto } from "./photos";
 import { PhotoCover } from "./PhotoTheme";
-import Qr, { checkInUrl } from "./Qr";
+import Qr, { checkInUrl, downloadQr } from "./Qr";
 
 export type Ticket = { name: string; vip: boolean; vvip?: boolean; table: string; count: number; declined: boolean };
 
@@ -26,6 +26,11 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   const [sound, setSound] = useState(false);
   const uploaded = details.music === "upload";
   useQuiet(audio);
+
+  const ticketNote = ticket ? [coming > 0 ? `${coming} orang` : pax > 0 && `Undangan untuk ${pax} orang`, ticket.table && `Meja ${ticket.table}`].filter(Boolean).join(" · ") : "";
+  function saveQr() {
+    if (ticket) downloadQr({ value: checkInUrl(location.origin, slug, ticket.name), name: ticket.name, title: details.title || `${design.bride} & ${design.groom}`, lines: [vipLabel(ticket), ticketNote].filter(Boolean) });
+  }
 
   // Dipanggil dari ketukan tamu: browser hanya mengizinkan suara setelah ada interaksi.
   function toggle(on: boolean) {
@@ -42,10 +47,13 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
         <div className="grid gap-2 rounded-2xl border-2 border-gold bg-white p-5">
           <h3 className="text-2xl">QR tamu Anda</h3>
           {vipLabel(ticket) && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold">{vipLabel(ticket)}</p>}
-          <Qr value={checkInUrl(location.origin, slug, ticket.name)} label={`QR kehadiran ${ticket.name}`} className="mx-auto w-56" />
+          <button type="button" onClick={saveQr} aria-label="Unduh QR" className="mx-auto">
+            <Qr value={checkInUrl(location.origin, slug, ticket.name)} label={`QR kehadiran ${ticket.name}`} className="w-56" />
+          </button>
           <p className="font-semibold">{ticket.name}</p>
-          <p className="text-sm">{[coming > 0 ? `${coming} orang` : pax > 0 && `Undangan untuk ${pax} orang`, ticket.table && `Meja ${ticket.table}`].filter(Boolean).join(" · ")}</p>
-          <p className="text-sm text-muted">Tunjukkan di meja penerima tamu. Simpan tangkapan layarnya.</p>
+          <p className="text-sm">{ticketNote}</p>
+          <button type="button" onClick={saveQr} className="min-h-12 rounded-full bg-gold px-6 font-semibold text-ink">⬇ Unduh QR</button>
+          <p className="text-sm text-muted">Simpan gambarnya di HP, lalu tunjukkan di meja penerima tamu. Tidak perlu membuka undangan lagi.</p>
         </div>
       )}
       {confirm && <GuestForm mode="rsvp" slug={slug} to={to} pax={pax} initial={[]} onReply={(name, attendance, count) => {
