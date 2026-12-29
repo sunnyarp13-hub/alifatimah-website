@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present } from "@/lib/undangan/details";
 import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, guestLink, inviteText, whatsapp } from "./client";
 import CopyButton from "./CopyButton";
@@ -10,7 +10,7 @@ import QrSheet from "./QrSheet";
 import { chip, field, primary, secondary } from "./scene/ui";
 
 /** Impor daftar undangan; setiap nama mendapat tautan pribadinya sendiri. */
-export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[] }) {
+export default function GuestList({ slug, ownerKey, title, guestUrl, initial, guests, present }: { slug: string; ownerKey: string; title: string; guestUrl: string; initial: Invitee[]; guests: Guest[]; present: Present[] }) {
   const [list, setList] = useState(initial);
   const [paste, setPaste] = useState("");
   const [search, setSearch] = useState("");
@@ -99,7 +99,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
       const answers = new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g]));
       const rows = guestList.map((g) => {
         const a = answers.get(g.name.toLowerCase());
-        return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Belum Konfirmasi", count: a?.attendance === "hadir" ? a.count : "" };
+        return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Masih Ragu", count: a?.attendance === "hadir" ? a.count : "", reason: a?.reason ?? "", arrived: present.find((p) => p.name.toLowerCase() === g.name.toLowerCase())?.count ?? "" };
       });
       const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, title, guests: rows }) });
       if (!res.ok) throw new Error();
@@ -138,7 +138,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
         <>
           <a className={`${primary} inline-flex items-center justify-center text-center`} href={`/undangan/kelola/${slug}/kirim#k=${ownerKey}`}>Kirim undangan satu per satu (A–Z) →</a>
           <button type="button" className={secondary} onClick={copyAll}>Salin semua nama + link</button>
-          <button type="button" className={secondary} disabled={busy} onClick={() => downloadLinks()}>Unduh Excel berisi link</button>
+          <button type="button" className={secondary} disabled={busy} onClick={() => downloadLinks()}>Unduh Excel berisi link + kehadiran</button>
           <button type="button" className={secondary} onClick={() => setSheet(true)}>Cetak QR semua tamu</button>
           <div className="flex gap-2">
             <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />

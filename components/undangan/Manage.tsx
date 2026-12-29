@@ -108,7 +108,7 @@ export default function Manage({ slug }: { slug: string }) {
         <p className="text-center text-xs text-muted">Diperbarui otomatis · terakhir {updated}</p>
         <button type="button" className={secondary} onClick={report}>Unduh laporan untuk mempelai (Excel)</button>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
-        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} />
+        <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
         <details className="rounded-2xl bg-white p-4" open>
           <summary className="min-h-11 cursor-pointer py-2 text-2xl">Foto undangan</summary>
