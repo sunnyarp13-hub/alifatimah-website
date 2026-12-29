@@ -6,7 +6,6 @@ import type { SceneConfig } from "@/lib/scene/config";
 import { formatDate } from "@/lib/scene/renderer";
 import { eventStart } from "@/lib/undangan/calendar";
 import { MAX_PHOTOS, SLOT, type Details } from "@/lib/undangan/details";
-import { lookOf } from "@/lib/undangan/looks";
 import { shows, visible } from "@/lib/undangan/sections";
 import { copy } from "./client";
 import { CalendarButtons, Countdown, Gifts } from "./Extras";
@@ -27,8 +26,6 @@ export default function InvitationSheet({ design, details: saved, photos, rsvp, 
   const gifts = details.gifts.filter((g) => g.bank.trim() && g.number.trim());
   // Peta hanya ditampilkan bila alamatnya diisi, supaya tidak menunjuk tempat yang salah.
   const places = [...new Set(agenda.filter((a) => shows(saved, "peta") && a.address).map((a) => `${a.place} ${a.address}`.trim()))];
-
-  const { decor } = lookOf(details.look);
 
   async function share() {
     // Tanpa "?to=", agar nama tamu tidak ikut terkirim.
@@ -61,14 +58,14 @@ export default function InvitationSheet({ design, details: saved, photos, rsvp, 
         <p className="text-sm text-white/80">Dengan memohon rahmat Allah, kami mengundang Anda ke pernikahan kami.</p>
       </Section>
 
-      <Section title="Mempelai" decor={decor}>
+      <Section title="Mempelai" arch>
         {person(SLOT.bride, design.bride, details.brideFull, details.brideParents, details.brideIg)}
         <p className="font-serif text-4xl text-gold">&amp;</p>
         {person(SLOT.groom, design.groom, details.groomFull, details.groomParents, details.groomIg)}
       </Section>
 
       {stories.length > 0 && (
-        <Section title="Cerita Kami" decor={decor}>
+        <Section title="Cerita Kami">
           <ol className="ml-2 grid gap-8 border-l border-gold pl-6 text-left">
             {stories.map((s) => (
               <li key={s.slot} className="relative grid gap-2">
@@ -84,7 +81,7 @@ export default function InvitationSheet({ design, details: saved, photos, rsvp, 
 
       {gallery && <Section title="Galeri" dark><PhotoGrid photos={photos} names={design} /></Section>}
 
-      <Section title="Agenda Acara" decor={decor}>
+      <Section title="Agenda Acara" arch>
         {shows(saved, "hitung") && starts[0] && <Countdown start={starts[0]} />}
         {agenda.length === 0 && <p className="font-semibold">{formatDate(design.date)}</p>}
         {agenda.map((a, i) => {
@@ -123,7 +120,7 @@ export default function InvitationSheet({ design, details: saved, photos, rsvp, 
         </Section>
       )}
 
-      {rsvp && <Section title={shows(saved, "rsvp") ? "Konfirmasi Hadir" : "QR Tamu"} decor={decor}>{rsvp}</Section>}
+      {rsvp && <Section title={shows(saved, "rsvp") ? "Konfirmasi Hadir" : "QR Tamu"}>{rsvp}</Section>}
       {shows(saved, "ucapan") && <Section title="Ucapan & Doa">{wishes}</Section>}
 
       <Section dark>

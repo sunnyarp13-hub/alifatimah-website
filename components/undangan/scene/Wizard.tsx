@@ -240,7 +240,7 @@ export default function Wizard() {
               <Card title="Tema undangan" hint="Warna, huruf, dan hiasan. Bisa diganti kapan saja; lihat hasilnya di Pratinjau HP.">
                 <LookPicker value={details.look} name={config.bride} onPick={(look) => event({ look })} />
               </Card>
-              {on("hiasan") && <Card title="Hias undangan" hint="Tambah bunga, bulan, kucing, air mancur, headset, dan lainnya ke sampul, lalu geser sesuka hati.">
+              {on("hiasan") && <Card title="Hias undangan" hint="Tambah bunga, bulan, merpati, cincin, lentera, dan lainnya ke sampul, lalu geser sesuka hati.">
                 <button type="button" className={primary} onClick={() => setDecorating(true)}>✨ Hias undangan{details.stickers.length > 0 && ` (${details.stickers.length})`}</button>
               </Card>}
               <Card title="Judul & kutipan" hint="Semua isian boleh dikosongkan, kecuali nama panggilan.">

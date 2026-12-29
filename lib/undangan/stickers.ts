@@ -1,10 +1,9 @@
-/** Hiasan yang bisa ditaruh di sampul. Gambar: Microsoft Fluent Emoji 3D (MIT), lihat public/undangan/stiker/LICENSE. */
+/** Hiasan yang bisa ditaruh di sampul: potongan foto asli, lihat public/undangan/stiker/LICENSE. */
 export const STICKER_GROUPS = {
-  "Bunga & daun": { bouquet: "Buket bunga", rose: "Mawar", tulip: "Tulip", cherry_blossom: "Sakura", sunflower: "Bunga matahari", hibiscus: "Kembang sepatu", potted_plant: "Tanaman pot", palm_tree: "Pohon palem", herb: "Daun" },
-  "Langit": { star: "Bintang", glowing_star: "Bintang bersinar", sparkles: "Kerlip", crescent_moon: "Bulan", cloud: "Awan", rainbow: "Pelangi", butterfly: "Kupu-kupu", dove: "Merpati" },
-  "Lucu": { cat: "Kucing", cat_face: "Wajah kucing", rabbit_face: "Kelinci", teddy_bear: "Boneka beruang", ribbon: "Pita", balloon: "Balon", wrapped_gift: "Kado", love_letter: "Surat cinta", ring: "Cincin" },
-  "Taman": { fountain: "Air mancur", rock: "Batu", bird: "Burung" },
-  "Gaya": { handbag: "Tas", headphone: "Headset", mobile_phone: "HP", camera: "Kamera", crown: "Mahkota", video_game: "Stik game", hot_beverage: "Kopi" },
+  "Bunga & daun": { rose: "Mawar merah muda", rose_white: "Mawar putih", tulip: "Tulip", bouquet: "Buket tulip", sunflower: "Bunga matahari", herb: "Daun monstera", palm_tree: "Daun palem", pampas: "Pampas" },
+  "Langit": { crescent_moon: "Bulan sabit", moon: "Bulan", butterfly: "Kupu-kupu", dove: "Merpati" },
+  "Hiasan": { ring: "Cincin", lantern: "Lentera", wrapped_gift: "Kado", cat: "Kucing" },
+  "Gaya": { handbag: "Tas", headphone: "Headset", camera: "Kamera", hot_beverage: "Cangkir" },
 } as const;
 
 export const STICKERS: Record<string, string> = Object.assign({}, ...Object.values(STICKER_GROUPS));
