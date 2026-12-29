@@ -7,6 +7,7 @@ import { lookOf, lookVars } from "@/lib/undangan/looks";
 import { lookFonts } from "./fonts";
 import GuestForm, { type Wish } from "./GuestForm";
 import InvitationSheet from "./InvitationSheet";
+import { shows } from "@/lib/undangan/sections";
 import { useQuiet } from "./quiet";
 import { toPhotos, type ServerPhoto } from "./photos";
 import { PhotoCover } from "./PhotoTheme";
@@ -33,7 +34,9 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   }
 
   // Dibuat setelah dibuka saja: alamat QR butuh browser.
-  const rsvp = opened && (
+  // Bila konfirmasi dimatikan, tamu di daftar tetap mendapat QR-nya.
+  const confirm = shows(details, "rsvp");
+  const rsvp = opened && (confirm || (ticket && !declined)) && (
     <>
       {ticket && !declined && (
         <div className="grid gap-2 rounded-2xl border-2 border-gold bg-white p-5">
@@ -45,11 +48,11 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
           <p className="text-sm text-muted">Tunjukkan di meja penerima tamu. Simpan tangkapan layarnya.</p>
         </div>
       )}
-      <GuestForm mode="rsvp" slug={slug} to={to} pax={pax} initial={[]} onReply={(name, attendance, count) => {
+      {confirm && <GuestForm mode="rsvp" slug={slug} to={to} pax={pax} initial={[]} onReply={(name, attendance, count) => {
         if (!ticket || name.toLowerCase() !== ticket.name.toLowerCase()) return;
         setComing(attendance === "hadir" ? count : 0);
         setDeclined(attendance === "tidak");
-      }} />
+      }} />}
     </>
   );
 

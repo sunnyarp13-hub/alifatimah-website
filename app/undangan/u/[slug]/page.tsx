@@ -1,3 +1,4 @@
+import { visible } from "@/lib/undangan/sections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -40,5 +41,5 @@ async function Guest({ params, searchParams }: Props) {
   const ticket = found && { name: found.name, vip: found.vip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0, declined: reply?.attendance === "tidak" };
   // Galeri dilewati bila tabel foto belum dibuat.
   const photos = await listPhotos(slug).catch(() => []);
-  return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} ticket={ticket ?? null} photos={photos} design={data.design} details={data.details} wishes={wishes} />;
+  return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} ticket={ticket ?? null} photos={photos} design={data.design} details={visible(data.details)} wishes={wishes} />;
 }

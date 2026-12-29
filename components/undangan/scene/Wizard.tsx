@@ -11,6 +11,7 @@ import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, wh
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
 import StickerStudio from "../StickerStudio";
+import { SECTIONS, shows, visible, type SectionId } from "@/lib/undangan/sections";
 import { useQuiet } from "../quiet";
 import LookPicker from "../LookPicker";
 import { lookFonts } from "../fonts";
@@ -18,10 +19,13 @@ import { lookOf, lookVars } from "@/lib/undangan/looks";
 import { Card, Gallery, PhotoSlot, SHAPE } from "../PhotoEditor";
 import { serverSource, uploadDraft, usePhotos } from "../photos";
 import { PhotoCover } from "../PhotoTheme";
-import { field, primary, secondary } from "./ui";
+import { chip, field, primary, secondary } from "./ui";
 
 const STEPS = ["Mempelai", "Cerita & foto", "Acara", "Terbitkan"] as const;
 const AR_RUM = "“Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.” (QS. Ar-Rum: 21)";
+
+/** Baris "Periksa data" yang ikut hilang bila bagiannya dimatikan. */
+const REVIEW: Record<string, string> = { Kutipan: "kutipan", Keluarga: "keluarga", Cerita: "cerita", Foto: "", Lagu: "lagu", Hadiah: "hadiah" };
 
 /** Pemutar contoh lagu; ikut diam bila aplikasi ditinggalkan. */
 function SongPreview({ src }: { src: string }) {
@@ -100,7 +104,7 @@ export default function Wizard() {
     if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama panggilan kedua mempelai dulu."); }
     const target = owned;
     if (!target && !code.trim()) return router.push("/undangan/masuk");
-    if (!target && details.music === "upload" && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
+    if (!target && details.music === "upload" && shows(details, "lagu") && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
     setBusy(true); setMessage("");
     try {
       const res = await fetch(target ? `/api/undangan/${target.slug}` : "/api/undangan", {
@@ -142,6 +146,8 @@ export default function Wizard() {
     ["Tanggal", formatDate(config.date), 2], ["Agenda", agendaText, 2], ["Catatan", details.note, 2],
     ["Hadiah", [...details.gifts.filter((g) => g.bank.trim() && g.number.trim()).map((g) => `${g.bank} ${g.number}`), details.giftAddress].filter(Boolean).join(", "), 2],
   ];
+  const on = (id: SectionId) => shows(details, id);
+  const toggle = (id: SectionId) => event({ hidden: on(id) ? [...details.hidden, id] : details.hidden.filter((x) => x !== id) });
   const guestUrl = owned ? `${origin}/undangan/${owned.slug}` : "";
   const manageUrl = owned ? `${origin}/undangan/kelola/${owned.slug}#k=${owned.key}` : "";
 
@@ -204,7 +210,7 @@ export default function Wizard() {
     <div className="fixed inset-0 z-[60] flex flex-col bg-[#f7f1f9] text-ink md:flex-row">
       <div className="hidden items-center justify-center bg-[#1b1420] p-4 md:flex md:min-w-0 md:flex-1">
         <div style={lookVars(lookOf(details.look))} className={`${lookFonts} relative aspect-[9/16] h-full max-w-full overflow-hidden rounded-lg`}>
-          <PhotoCover names={config} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={lookOf(details.look)} stickers={details.stickers} onOpen={() => setPreviewing(true)} />
+          <PhotoCover names={config} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={lookOf(details.look)} stickers={visible(details).stickers} onOpen={() => setPreviewing(true)} />
         </div>
       </div>
 
@@ -226,38 +232,43 @@ export default function Wizard() {
           {owned && step < 3 && <p className="text-xs text-muted">Foto langsung tersimpan ke undangan yang sudah terbit. Tulisan berubah setelah Anda tekan Terbitkan.</p>}
           {step === 0 && (
             <>
+              <Card title="Bagian undangan" hint="Ketuk untuk memakai atau menghilangkan. Yang dihilangkan tidak tampil di undangan; isiannya tetap tersimpan bila dipakai lagi.">
+                <div className="flex flex-wrap gap-2">
+                  {SECTIONS.map((s) => <button key={s.id} type="button" aria-pressed={on(s.id)} className={chip(on(s.id))} onClick={() => toggle(s.id)}>{on(s.id) ? "✓ " : "✕ "}{s.label}</button>)}
+                </div>
+              </Card>
               <Card title="Tema undangan" hint="Warna, huruf, dan hiasan. Bisa diganti kapan saja; lihat hasilnya di Pratinjau HP.">
                 <LookPicker value={details.look} name={config.bride} onPick={(look) => event({ look })} />
               </Card>
-              <Card title="Hias undangan" hint="Tambah bunga, bulan, kucing, air mancur, headset, dan lainnya ke sampul, lalu geser sesuka hati.">
+              {on("hiasan") && <Card title="Hias undangan" hint="Tambah bunga, bulan, kucing, air mancur, headset, dan lainnya ke sampul, lalu geser sesuka hati.">
                 <button type="button" className={primary} onClick={() => setDecorating(true)}>✨ Hias undangan{details.stickers.length > 0 && ` (${details.stickers.length})`}</button>
-              </Card>
+              </Card>}
               <Card title="Judul & kutipan" hint="Semua isian boleh dikosongkan, kecuali nama panggilan.">
                 {input("Judul undangan", details.title, (title) => event({ title }), 80, `${config.bride} & ${config.groom}`)}
-                {area("Kutipan atau doa", details.quote, (quote) => event({ quote }), 1500, 4)}
-                {!details.quote && <button type="button" className={secondary} onClick={() => event({ quote: AR_RUM })}>Pakai QS. Ar-Rum: 21</button>}
+                {on("kutipan") && area("Kutipan atau doa", details.quote, (quote) => event({ quote }), 1500, 4)}
+                {on("kutipan") && !details.quote && <button type="button" className={secondary} onClick={() => event({ quote: AR_RUM })}>Pakai QS. Ar-Rum: 21</button>}
               </Card>
               {person("bride", "Mempelai wanita")}
               {person("groom", "Mempelai pria")}
-              <Card title="Keluarga pengundang">{area("Yang mengundang", details.family, (family) => event({ family }), 200, 3, "Bapak … & Ibu … beserta keluarga besar")}</Card>
+              {on("keluarga") && <Card title="Keluarga pengundang">{area("Yang mengundang", details.family, (family) => event({ family }), 200, 3, "Bapak … & Ibu … beserta keluarga besar")}</Card>}
             </>
           )}
           {step === 1 && (
             <>
               <Card title="Foto sampul" hint="Layar pertama, dan gambar pratinjau saat tautan dikirim di WhatsApp.">{slot(SLOT.cover, "Sampul", SHAPE.cover)}</Card>
-              <Card title="Love story" hint="Maksimal 4 cerita.">
+              {on("cerita") && <Card title="Love story" hint="Maksimal 4 cerita.">
                 {details.stories.map(story)}
                 {freeStory !== undefined && <button type="button" className={secondary} onClick={() => event({ stories: [...details.stories, { slot: freeStory, title: "", text: "" }] })}>Tambah cerita</button>}
-              </Card>
-              <Card title="Galeri foto">{photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <Gallery {...picture} />}</Card>
-              <Card title="Lagu latar (MP3)">
+              </Card>}
+              {on("galeri") && <Card title="Galeri foto">{photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{photoError}</p> : <Gallery {...picture} />}</Card>}
+              {on("lagu") && <Card title="Lagu latar (MP3)">
                 <label className={`${secondary} cursor-pointer`}>
                   {details.music === "upload" ? "Ganti file MP3" : "Unggah MP3 (maks. 5 menit)"}
                   <input type="file" accept=".mp3,audio/mpeg" className="sr-only" onChange={(e) => { pickSong(e.target.files?.[0]); e.target.value = ""; }} />
                 </label>
                 {details.music === "upload" && (song ? <SongPreview src={song.url} /> : <p className="text-xs text-muted">Lagu MP3 sudah terpasang.</p>)}
                 {details.music === "upload" && <button type="button" className="min-h-11 text-sm underline" onClick={() => event({ music: "" })}>Tanpa lagu</button>}
-              </Card>
+              </Card>}
             </>
           )}
           {step === 2 && (
@@ -266,7 +277,7 @@ export default function Wizard() {
               {details.agenda.map(agenda)}
               {details.agenda.length < MAX_AGENDA && <button type="button" className={secondary} onClick={() => event({ agenda: [...details.agenda, { name: details.agenda.length ? "Resepsi" : "Akad Nikah", date: "", time: "", place: details.agenda[0]?.place ?? "", address: details.agenda[0]?.address ?? "", maps: details.agenda[0]?.maps ?? "" }] })}>Tambah agenda</button>}
               <Card title="Catatan">{area("Catatan untuk tamu", details.note, (note) => event({ note }), 300)}</Card>
-              <Card title="Hadiah" hint="Hanya ditampilkan. Tidak ada pembayaran lewat situs ini.">
+              {on("hadiah") && <Card title="Hadiah" hint="Hanya ditampilkan. Tidak ada pembayaran lewat situs ini.">
                 {area("Alamat kirim hadiah", details.giftAddress, (giftAddress) => event({ giftAddress }), 200, 2)}
                 {details.gifts.map((g, i) => {
                   const set = (patch: Partial<typeof g>) => event({ gifts: details.gifts.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
@@ -280,7 +291,7 @@ export default function Wizard() {
                   );
                 })}
                 {details.gifts.length < MAX_GIFTS && <button type="button" className={secondary} onClick={() => event({ gifts: [...details.gifts, { bank: "", number: "", holder: "" }] })}>Tambah rekening</button>}
-              </Card>
+              </Card>}
             </>
           )}
           {step === 3 && (
@@ -288,7 +299,7 @@ export default function Wizard() {
               <div className="rounded-2xl border border-[#d9c7e0] bg-white p-4 text-sm">
                 <p className="mb-1 font-serif text-2xl">Periksa data</p>
                 <dl>
-                  {review.map(([label, value, at]) => (
+                  {review.filter(([label]) => !details.hidden.includes(REVIEW[label] ?? "")).map(([label, value, at]) => (
                     <div key={label} className="flex items-start gap-2 border-t border-[#eee2f1] py-1.5">
                       <dt className="w-20 shrink-0 text-muted">{label}</dt>
                       <dd className={`mr-auto min-w-0 break-words ${value ? "" : "text-amber-700"}`}>{value || "Belum diisi"}</dd>

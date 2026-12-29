@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/scene/renderer";
 import { eventStart } from "@/lib/undangan/calendar";
 import { MAX_PHOTOS, SLOT, type Details } from "@/lib/undangan/details";
 import { lookOf } from "@/lib/undangan/looks";
+import { shows, visible } from "@/lib/undangan/sections";
 import { copy } from "./client";
 import { CalendarButtons, Countdown, Gifts } from "./Extras";
 import type { Photos } from "./photos";
@@ -15,16 +16,17 @@ import { PhotoGrid, Picture, PLUM, Section } from "./PhotoTheme";
 const button = "inline-flex min-h-12 items-center justify-center rounded-full border border-current px-5 text-sm font-semibold";
 
 /** Isi undangan setelah sampul. Dipakai halaman tamu dan pratinjau HP; bagian kosong tidak ditampilkan. */
-export default function InvitationSheet({ design, details, photos, rsvp, wishes, preview = false }: { design: SceneConfig; details: Details; photos: Photos; rsvp: ReactNode; wishes: ReactNode; preview?: boolean }) {
+export default function InvitationSheet({ design, details: saved, photos, rsvp, wishes, preview = false }: { design: SceneConfig; details: Details; photos: Photos; rsvp: ReactNode; wishes: ReactNode; preview?: boolean }) {
   const [shared, setShared] = useState("");
+  const details = visible(saved);
   const names = `${design.bride} & ${design.groom}`;
-  const gallery = Array.from({ length: MAX_PHOTOS }, (_, n) => photos[n]).some(Boolean);
+  const gallery = shows(saved, "galeri") && Array.from({ length: MAX_PHOTOS }, (_, n) => photos[n]).some(Boolean);
   const stories = details.stories.filter((s) => s.title || s.text || photos[s.slot]);
   const agenda = details.agenda.filter((a) => a.name || a.time || a.place || a.address);
   const starts = (agenda.length ? agenda : [{ date: "", time: "" }]).map((a) => eventStart(a.date || design.date, a.time)).filter((d): d is Date => d !== null).sort((a, b) => a.getTime() - b.getTime());
   const gifts = details.gifts.filter((g) => g.bank.trim() && g.number.trim());
   // Peta hanya ditampilkan bila alamatnya diisi, supaya tidak menunjuk tempat yang salah.
-  const places = [...new Set(agenda.filter((a) => a.address).map((a) => `${a.place} ${a.address}`.trim()))];
+  const places = [...new Set(agenda.filter((a) => shows(saved, "peta") && a.address).map((a) => `${a.place} ${a.address}`.trim()))];
 
   const { decor } = lookOf(details.look);
 
@@ -83,7 +85,7 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
       {gallery && <Section title="Galeri" dark><PhotoGrid photos={photos} names={design} /></Section>}
 
       <Section title="Agenda Acara" decor={decor}>
-        {starts[0] && <Countdown start={starts[0]} />}
+        {shows(saved, "hitung") && starts[0] && <Countdown start={starts[0]} />}
         {agenda.length === 0 && <p className="font-semibold">{formatDate(design.date)}</p>}
         {agenda.map((a, i) => {
           const start = eventStart(a.date || design.date, a.time);
@@ -121,8 +123,8 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
         </Section>
       )}
 
-      <Section title="Konfirmasi Hadir" decor={decor}>{rsvp}</Section>
-      <Section title="Ucapan & Doa">{wishes}</Section>
+      {rsvp && <Section title={shows(saved, "rsvp") ? "Konfirmasi Hadir" : "QR Tamu"} decor={decor}>{rsvp}</Section>}
+      {shows(saved, "ucapan") && <Section title="Ucapan & Doa">{wishes}</Section>}
 
       <Section dark>
         {details.family && <div><p className="text-xs uppercase tracking-[.3em] text-gold">Kami yang mengundang</p><p className="mt-2 whitespace-pre-line font-serif text-2xl">{details.family}</p></div>}
