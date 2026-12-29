@@ -1,7 +1,7 @@
 "use client";
 
 import { vipLabel } from "@/lib/undangan/details";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { lookFonts } from "./fonts";
 import Party from "./Party";
 import { loadStaffKey, type StaffData } from "./staff";
@@ -32,16 +32,59 @@ export default function Greeting({ slug }: { slug: string }) {
   const latest = data?.present[0];
   const guest = data?.invitees.find((g) => g.name.toLowerCase() === latest?.name.toLowerCase());
 
-  // Suara baru boleh berbunyi setelah tombolnya ditekan sekali (aturan browser).
+  // Suara menyala sendiri. Browser yang belum mengizinkan cukup diketuk sekali di mana saja.
   const player = useRef<ReturnType<typeof createPlayer> | null>(null);
-  const [sound, setSound] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [state, setState] = useState<"idle" | "playing" | "paused">("idle");
+  const [replay, setReplay] = useState(0);
   const [voiceMissing, setVoiceMissing] = useState(false);
   const arrival = latest ? `${latest.name}|${latest.createdAt}` : "";
   const name = latest?.name, couple = data?.title;
   useEffect(() => {
-    if (sound && arrival && name && couple) player.current?.welcome(name, couple);
-  }, [sound, arrival, name, couple]);
-  useEffect(() => () => player.current?.close(), []);
+    const p = createPlayer({ onReady: () => setReady(true), onBlocked: () => setReady(false), onDone: () => setState("idle") });
+    player.current = p;
+    return () => { p.close(); player.current = null; };
+  }, []);
+  useEffect(() => {
+    if (ready) return;
+    const unlock = () => player.current?.unlock();
+    addEventListener("pointerdown", unlock);
+    addEventListener("keydown", unlock);
+    return () => { removeEventListener("pointerdown", unlock); removeEventListener("keydown", unlock); };
+  }, [ready]);
+  const play = useCallback(() => {
+    if (!name || !couple) return;
+    player.current?.welcome(name, couple);
+    setState("playing");
+  }, [name, couple]);
+  useEffect(() => {
+    if (!ready || !arrival) return;
+    const soon = setTimeout(play, 0);
+    return () => clearTimeout(soon);
+  }, [ready, arrival, play]);
+  function toggle() {
+    if (state === "playing") { player.current?.pause(); setState("paused"); }
+    else if (state === "paused") { player.current?.resume(); setState("playing"); }
+    else again();
+  }
+  function again() {
+    setReplay((n) => n + 1);
+    play();
+  }
+  // Keyboard laptop: spasi untuk jeda atau putar, R untuk ulang.
+  const keys = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    keys.current = (e) => {
+      if (!ready || !latest || e.repeat || e.target instanceof HTMLButtonElement) return;
+      if (e.code === "Space") { e.preventDefault(); toggle(); }
+      else if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey) again();
+    };
+  });
+  useEffect(() => {
+    const press = (e: KeyboardEvent) => keys.current(e);
+    addEventListener("keydown", press);
+    return () => removeEventListener("keydown", press);
+  }, []);
   useEffect(() => {
     // Daftar suara dimuat menyusul oleh browser.
     const check = () => {
@@ -52,12 +95,6 @@ export default function Greeting({ slug }: { slug: string }) {
     window.speechSynthesis?.addEventListener("voiceschanged", check);
     return () => { clearTimeout(first); window.speechSynthesis?.removeEventListener("voiceschanged", check); };
   }, []);
-  function toggleSound() {
-    if (sound) { player.current?.close(); player.current = null; }
-    else player.current = createPlayer();
-    setSound(!sound);
-  }
-
   // Nama panjang dikecilkan supaya tetap muat di satu layar.
   const length = latest?.name.length ?? 0, fit = length > 30 ? 0.55 : length > 14 ? 0.72 : 1;
   // Ukuran huruf mengikuti lebar dan tinggi layar, supaya muat di laptop maupun TV tanpa digulir.
@@ -66,10 +103,15 @@ export default function Greeting({ slug }: { slug: string }) {
 
   return (
     <div className={`${lookFonts} fixed inset-0 z-[60] overflow-y-auto bg-[radial-gradient(circle_at_50%_30%,#4a1f5c,#14101a_70%)] text-center text-white`}>
-      <Party burst={arrival} />
+      <Party burst={arrival && `${arrival}|${replay}`} />
       <div className="fixed inset-x-0 bottom-3 z-10 grid justify-items-center gap-1 px-4">
-        {sound && voiceMissing && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-1 text-xs text-ink">Perangkat ini belum punya suara perempuan Indonesia. Buka layar sapa di Microsoft Edge.</p>}
-        <button type="button" onClick={toggleSound} className={sound ? "min-h-11 px-4 text-xs text-white/40 underline" : "min-h-12 rounded-full bg-gold px-6 font-semibold text-ink"}>{sound ? "Matikan suara" : "🔊 Nyalakan suara"}</button>
+        {voiceMissing && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-1 text-xs text-ink">Perangkat ini belum punya suara perempuan Indonesia. Buka layar sapa di Microsoft Edge.</p>}
+        {!ready ? <p className="rounded-full bg-gold px-6 py-3 font-semibold text-ink">🔊 Klik sekali di mana saja untuk menyalakan suara</p> : latest && (
+          <div className="flex gap-3">
+            <button type="button" onClick={toggle} className="min-h-11 rounded-full border border-white/25 bg-black/30 px-5 text-sm text-white/80">{state === "playing" ? "⏸ Jeda" : "▶ Putar"}</button>
+            <button type="button" onClick={again} className="min-h-11 rounded-full border border-white/25 bg-black/30 px-5 text-sm text-white/80">↻ Ulangi</button>
+          </div>
+        )}
       </div>
       <div className="relative flex min-h-full flex-col items-center justify-center px-8 py-6 [perspective:1100px]">
       <div className="sapa-ayun flex w-full flex-col items-center">
@@ -78,7 +120,7 @@ export default function Greeting({ slug }: { slug: string }) {
         <div aria-hidden className="my-[2vh] h-px w-2/5 bg-gradient-to-r from-transparent via-gold to-transparent" />
         <p className="sapa-3d font-semibold uppercase leading-tight tracking-[.12em]" style={{ ...caps, ...size(8, 10) }}>Selamat Datang</p>
         {latest ? (
-          <div key={latest.name} role="status" className="sapa-muncul mt-[3vh] grid justify-items-center gap-[1.5vh]">
+          <div key={`${latest.name}|${replay}`} role="status" className="sapa-muncul mt-[3vh] grid justify-items-center gap-[1.5vh]">
             {vipLabel(guest) && <p className="rounded-full bg-gold px-6 py-1 font-bold text-ink" style={size(4.5, 3.5)}>{vipLabel(guest)}</p>}
             <p className="sapa-3d break-words font-semibold leading-tight" style={{ ...serif, ...size(18 * fit, 21 * fit) }}>{latest.name}</p>
           </div>

@@ -85,41 +85,73 @@ export function schedule(ctx: BaseAudioContext, out: AudioNode, at: number) {
   return music.gain;
 }
 
-/** Pemutar di layar sapa. `start` harus dipanggil dari ketukan tombol (aturan browser). */
-export function createPlayer() {
+/** Pemutar di layar sapa. `onBlocked`: browser menolak bunyi sebelum layar diketuk; `onDone`: sambutan selesai. */
+export function createPlayer({ onReady, onBlocked, onDone }: { onReady: () => void; onBlocked: () => void; onDone: () => void }) {
   const ctx = new AudioContext();
-  let current: GainNode | null = null, timer = 0;
+  let current: GainNode | null = null, music: AudioParam | null = null, timer = 0;
   // Disimpan supaya browser tidak membuang ucapan sebelum selesai.
   let utterance: SpeechSynthesisUtterance | null = null;
-  const hush = () => {
-    clearTimeout(timer);
+  let text = "", speakAt = 0, endAt = 0, said = true, spoken = true;
+
+  const silence = () => {
+    if (utterance) utterance.onstart = utterance.onend = utterance.onerror = null;
     window.speechSynthesis?.cancel();
+  };
+  const hush = () => {
+    clearInterval(timer);
+    silence();
     const old = current;
     current = null;
     if (!old) return;
     old.gain.setTargetAtTime(0, ctx.currentTime, 0.1);
     setTimeout(() => old.disconnect(), 700);
   };
+  function say() {
+    const synth = window.speechSynthesis;
+    said = true;
+    utterance = new SpeechSynthesisUtterance(text);
+    const voice = femaleVoice(synth.getVoices());
+    if (voice) utterance.voice = voice;
+    utterance.lang = "id-ID"; utterance.rate = 0.9; utterance.pitch = 1.1;
+    // Musik dipelankan selama berbicara.
+    utterance.onstart = () => music?.setTargetAtTime(0.35, ctx.currentTime, 0.2);
+    utterance.onend = () => { spoken = true; music?.setTargetAtTime(1, ctx.currentTime, 0.6); };
+    utterance.onerror = (e) => { if (e.error === "not-allowed") onBlocked(); };
+    synth.resume();
+    synth.speak(utterance);
+  }
+  // Waktunya mengikuti jam audio, jadi ikut berhenti saat dijeda.
+  function tick() {
+    if (ctx.state !== "running") return;
+    if (!said && ctx.currentTime >= speakAt) say();
+    if (ctx.currentTime >= endAt && (spoken || ctx.currentTime >= endAt + 10)) { clearInterval(timer); onDone(); }
+  }
+
+  ctx.onstatechange = () => { if (ctx.state === "running") onReady(); };
+  // Bila browser sudah mengizinkan bunyi, langsung siap; bila belum, menunggu satu ketukan di mana saja.
+  if (ctx.state === "running") onReady();
+  else { ctx.resume().catch(() => {}); onBlocked(); }
+
   return {
+    unlock() { ctx.resume().then(onReady).catch(() => {}); },
     welcome(guest: string, couple: string) {
       hush();
       ctx.resume();
       current = ctx.createGain();
       current.connect(ctx.destination);
-      const music = schedule(ctx, current, ctx.currentTime + 0.05);
-      const synth = window.speechSynthesis;
-      if (!synth) return;
-      // Sambutan diucapkan setelah letupan dan terompet; musik dipelankan selama berbicara.
-      timer = window.setTimeout(() => {
-        utterance = new SpeechSynthesisUtterance(greetingText(guest, couple));
-        const voice = femaleVoice(synth.getVoices());
-        if (voice) utterance.voice = voice;
-        utterance.lang = "id-ID"; utterance.rate = 0.9; utterance.pitch = 1.1;
-        utterance.onstart = () => music.setTargetAtTime(0.35, ctx.currentTime, 0.2);
-        utterance.onend = () => music.setTargetAtTime(1, ctx.currentTime, 0.6);
-        synth.speak(utterance);
-      }, 1500);
+      music = schedule(ctx, current, ctx.currentTime + 0.05);
+      text = greetingText(guest, couple);
+      speakAt = ctx.currentTime + 1.5; endAt = ctx.currentTime + LENGTH;
+      said = spoken = !window.speechSynthesis;
+      timer = window.setInterval(tick, 200);
     },
-    close() { hush(); ctx.close(); },
+    pause() {
+      ctx.suspend();
+      // Jeda ucapan tidak andal di semua browser, jadi kalimatnya diulang dari awal saat diputar lagi.
+      silence();
+      if (!spoken) said = false;
+    },
+    resume() { ctx.resume(); },
+    close() { hush(); ctx.onstatechange = null; ctx.close(); },
   };
 }
