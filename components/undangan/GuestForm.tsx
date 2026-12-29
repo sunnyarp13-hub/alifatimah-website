@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ATTENDANCE, type Attendance } from "@/lib/undangan/details";
+import { ATTENDANCE, REASONS, type Attendance } from "@/lib/undangan/details";
 import { chip, field, primary } from "./scene/ui";
 
 export type Wish = { name: string; message: string };
@@ -13,6 +13,8 @@ export default function GuestForm({ slug, to = "", pax = 0, initial, onReply, mo
   const [attendance, setAttendance] = useState<Attendance>("hadir");
   const [count, setCount] = useState(pax || 1);
   const [text, setText] = useState("");
+  const [why, setWhy] = useState("");
+  const [note, setNote] = useState("");
   const [wishes, setWishes] = useState(initial);
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
@@ -21,12 +23,12 @@ export default function GuestForm({ slug, to = "", pax = 0, initial, onReply, mo
     e.preventDefault();
     setState("busy"); setError("");
     try {
-      const res = await fetch(`/api/undangan/${slug}/tamu`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(mode === "ucapan" ? { name, message: text, wish: true } : { name, attendance, count, message: text }) });
+      const res = await fetch(`/api/undangan/${slug}/tamu`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(mode === "ucapan" ? { name, message: text, wish: true } : { name, attendance, count, message: text, reason: [why, note.trim()].filter(Boolean).join(" — ") }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message ?? "Gagal mengirim.");
       if (data.guest.message) setWishes((w) => [{ name: data.guest.name, message: data.guest.message }, ...w]);
       onReply?.(data.guest.name, data.guest.attendance, data.guest.count);
-      setText("");
+      setText(""); setWhy(""); setNote("");
       setState("done");
     } catch (err) { setState("idle"); setError(err instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (err as Error).message); }
   }
@@ -53,6 +55,15 @@ export default function GuestForm({ slug, to = "", pax = 0, initial, onReply, mo
             <label className="text-sm font-medium">Jumlah orang
               <select className={`${field} mt-1`} value={count} onChange={(e) => setCount(Number(e.target.value))}>{Array.from({ length: pax || 5 }, (_, i) => i + 1).map((n) => <option key={n}>{n}</option>)}</select>
             </label>
+          )}
+          {attendance === "tidak" && (
+            <fieldset className="grid gap-2 text-sm">
+              <legend className="mb-2 font-medium">Alasan (boleh dikosongkan, hanya dibaca pengantin)</legend>
+              <div className="flex flex-wrap gap-2">
+                {REASONS.map((r) => <button key={r} type="button" aria-pressed={why === r} className={chip(why === r)} onClick={() => setWhy((v) => (v === r ? "" : r))}>{r}</button>)}
+              </div>
+              <input aria-label="Keterangan alasan" maxLength={150} placeholder="Keterangan singkat (opsional)" className={field} value={note} onChange={(e) => setNote(e.target.value)} />
+            </fieldset>
           )}
           </>)}
           {mode !== "rsvp" && (

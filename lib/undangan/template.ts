@@ -63,6 +63,11 @@ export function guestTemplate(filled: Filled[] = []) {
     "xl/styles.xml": styles, "xl/worksheets/sheet1.xml": guests, "xl/worksheets/sheet2.xml": summary,
     ...(filled.length && { "xl/worksheets/_rels/sheet1.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${targets.map(([, url], i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/hyperlink" Target="${esc(url)}" TargetMode="External"/>`).join("")}</Relationships>` }),
   };
+  return zipFiles(files);
+}
+
+/** Berkas XML menjadi satu arsip .xlsx. */
+export function zipFiles(files: Record<string, string>) {
   const parts: Buffer[] = [], central: Buffer[] = []; let at = 0;
   for (const [name, text] of Object.entries(files)) {
     const n = Buffer.from(name), raw = Buffer.from(text), data = deflateRawSync(raw), crc = crc32(raw);

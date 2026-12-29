@@ -7,7 +7,6 @@ import { ATTENDANCE, isWishOnly, sanitizeDetails, type Guest, type Invitee, type
 import type { Invitation } from "@/lib/undangan/store";
 import { DRAFT, EVENT, OWNED, loadOwned, write } from "./client";
 import CopyButton from "./CopyButton";
-import { downloadCsv } from "./csv";
 import PhotoEditor from "./PhotoEditor";
 import { saveSongDraft } from "./songDraft";
 import { usePhotos } from "./photos";
@@ -73,9 +72,16 @@ export default function Manage({ slug }: { slug: string }) {
     write(OWNED, { slug, key });
     router.push("/undangan/buat");
   }
-  function download() {
-    const rows = [["Nama", "Kehadiran", "Jumlah", "Ucapan", "Waktu"], ...guests.map((g) => [g.name, isWishOnly(g) ? "Ucapan saja" : ATTENDANCE[g.attendance], g.count, g.message, new Date(g.createdAt).toLocaleString("id-ID")])];
-    downloadCsv(`buku-tamu-${slug}.csv`, rows);
+  async function report() {
+    setMessage("");
+    try {
+      const res = await fetch(`/api/undangan/${slug}/laporan`, { headers: { "x-kunci": key }, cache: "no-store" });
+      if (!res.ok) throw new Error();
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url; a.download = `laporan-${slug}.xlsx`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch { setMessage("Gagal membuat laporan. Coba lagi."); }
   }
   const linkCard = (label: string, hint: string, url: string) => (
     <div className="grid gap-2 rounded-2xl bg-white p-4">
@@ -100,6 +106,7 @@ export default function Manage({ slug }: { slug: string }) {
           ))}
         </div>
         <p className="text-center text-xs text-muted">Diperbarui otomatis · terakhir {updated}</p>
+        <button type="button" className={secondary} onClick={report}>Unduh laporan untuk mempelai (Excel)</button>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
         <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} />
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
@@ -115,13 +122,12 @@ export default function Manage({ slug }: { slug: string }) {
           <div className="flex items-center gap-2">
             <h2 className="mr-auto text-2xl">Jawaban & ucapan</h2>
             <button type="button" className="min-h-11 px-2 text-sm underline" onClick={refresh}>Muat ulang</button>
-            {guests.length > 0 && <button type="button" className={secondary} onClick={download}>Unduh Excel</button>}
           </div>
           {guests.length === 0 && <p className="rounded-2xl bg-white p-4 text-sm text-muted">Belum ada tamu yang mengisi.</p>}
           {guests.map((g, i) => (
             <div key={i} className="rounded-2xl bg-white p-4">
               <p className="font-semibold">{g.name}</p>
-              <p className="text-xs text-muted">{isWishOnly(g) ? "Ucapan" : ATTENDANCE[g.attendance]}{g.count > 0 && ` · ${g.count} orang`}</p>
+              <p className="text-xs text-muted">{isWishOnly(g) ? "Ucapan" : ATTENDANCE[g.attendance]}{g.count > 0 && ` · ${g.count} orang`}{g.reason && ` · ${g.reason}`}</p>
               {g.message && <p className="mt-1 whitespace-pre-line break-words text-sm">{g.message}</p>}
             </div>
           ))}

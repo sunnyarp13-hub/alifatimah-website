@@ -12,7 +12,7 @@ import { sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invit
 
 export interface Invitation { slug: string; design: SceneConfig; details: Details }
 interface Row { slug: string; key_hash: string; design: unknown; details: unknown; invitees?: unknown; sheet?: string; song?: string }
-interface GuestRow { slug: string; name: string; attendance: Guest["attendance"]; count: number; message: string; created_at: string }
+interface GuestRow { slug: string; name: string; attendance: Guest["attendance"]; count: number; message: string; reason?: string; created_at: string }
 
 const SUPABASE = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SECRET = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -256,7 +256,12 @@ export async function removePresent(slug: string, name: string) {
 
 export async function addGuest(slug: string, guest: Omit<Guest, "createdAt">) {
   const next: GuestRow = { slug, ...guest, created_at: new Date().toISOString() };
-  if (online()) await rest("tamu", { method: "POST", body: JSON.stringify(next) });
+  if (online()) {
+    const { reason, ...base } = next;
+    const insert = (row: object) => rest("tamu", { method: "POST", body: JSON.stringify(row) });
+    // Kolom alasan baru ada setelah supabase/alasan.sql dijalankan; konfirmasi tamu tidak boleh gagal karenanya.
+    await (reason ? insert(next).catch(() => insert(base)) : insert(base));
+  }
   else await mutate((db) => db.tamu.push(next));
 }
 
@@ -265,5 +270,5 @@ export async function listGuests(slug: string): Promise<Guest[]> {
   const rows: GuestRow[] = online()
     ? await rest(`tamu?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
     : (await load()).tamu.filter((t) => t.slug === slug).reverse();
-  return rows.map((t) => ({ name: t.name, attendance: t.attendance, count: t.count, message: t.message, createdAt: t.created_at }));
+  return rows.map((t) => ({ name: t.name, attendance: t.attendance, count: t.count, message: t.message, reason: t.reason ?? "", createdAt: t.created_at }));
 }

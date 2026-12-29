@@ -32,7 +32,9 @@ export const EMPTY_DETAILS: Details = { look: "", stickers: [], hidden: [], titl
 
 export const ATTENDANCE = { hadir: "Insya Allah hadir", ragu: "Masih ragu", tidak: "Berhalangan" } as const;
 export type Attendance = keyof typeof ATTENDANCE;
-export interface Guest { name: string; attendance: Attendance; count: number; message: string; createdAt: string }
+/** `reason`: alasan berhalangan, hanya untuk pemilik undangan. */
+export interface Guest { name: string; attendance: Attendance; count: number; message: string; reason: string; createdAt: string }
+export const REASONS = ["Sakit", "Uzur syar'i", "Di luar kota / safar", "Pekerjaan atau acara lain", "Lainnya"] as const;
 /** Ucapan tanpa konfirmasi disimpan sebagai "ragu" 0 orang; tidak boleh menimpa jawaban kehadiran. */
 export const isWishOnly = (g: { attendance: Attendance; count: number }) => g.attendance === "ragu" && g.count === 0;
 
@@ -110,8 +112,8 @@ export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);
   const name = text(g.name, 60);
   if (!name) return null;
-  if (g.wish === true) { const message = text(g.message, 300); return message ? { name, attendance: "ragu", count: 0, message } : null; }
+  if (g.wish === true) { const message = text(g.message, 300); return message ? { name, attendance: "ragu", count: 0, message, reason: "" } : null; }
   const attendance = typeof g.attendance === "string" && Object.hasOwn(ATTENDANCE, g.attendance) ? (g.attendance as Attendance) : "ragu";
   const count = attendance === "tidak" ? 0 : Math.min(10, Math.max(1, Math.round(Number(g.count)) || 1));
-  return { name, attendance, count, message: text(g.message, 300) };
+  return { name, attendance, count, message: text(g.message, 300), reason: attendance === "tidak" ? text(g.reason, 200) : "" };
 }
