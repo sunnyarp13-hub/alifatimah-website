@@ -1,10 +1,11 @@
 "use client";
 
 import { vipLabel } from "@/lib/undangan/details";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { lookFonts } from "./fonts";
 import Party from "./Party";
 import { loadStaffKey, type StaffData } from "./staff";
+import { createPlayer, femaleVoice } from "./welcome";
 
 /** Layar besar di pintu masuk: menyapa tamu yang baru dicatat petugas. */
 export default function Greeting({ slug }: { slug: string }) {
@@ -31,6 +32,32 @@ export default function Greeting({ slug }: { slug: string }) {
   const latest = data?.present[0];
   const guest = data?.invitees.find((g) => g.name.toLowerCase() === latest?.name.toLowerCase());
 
+  // Suara baru boleh berbunyi setelah tombolnya ditekan sekali (aturan browser).
+  const player = useRef<ReturnType<typeof createPlayer> | null>(null);
+  const [sound, setSound] = useState(false);
+  const [voiceMissing, setVoiceMissing] = useState(false);
+  const arrival = latest ? `${latest.name}|${latest.createdAt}` : "";
+  const name = latest?.name, couple = data?.title;
+  useEffect(() => {
+    if (sound && arrival && name && couple) player.current?.welcome(name, couple);
+  }, [sound, arrival, name, couple]);
+  useEffect(() => () => player.current?.close(), []);
+  useEffect(() => {
+    // Daftar suara dimuat menyusul oleh browser.
+    const check = () => {
+      const voices = window.speechSynthesis?.getVoices() ?? [];
+      setVoiceMissing(!window.speechSynthesis || (voices.length > 0 && !femaleVoice(voices)));
+    };
+    const first = setTimeout(check, 1500);
+    window.speechSynthesis?.addEventListener("voiceschanged", check);
+    return () => { clearTimeout(first); window.speechSynthesis?.removeEventListener("voiceschanged", check); };
+  }, []);
+  function toggleSound() {
+    if (sound) { player.current?.close(); player.current = null; }
+    else player.current = createPlayer();
+    setSound(!sound);
+  }
+
   // Nama panjang dikecilkan supaya tetap muat di satu layar.
   const length = latest?.name.length ?? 0, fit = length > 30 ? 0.55 : length > 14 ? 0.72 : 1;
   // Ukuran huruf mengikuti lebar dan tinggi layar, supaya muat di laptop maupun TV tanpa digulir.
@@ -39,7 +66,11 @@ export default function Greeting({ slug }: { slug: string }) {
 
   return (
     <div className={`${lookFonts} fixed inset-0 z-[60] overflow-y-auto bg-[radial-gradient(circle_at_50%_30%,#4a1f5c,#14101a_70%)] text-center text-white`}>
-      <Party burst={latest ? `${latest.name}|${latest.createdAt}` : ""} />
+      <Party burst={arrival} />
+      <div className="fixed inset-x-0 bottom-3 z-10 grid justify-items-center gap-1 px-4">
+        {sound && voiceMissing && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-1 text-xs text-ink">Perangkat ini belum punya suara perempuan Indonesia. Buka layar sapa di Microsoft Edge.</p>}
+        <button type="button" onClick={toggleSound} className={sound ? "min-h-11 px-4 text-xs text-white/40 underline" : "min-h-12 rounded-full bg-gold px-6 font-semibold text-ink"}>{sound ? "Matikan suara" : "🔊 Nyalakan suara"}</button>
+      </div>
       <div className="relative flex min-h-full flex-col items-center justify-center px-8 py-6 [perspective:1100px]">
       <div className="sapa-ayun flex w-full flex-col items-center">
         <p className="uppercase tracking-[.35em] text-gold" style={{ ...caps, ...size(5, 4.2) }}>Kedua Mempelai</p>
