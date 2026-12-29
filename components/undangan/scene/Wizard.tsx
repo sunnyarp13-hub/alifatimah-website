@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BRIDE_LOOKS, BRIDE_STYLES, GROOM_LOOKS, GROOM_STYLES, THEMES, themeConfig, type SceneConfig } from "@/lib/scene/config";
 import { drawScene, formatDate } from "@/lib/scene/renderer";
@@ -19,6 +20,8 @@ export default function Wizard() {
   const [details, setDetails] = useState(loadDetails);
   const [owned, setOwned] = useState(loadOwned);
   const [step, setStep] = useState(0);
+  const [code, setCode] = useState("");
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState("");
@@ -61,16 +64,28 @@ export default function Wizard() {
     event({ music: "upload" });
   }
 
-  async function publish(asNew: boolean) {
+  async function recover() {
+    setBusy(true); setMessage("");
+    try {
+      const res = await fetch("/api/undangan/pulihkan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message ?? "Gagal memulihkan.");
+      write(OWNED, { slug: data.slug, key: data.key });
+      router.push(`/undangan/kelola/${data.slug}#k=${data.key}`);
+    } catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); setBusy(false); }
+  }
+
+  async function publish() {
     if (!config.bride.trim() || !config.groom.trim()) { go(0); return setMessage("Isi nama kedua pengantin dulu."); }
-    const target = asNew ? null : owned;
+    const target = owned;
+    if (!target && !code.trim()) return setMessage("Masukkan kode akses dari Alifatimah.");
     if (!target && details.music === "upload" && !song) { go(1); return setMessage("Pilih ulang file MP3-nya."); }
     setBusy(true); setMessage("");
     try {
       const res = await fetch(target ? `/api/undangan/${target.slug}` : "/api/undangan", {
         method: target ? "PUT" : "POST",
         headers: { "Content-Type": "application/json", ...(target ? { "x-kunci": target.key } : {}) },
-        body: JSON.stringify({ design: config, details }),
+        body: JSON.stringify({ design: config, details, code }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.message ?? "Gagal menyimpan.");
@@ -170,8 +185,15 @@ export default function Wizard() {
                 <p className="font-serif text-2xl">{config.bride || "?"} &amp; {config.groom || "?"}</p>
                 <p className="text-muted">{formatDate(config.date)}{details.venue && ` · ${details.venue}`}</p>
               </div>
-              <button type="button" className={primary} disabled={busy} onClick={() => publish(false)}>{busy ? "Menyimpan…" : owned ? "Simpan perubahan" : "Buat tautan undangan"}</button>
-              {owned && <button type="button" className="text-sm underline" disabled={busy} onClick={() => confirm("Buat undangan baru dengan tautan baru? Simpan dulu tautan kelola undangan lama.") && publish(true)}>Jadikan undangan baru (tautan baru)</button>}
+              {!owned && (
+                <label className="block text-sm font-medium">Kode akses
+                  <input className={`${field} mt-1 font-mono uppercase`} autoCapitalize="characters" autoComplete="off" maxLength={20} placeholder="ALF-XXXX-XXXX" value={code} onChange={(e) => setCode(e.target.value)} />
+                  <span className="mt-1 block text-xs font-normal text-muted">Khusus klien Alifatimah. Satu kode untuk satu undangan.</span>
+                </label>
+              )}
+              <button type="button" className={primary} disabled={busy} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Simpan perubahan" : "Buat tautan undangan"}</button>
+              {!owned && <button type="button" className="text-sm underline" disabled={busy || !code.trim()} onClick={() => confirm("Terbitkan tautan kelola baru? Tautan kelola yang lama tidak berlaku lagi.") && recover()}>Sudah pernah membuat? Pulihkan tautan kelola</button>}
+              {owned && <button type="button" className="text-sm underline" onClick={() => { if (!confirm("Lepas undangan ini dari perangkat? Simpan dulu tautan kelolanya.")) return; localStorage.removeItem(OWNED); setOwned(null); setSaved(false); }}>Pakai kode lain (undangan baru)</button>}
               {owned && (
                 <div className="grid gap-3 rounded-2xl border border-violet bg-white p-4">
                   {saved && <p role="status" className="font-semibold text-violet">Tersimpan. Undangan siap dibagikan.</p>}

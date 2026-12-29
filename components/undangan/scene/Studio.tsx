@@ -6,6 +6,7 @@ import { ARCHES, BACKDROPS, FLORAS, GROUNDS, PARTICLES, PROPS, THEMES, BRIDE_HEA
 import { coupleRect, drawScene, propRect, type Target } from "@/lib/scene/renderer";
 import ScenePlayer from "./ScenePlayer";
 import { Choice, chip, field } from "./ui";
+import { loadOwned } from "../client";
 import { useScene } from "./useScene";
 
 const STORAGE = "alifatimah-studio";
@@ -280,9 +281,9 @@ export default function Studio() {
           )}
           {tab === "Simpan" && (
             <>
-              <p className="text-sm text-muted">Desain tersimpan otomatis di browser ini. Video bisa diunduh dari tombol Putar.</p>
+              <p className="text-sm text-muted">Desain tersimpan otomatis di browser ini. Klien yang sudah membuat undangan bisa mengunduh video dari tombol Putar.</p>
               <Link href="/undangan/buat" className="grid min-h-12 place-content-center rounded-full bg-deep px-5 text-sm font-semibold text-white">Buat tautan tamu &amp; buku tamu</Link>
-              <button type="button" className={chip(false)} onClick={share}>Salin tautan pratinjau (tanpa buku tamu)</button>
+              {loadOwned() && <button type="button" className={chip(false)} onClick={share}>Salin tautan pratinjau (tanpa buku tamu)</button>}
               <button type="button" className={chip(false)} onClick={exportFile}>Unduh file desain</button>
               {fileInput("Buka file desain", "application/json", importFile)}
               <button type="button" className={chip(false)} onClick={() => { if (confirm("Kembalikan tema ini ke awal? Perubahan akan hilang.")) { setConfig(themeConfig(config.theme)); setSelected(null); } }}>Mulai ulang tema ini</button>

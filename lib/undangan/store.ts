@@ -19,17 +19,19 @@ const FILE = path.join(process.cwd(), ".data", "undangan.json");
 
 export class StoreOff extends Error {}
 
-async function rest(query: string, init: RequestInit = {}) {
+async function rest(query: string, init: RequestInit = {}, prefer = "return=minimal") {
   const res = await fetch(`${SUPABASE}/rest/v1/${query}`, {
     ...init,
     cache: "no-store",
-    headers: { apikey: SECRET!, ...(SECRET!.startsWith("eyJ") ? { Authorization: `Bearer ${SECRET}` } : {}), "Content-Type": "application/json", Prefer: "return=minimal" },
+    headers: { apikey: SECRET!, ...(SECRET!.startsWith("eyJ") ? { Authorization: `Bearer ${SECRET}` } : {}), "Content-Type": "application/json", Prefer: prefer },
   });
   if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
-  return init.method && init.method !== "GET" ? null : res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
-type Db = { undangan: Row[]; tamu: GuestRow[] };
+export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
+type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[] };
 const online = () => {
   if (SUPABASE && SECRET) return true;
   // Di Vercel sistem file tidak menetap, jadi tanpa database fitur ini dimatikan.
@@ -72,7 +74,44 @@ export async function isOwner(slug: string, key: string) {
   return Boolean(r && key && timingSafeEqual(Buffer.from(hash(key)), Buffer.from(r.key_hash)));
 }
 
-export async function createInvitation(design: SceneConfig, details: Details) {
+export async function listCodes(): Promise<AccessCode[]> {
+  if (online()) return rest("kode?select=*&order=created_at.desc&limit=1000");
+  return [...((await load()).kode ?? [])].reverse();
+}
+export async function getCode(code: string): Promise<AccessCode | null> {
+  const found = online() ? (await rest(`kode?code=eq.${code}&select=*`))[0] : (await load()).kode?.find((k) => k.code === code);
+  return found ?? null;
+}
+export async function addCode(code: string, client: string) {
+  const next: AccessCode = { code, client, slug: null, created_at: new Date().toISOString() };
+  if (online()) await rest("kode", { method: "POST", body: JSON.stringify(next) });
+  else await mutate((db) => (db.kode ??= []).push(next));
+}
+export async function removeCode(code: string) {
+  if (online()) await rest(`kode?code=eq.${code}`, { method: "DELETE" });
+  else await mutate((db) => { db.kode = db.kode?.filter((k) => k.code !== code); });
+}
+
+/** Menandai kode terpakai hanya bila masih kosong, agar dua permintaan bersamaan tidak lolos keduanya. */
+async function claim(code: string, slug: string) {
+  if (online()) return (await rest(`kode?code=eq.${code}&slug=is.null`, { method: "PATCH", body: JSON.stringify({ slug }) }, "return=representation")).length === 1;
+  let won = false;
+  await mutate((db) => {
+    const k = db.kode?.find((x) => x.code === code && !x.slug);
+    if (k) { k.slug = slug; won = true; }
+  });
+  return won;
+}
+
+export async function resetKey(slug: string) {
+  const key = randomBytes(18).toString("base64url");
+  if (online()) await rest(`undangan?slug=eq.${slug}`, { method: "PATCH", body: JSON.stringify({ key_hash: hash(key) }) });
+  else await mutate((db) => { Object.assign(db.undangan.find((u) => u.slug === slug) ?? {}, { key_hash: hash(key) }); });
+  return key;
+}
+
+/** `null` bila kode sudah dipakai. */
+export async function createInvitation(code: string, design: SceneConfig, details: Details) {
   const base = `${design.bride} ${design.groom}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "undangan";
   // Akhiran acak agar tautan tamu tidak mudah ditebak.
   const slug = `${base}-${randomBytes(3).toString("hex")}`;
@@ -80,7 +119,11 @@ export async function createInvitation(design: SceneConfig, details: Details) {
   const next: Row = { slug, key_hash: hash(key), design, details };
   if (online()) await rest("undangan", { method: "POST", body: JSON.stringify(next) });
   else await mutate((db) => db.undangan.push(next));
-  return { slug, key };
+  if (await claim(code, slug)) return { slug, key };
+  // Kalah cepat dengan permintaan lain: batalkan.
+  if (online()) await rest(`undangan?slug=eq.${slug}`, { method: "DELETE" });
+  else await mutate((db) => { db.undangan = db.undangan.filter((u) => u.slug !== slug); });
+  return null;
 }
 
 export async function updateInvitation(slug: string, design: SceneConfig, details: Details) {

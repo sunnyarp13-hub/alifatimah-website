@@ -90,3 +90,7 @@ Pemilik memasang Apps Script (kodenya ada di `components/undangan/SheetSync.tsx`
 ## Lagu latar
 
 `details.music`: tautan YouTube (pemutar resmi, tampil 200px di bawah) atau `"upload"` (MP3 maks. 4 MB di kolom `song`, dilayani `/api/undangan/<slug>/lagu`). Lagu mulai saat tamu menekan "Buka Undangan"; tidak ikut di video unduhan.
+
+## Kode akses
+
+Pembuatan undangan butuh kode (`supabase/kode-akses.sql`). Admin: `/undangan/admin`, kata sandi dari env `ADMIN_PASSWORD` (min. 8 karakter, server saja). Satu kode satu undangan; kode yang sama bisa memulihkan tautan kelola. Unduh video dan tautan pratinjau disembunyikan di perangkat yang belum punya undangan (pembatas tampilan saja).

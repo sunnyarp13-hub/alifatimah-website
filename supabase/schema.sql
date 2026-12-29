@@ -22,3 +22,6 @@ create index if not exists tamu_slug_idx on public.tamu (slug, created_at desc);
 -- RLS aktif tanpa policy: hanya server (kunci rahasia) yang bisa membaca dan menulis.
 alter table public.undangan enable row level security;
 alter table public.tamu enable row level security;
+-- Izin untuk server (proyek Supabase baru tidak selalu memberikannya otomatis).
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.undangan, public.tamu to service_role;

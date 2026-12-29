@@ -6,6 +6,7 @@ import type { SceneConfig } from "@/lib/scene/config";
 import { DURATION, drawScene, formatDate } from "@/lib/scene/renderer";
 import { createStage, type Stage3D } from "@/lib/scene/three";
 import { useScene } from "./useScene";
+import { loadOwned } from "../client";
 
 const button = "min-h-11 rounded-full px-5 text-sm font-semibold backdrop-blur disabled:opacity-50";
 
@@ -18,6 +19,7 @@ function videoType() {
 /** `onClose` dipakai studio: diputar di tempat agar foto unggahan tetap ikut. */
 export default function ScenePlayer({ config, editHref, onClose, closeLabel = "← Kembali ke Studio", guest = false, bottomSpace = 0 }: { config: SceneConfig; editHref?: string; onClose?: () => void; closeLabel?: string; guest?: boolean; bottomSpace?: number }) {
   const { assets, fonts, error } = useScene(config);
+  const [client] = useState(() => Boolean(loadOwned()));
   const canvas = useRef<HTMLCanvasElement>(null);
   const time = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -130,7 +132,7 @@ export default function ScenePlayer({ config, editHref, onClose, closeLabel = "�
             onClick={() => (time.current >= DURATION ? replay() : setPlaying((p) => !p))}>{playing ? "Jeda" : "Putar"}</button>
           <button type="button" className={`${button} bg-black/55`} disabled={recording || !assets} onClick={replay}>Ulang</button>
           {guest ? <button type="button" className={`${button} bg-white text-black`} onClick={onClose}>Acara &amp; RSVP</button>
-            : <button type="button" className={`${button} bg-white text-black`} disabled={recording || !assets} onClick={record}>{recording ? "Merekam…" : "Unduh video"}</button>}
+            : client && <button type="button" className={`${button} bg-white text-black`} disabled={recording || !assets} onClick={record}>{recording ? "Merekam…" : "Unduh video"}</button>}
         </div>
       </div>
     </div>
