@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Pratinjau WhatsApp memakai foto sampul; tanpa itu foto galeri pertama.
   const photos = await listPhotos(slug).catch(() => []);
   const photo = photos.find((p) => p.n === SLOT.cover) ?? photos.find((p) => p.n < SLOT.cover);
-  const images = [photo ? `/api/undangan/${slug}/foto?n=${photo.n}&v=${photo.version}` : "/images/hero-poster.jpg"];
-  return { title, description, openGraph: { title, description, images }, twitter: { card: "summary_large_image", title, description, images }, robots: { index: false, follow: false } };
+  const images = [photo ? `/api/undangan/${slug}/foto?n=${photo.n}&v=${photo.version}` : "/images/logo.jpg"];
+  return { title: { absolute: `${title} | Alifatimah Digital Invitation` }, description, openGraph: { title, description, images, siteName: "Alifatimah Digital Invitation", url: `/undangan/${slug}` }, twitter: { card: "summary_large_image", title, description, images }, robots: { index: false, follow: false } };
 }
 
 export default function GuestPage(props: Props) {

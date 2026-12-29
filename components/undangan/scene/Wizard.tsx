@@ -137,7 +137,7 @@ export default function Wizard() {
     ["Tanggal", formatDate(config.date), 2], ["Agenda", agendaText, 2], ["Catatan", details.note, 2],
     ["Hadiah", [...details.gifts.filter((g) => g.bank.trim() && g.number.trim()).map((g) => `${g.bank} ${g.number}`), details.giftAddress].filter(Boolean).join(", "), 2],
   ];
-  const guestUrl = owned ? `${origin}/undangan/u/${owned.slug}` : "";
+  const guestUrl = owned ? `${origin}/undangan/${owned.slug}` : "";
   const manageUrl = owned ? `${origin}/undangan/kelola/${owned.slug}#k=${owned.key}` : "";
 
   const input = (label: string, value: string, onChange: (v: string) => void, max: number, placeholder = "", type = "text") => (
@@ -300,7 +300,7 @@ export default function Wizard() {
               {!owned && (
                 <label className="block text-sm font-medium">Nama tautan sendiri (opsional)
                   <input className={`${field} mt-1`} autoCapitalize="none" autoComplete="off" maxLength={60} placeholder="zahra-hasan" value={link} onChange={(e) => setLink(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-"))} />
-                  <span className="mt-1 block break-all text-xs font-normal text-muted">{link ? `${origin}/undangan/u/${link}` : "Dibuat otomatis dari nama pengantin."} Tidak bisa diubah setelah publikasi.</span>
+                  <span className="mt-1 block break-all text-xs font-normal text-muted">{link ? `${origin}/undangan/${link}` : "Dibuat otomatis dari nama pengantin."} Tidak bisa diubah setelah publikasi.</span>
                 </label>
               )}
               <button type="button" className={primary} disabled={busy || !checked} onClick={publish}>{busy ? "Menyimpan…" : owned ? "Terbitkan perubahan" : "Terbitkan undangan"}</button>

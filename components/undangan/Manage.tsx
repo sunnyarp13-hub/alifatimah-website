@@ -46,7 +46,7 @@ export default function Manage({ slug }: { slug: string }) {
 
   const { invitation, guests, invitees, sheet, staff, present } = data;
   const title = `${invitation.design.bride} & ${invitation.design.groom}`;
-  const guestUrl = `${location.origin}/undangan/u/${slug}`;
+  const guestUrl = `${location.origin}/undangan/${slug}`;
   const bookUrl = `${guestUrl}/tamu`;
   // Jawaban terakhir tiap nama yang dihitung.
   const latest = [...new Map([...guests].reverse().filter((g) => !isWishOnly(g)).map((g) => [g.name.toLowerCase(), g])).values()];

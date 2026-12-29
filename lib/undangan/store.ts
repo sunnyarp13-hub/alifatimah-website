@@ -112,13 +112,15 @@ export async function resetKey(slug: string) {
   return key;
 }
 
-export const slugTaken = async (slug: string) => Boolean(await row(slug));
+/** Nama yang dipakai halaman tetap di bawah /undangan. */
+const RESERVED = ["admin", "buat", "foto", "hadir", "kelola", "lihat", "sapa", "studio", "tema", "u", "aisyah-ahmad", "aisyah-ahmad-noir"];
+export const slugTaken = async (slug: string) => RESERVED.includes(slug) || Boolean(await row(slug));
 
 /** `null` bila kode sudah dipakai. */
 export async function createInvitation(code: string, design: SceneConfig, details: Details, custom = "") {
   const base = `${design.bride} ${design.groom}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "undangan";
-  // Akhiran acak agar tautan tamu tidak mudah ditebak.
-  const slug = custom || `${base}-${randomBytes(3).toString("hex")}`;
+  // Cukup nama pengantin; akhiran acak hanya bila sudah dipakai.
+  const slug = custom || (base.length >= 3 && !(await slugTaken(base)) ? base : `${base}-${randomBytes(3).toString("hex")}`);
   const key = randomBytes(18).toString("base64url");
   const next: Row = { slug, key_hash: hash(key), design, details };
   if (online()) await rest("undangan", { method: "POST", body: JSON.stringify(next) });

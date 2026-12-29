@@ -12,7 +12,7 @@ export async function syncSheet(slug: string, origin: string): Promise<"ok" | "o
     if (!isSheetUrl(url)) return "off";
     // Teks dari tamu tidak boleh dibaca Google Sheet sebagai rumus; nomor WA tetap teks.
     const safe = (v: string | number) => (typeof v === "string" && /^[=+\-@0\t\r]/.test(v) ? `'${v}` : v);
-    const rows = guestTable(await getInvitees(slug), await listGuests(slug), `${origin}/undangan/u/${slug}`, await listPresent(slug).catch(() => [])).map((r) => r.map(safe));
+    const rows = guestTable(await getInvitees(slug), await listGuests(slug), `${origin}/undangan/${slug}`, await listPresent(slug).catch(() => [])).map((r) => r.map(safe));
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rows }), signal: AbortSignal.timeout(15_000) });
     return res.ok && (await res.text()).trim() === "ok" ? "ok" : "failed";
   } catch (e) {

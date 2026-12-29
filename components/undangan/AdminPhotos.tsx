@@ -22,7 +22,7 @@ export default function AdminPhotos({ slug }: { slug: string }) {
     <div className="min-h-screen bg-[#f7f1f9] px-4 pb-16 pt-6 text-ink">
       <div className="mx-auto grid max-w-xl gap-4">
         <h1 className="text-center text-3xl">Foto undangan</h1>
-        <p className="break-all text-center text-sm"><a className="underline" href={`/undangan/u/${slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan {slug}</a></p>
+        <p className="break-all text-center text-sm"><a className="underline" href={`/undangan/${slug}`} target="_blank" rel="noopener noreferrer">Lihat undangan {slug}</a></p>
         {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message} <Link className="underline" href="/undangan/admin">Halaman admin</Link></p>}
         {photos && <PhotoEditor source={source} photos={photos} onChange={setPhotos} />}
       </div>
