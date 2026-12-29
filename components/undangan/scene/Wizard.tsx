@@ -10,9 +10,13 @@ import { MAX_SONG, MAX_SONG_SECONDS, SONG_PART } from "@/lib/undangan/music";
 import { DRAFT, EVENT, OWNED, copy, loadDesign, loadDetails, loadOwned, read, whatsapp, write } from "../client";
 import { loadSongDraft, saveSongDraft } from "../songDraft";
 import PhonePreview from "../PhonePreview";
+import StickerStudio from "../StickerStudio";
+import LookPicker from "../LookPicker";
+import { lookFonts } from "../fonts";
+import { lookOf, lookVars } from "@/lib/undangan/looks";
 import { Card, Gallery, PhotoSlot, SHAPE } from "../PhotoEditor";
 import { serverSource, uploadDraft, usePhotos } from "../photos";
-import { Picture } from "../PhotoTheme";
+import { PhotoCover } from "../PhotoTheme";
 import { field, primary, secondary } from "./ui";
 
 const STEPS = ["Mempelai", "Cerita & foto", "Acara", "Terbitkan"] as const;
@@ -36,6 +40,7 @@ export default function Wizard() {
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState("");
   const [previewing, setPreviewing] = useState(false);
+  const [decorating, setDecorating] = useState(false);
   // File MP3 baru diunggah setelah undangan tersimpan.
   const [song, setSong] = useState<{ file: File; url: string } | null>(null);
   const { source, photos, setPhotos, error: photoError } = usePhotos(owned);
@@ -198,13 +203,9 @@ export default function Wizard() {
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-[#f7f1f9] text-ink md:flex-row">
       <div className="hidden items-center justify-center bg-[#1b1420] p-4 md:flex md:min-w-0 md:flex-1">
-        <button type="button" className="relative aspect-[9/16] h-full max-w-full overflow-hidden rounded-lg bg-[radial-gradient(circle_at_50%_20%,#4a1a52,#170a1c_75%)] text-white" onClick={() => setPreviewing(true)} aria-label="Pratinjau sampul">
-          {photos[SLOT.cover] && <Picture photo={photos[SLOT.cover]} className="absolute inset-0 h-full w-full" />}
-          <span className="absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-b from-transparent to-black/70 p-2 pb-6 text-center">
-            <span className="font-serif text-3xl leading-tight">{config.bride} &amp; {config.groom}</span>
-            <span className="rounded-full bg-black/60 px-3 py-1 text-xs font-semibold">Pratinjau HP</span>
-          </span>
-        </button>
+        <div style={lookVars(lookOf(details.look))} className={`${lookFonts} relative aspect-[9/16] h-full max-w-full overflow-hidden rounded-lg`}>
+          <PhotoCover names={config} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={lookOf(details.look)} stickers={details.stickers} onOpen={() => setPreviewing(true)} />
+        </div>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col md:w-[440px] md:flex-none">
@@ -225,6 +226,12 @@ export default function Wizard() {
           {owned && step < 3 && <p className="text-xs text-muted">Foto langsung tersimpan ke undangan yang sudah terbit. Tulisan berubah setelah Anda tekan Terbitkan.</p>}
           {step === 0 && (
             <>
+              <Card title="Tema undangan" hint="Warna, huruf, dan hiasan. Bisa diganti kapan saja; lihat hasilnya di Pratinjau HP.">
+                <LookPicker value={details.look} name={config.bride} onPick={(look) => event({ look })} />
+              </Card>
+              <Card title="Hias undangan" hint="Tambah bunga, bulan, kucing, air mancur, headset, dan lainnya ke sampul, lalu geser sesuka hati.">
+                <button type="button" className={primary} onClick={() => setDecorating(true)}>✨ Hias undangan{details.stickers.length > 0 && ` (${details.stickers.length})`}</button>
+              </Card>
               <Card title="Judul & kutipan" hint="Semua isian boleh dikosongkan, kecuali nama panggilan.">
                 {input("Judul undangan", details.title, (title) => event({ title }), 80, `${config.bride} & ${config.groom}`)}
                 {area("Kutipan atau doa", details.quote, (quote) => event({ quote }), 1500, 4)}
@@ -308,7 +315,7 @@ export default function Wizard() {
               {owned && <button type="button" className="text-sm underline" onClick={() => { if (!confirm("Lepas undangan ini dari perangkat? Simpan dulu tautan kelolanya.")) return; localStorage.removeItem(OWNED); setOwned(null); setSaved(false); }}>Pakai kode lain (undangan baru)</button>}
               <Card title="Buku Tamu (aktif, gratis)" hint="Unduh template, isi nama tamu, lalu impor. Tiap tamu mendapat tautan undangan dan QR sendiri, lalu dikirim lewat WhatsApp.">
                 <div className="grid grid-cols-2 gap-2">
-                  <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
+                  <a className={`${secondary} inline-flex items-center justify-center text-center`} href={`/undangan/template-daftar-tamu.xlsx${owned ? `?undangan=${owned.slug}` : ""}`} download="template-daftar-tamu.xlsx">Unduh template Excel</a>
                   {owned && <a className={`${primary} inline-flex items-center justify-center text-center`} href={manageUrl}>Impor daftar tamu →</a>}
                 </div>
                 {!owned && <p className="text-sm text-muted">Impor tersedia setelah undangan diterbitkan. Template sudah bisa diunduh dan diisi sekarang.</p>}
@@ -337,6 +344,8 @@ export default function Wizard() {
           {step < STEPS.length - 1 && <button type="button" className={`${primary} flex-1`} onClick={() => go(step + 1)}>Lanjut</button>}
         </div>
       </div>
+      {decorating && <StickerStudio stickers={details.stickers} onChange={(stickers) => event({ stickers })} onClose={() => setDecorating(false)}
+        cover={<div style={lookVars(lookOf(details.look))} className={`${lookFonts} h-full`}><PhotoCover names={config} title={details.title} to="Nama Tamu" photo={photos[SLOT.cover]} look={lookOf(details.look)} /></div>} />}
       {previewing && <PhonePreview design={config} details={details} photos={photos} onClose={() => setPreviewing(false)} />}
     </div>
   );

@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { SceneConfig } from "@/lib/scene/config";
 import { SLOT, type Details } from "@/lib/undangan/details";
+import { lookOf, lookVars } from "@/lib/undangan/looks";
+import { lookFonts } from "./fonts";
 import GuestForm, { type Wish } from "./GuestForm";
 import InvitationSheet from "./InvitationSheet";
 import { toPhotos, type ServerPhoto } from "./photos";
@@ -17,6 +19,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   const [declined, setDeclined] = useState(ticket?.declined ?? false);
   const [opened, setOpened] = useState(false);
   const pictures = toPhotos(slug, photos);
+  const look = lookOf(details.look);
   const audio = useRef<HTMLAudioElement>(null);
   const [sound, setSound] = useState(false);
   const uploaded = details.music === "upload";
@@ -50,11 +53,11 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   );
 
   return (
-    <>
+    <div className={lookFonts} style={lookVars(look)}>
       {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="none" />}
       {!opened ? (
         <div className="fixed inset-0 z-[60] bg-ink">
-          <div className="mx-auto h-full max-w-md"><PhotoCover names={design} title={details.title} to={to} photo={pictures[SLOT.cover]} onOpen={() => { setOpened(true); toggle(true); scrollTo(0, 0); }} /></div>
+          <div className="mx-auto h-full max-w-md"><PhotoCover names={design} title={details.title} to={to} photo={pictures[SLOT.cover]} look={look} stickers={details.stickers} onOpen={() => { setOpened(true); toggle(true); scrollTo(0, 0); }} /></div>
         </div>
       ) : (
         <div className="min-h-screen bg-ink">
@@ -64,6 +67,6 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

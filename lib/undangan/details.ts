@@ -1,9 +1,11 @@
 
+import { LOOKS } from "./looks";
 import { youtubeId } from "./music";
+import { sanitizeStickers, type Sticker } from "./stickers";
 
 /** Data acara dan buku tamu. Dipakai di server dan klien; semua masukan dianggap tidak dipercaya. */
 export interface Details {
-  title: string; quote: string; family: string;
+  look: string; stickers: Sticker[]; title: string; quote: string; family: string;
   brideFull: string; brideParents: string; brideIg: string; groomFull: string; groomParents: string; groomIg: string;
   stories: Story[]; agenda: Agenda[];
   note: string; music: string; gifts: Gift[]; giftAddress: string;
@@ -25,7 +27,7 @@ export const SLOT = { cover: 6, groom: 7, bride: 8 } as const;
 export const STORY_SLOTS = [12, 13, 14, 15] as const;
 export const SLOT_COUNT = 16;
 export const percent = (v: unknown) => { const n = v === null || v === "" ? NaN : Number(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 50; };
-export const EMPTY_DETAILS: Details = { title: "", quote: "", family: "", brideFull: "", brideParents: "", brideIg: "", groomFull: "", groomParents: "", groomIg: "", stories: [], agenda: [], note: "", music: "", gifts: [], giftAddress: "", akad: "", resepsi: "", venue: "", address: "", maps: "" };
+export const EMPTY_DETAILS: Details = { look: "", stickers: [], title: "", quote: "", family: "", brideFull: "", brideParents: "", brideIg: "", groomFull: "", groomParents: "", groomIg: "", stories: [], agenda: [], note: "", music: "", gifts: [], giftAddress: "", akad: "", resepsi: "", venue: "", address: "", maps: "" };
 
 export const ATTENDANCE = { hadir: "Insya Allah hadir", ragu: "Masih ragu", tidak: "Berhalangan" } as const;
 export type Attendance = keyof typeof ATTENDANCE;
@@ -60,6 +62,8 @@ export function sanitizeDetails(input: unknown): Details {
     .filter((s) => (STORY_SLOTS as readonly number[]).includes(s.slot) && !used.has(s.slot) && Boolean(used.add(s.slot)));
   const main = agenda[0];
   return {
+    look: LOOKS.some((l) => l.id === d.look) ? String(d.look) : "",
+    stickers: sanitizeStickers(d.stickers),
     title: text(d.title, 80), quote: text(d.quote, 1500), family: text(d.family, 200),
     brideFull: text(d.brideFull, 60), brideParents: text(d.brideParents, 120), brideIg: igHandle(d.brideIg),
     groomFull: text(d.groomFull, 60), groomParents: text(d.groomParents, 120), groomIg: igHandle(d.groomIg),

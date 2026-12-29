@@ -87,7 +87,7 @@ export function toInvitees(rows: string[][]): Invitee[] {
   return filled.slice(hasHead ? start + 1 : 0).filter((r) => r[0]?.trim().toLowerCase() !== "contoh").map((r) => {
     let number = (r[phone] ?? "").trim();
     if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
-    return { name: (r[name] ?? "").trim(), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "" };
+    return { name: (r[name] ?? "").trim().replace(/ {2,}/g, " "), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "" };
   }).filter((g) => g.name);
 }
 

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-ink: #0d0610;
   --color-night: #170a1c;
   --color-deep: #351039;
@@ -10,6 +10,9 @@
   --color-gold: #d6a84f;
   --color-gold-d: #8a6218;
   --color-muted: #6c5873;
+}
+
+@theme inline {
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-serif: var(--font-cormorant), Georgia, serif;
 }
@@ -51,11 +54,26 @@ h1 em, h2 em {
   color: transparent;
 }
 
+/* Tulisan nama di sampul: kilau bergerak pelan, bukan warna rata. */
+.foil {
+  font-family: var(--look-script, cursive);
+  font-weight: 400;
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil 7s ease-in-out infinite alternate;
+}
+
+@keyframes foil {
+  to { background-position: 100% 0; }
+}
+
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none !important; }
+  .marquee-track, .foil { animation: none !important; }
 }

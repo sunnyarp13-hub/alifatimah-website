@@ -6,6 +6,7 @@ import type { SceneConfig } from "@/lib/scene/config";
 import { formatDate } from "@/lib/scene/renderer";
 import { eventStart } from "@/lib/undangan/calendar";
 import { MAX_PHOTOS, SLOT, type Details } from "@/lib/undangan/details";
+import { lookOf } from "@/lib/undangan/looks";
 import { copy } from "./client";
 import { CalendarButtons, Countdown, Gifts } from "./Extras";
 import type { Photos } from "./photos";
@@ -25,6 +26,8 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
   // Peta hanya ditampilkan bila alamatnya diisi, supaya tidak menunjuk tempat yang salah.
   const places = [...new Set(agenda.filter((a) => a.address).map((a) => `${a.place} ${a.address}`.trim()))];
 
+  const { decor } = lookOf(details.look);
+
   async function share() {
     // Tanpa "?to=", agar nama tamu tidak ikut terkirim.
     const url = `${location.origin}${location.pathname}`;
@@ -40,7 +43,7 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
           : <div className={`grid aspect-[3/4] w-full place-content-center rounded-t-full font-serif text-7xl text-gold ${PLUM}`}>{name.charAt(0)}</div>}
       </div>
       <figcaption className="grid gap-1">
-        <p className="font-serif text-4xl text-deep">{name}</p>
+        <p className="text-5xl leading-tight text-deep" style={{ fontFamily: "var(--look-script)" }}>{name}</p>
         {full && <p className="font-semibold">{full}</p>}
         {parents && <p className="whitespace-pre-line text-sm text-muted">{parents}</p>}
         {ig && <a className="mx-auto inline-flex min-h-11 items-center text-sm font-semibold text-violet underline" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer">Instagram @{ig}</a>}
@@ -56,14 +59,14 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
         <p className="text-sm text-white/80">Dengan memohon rahmat Allah, kami mengundang Anda ke pernikahan kami.</p>
       </Section>
 
-      <Section title="Mempelai">
+      <Section title="Mempelai" decor={decor}>
         {person(SLOT.bride, design.bride, details.brideFull, details.brideParents, details.brideIg)}
         <p className="font-serif text-4xl text-gold">&amp;</p>
         {person(SLOT.groom, design.groom, details.groomFull, details.groomParents, details.groomIg)}
       </Section>
 
       {stories.length > 0 && (
-        <Section title="Cerita Kami">
+        <Section title="Cerita Kami" decor={decor}>
           <ol className="ml-2 grid gap-8 border-l border-gold pl-6 text-left">
             {stories.map((s) => (
               <li key={s.slot} className="relative grid gap-2">
@@ -79,7 +82,7 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
 
       {gallery && <Section title="Galeri" dark><PhotoGrid photos={photos} names={design} /></Section>}
 
-      <Section title="Agenda Acara">
+      <Section title="Agenda Acara" decor={decor}>
         {starts[0] && <Countdown start={starts[0]} />}
         {agenda.length === 0 && <p className="font-semibold">{formatDate(design.date)}</p>}
         {agenda.map((a, i) => {
@@ -118,12 +121,12 @@ export default function InvitationSheet({ design, details, photos, rsvp, wishes,
         </Section>
       )}
 
-      <Section title="Konfirmasi Hadir">{rsvp}</Section>
+      <Section title="Konfirmasi Hadir" decor={decor}>{rsvp}</Section>
       <Section title="Ucapan & Doa">{wishes}</Section>
 
       <Section dark>
         {details.family && <div><p className="text-xs uppercase tracking-[.3em] text-gold">Kami yang mengundang</p><p className="mt-2 whitespace-pre-line font-serif text-2xl">{details.family}</p></div>}
-        <p className="font-serif text-4xl text-gold">{names}</p>
+        <p className="text-5xl leading-tight text-gold" style={{ fontFamily: "var(--look-script)" }}>{names}</p>
         <button type="button" className={button} onClick={share}>Bagikan undangan</button>
         {shared && <p role="status" className="text-sm">{shared}</p>}
         <p className="text-xs text-white/60">Undangan digital oleh <Link className="underline" href="/">Alifatimah</Link></p>

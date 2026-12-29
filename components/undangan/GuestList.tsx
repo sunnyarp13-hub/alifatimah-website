@@ -85,7 +85,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
           Impor Excel / CSV
           <input type="file" accept=".xlsx,.xls,.csv,.txt" className="sr-only" disabled={busy} onChange={(e) => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
-        <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
+        <a className={`${secondary} inline-flex items-center justify-center text-center`} href={`/undangan/template-daftar-tamu.xlsx?undangan=${slug}`} download="template-daftar-tamu.xlsx">Unduh template Excel</a>
       </div>
       <details>
         <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>
