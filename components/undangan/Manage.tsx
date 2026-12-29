@@ -73,7 +73,7 @@ export default function Manage({ slug }: { slug: string }) {
         </div>
         <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
         <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
-        {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/absensi.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
+        {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di Safari (iPhone) atau Chrome (Android) pada HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/absensi.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
         {linkCard("Tautan undangan", "Dikirim ke tamu: animasi, detail acara, dan buku tamu.", guestUrl)}
         {linkCard("Tautan buku tamu saja", "Untuk di meja penerima tamu atau dijadikan QR.", bookUrl)}

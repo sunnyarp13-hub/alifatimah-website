@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { Present } from "@/lib/undangan/details";
 import { read, write } from "./client";
 import { field, primary, secondary } from "./scene/ui";
@@ -11,7 +11,7 @@ const time = (iso: string) => new Date(iso).toLocaleTimeString("id-ID", { hour: 
 /** Meja penerima tamu: pindai QR dengan kamera, atau cari nama. */
 export default function CheckIn({ slug }: { slug: string }) {
   const store = `alifatimah-petugas-${slug}`;
-  const [key] = useState(() => {
+  const [key, setKey] = useState(() => {
     const fromHash = location.hash.startsWith("#p=") ? location.hash.slice(3) : "";
     if (fromHash) write(store, fromHash);
     return fromHash || (read(store) as string | null) || "";
@@ -22,6 +22,7 @@ export default function CheckIn({ slug }: { slug: string }) {
   const [count, setCount] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [pasted, setPasted] = useState("");
 
   const call = useCallback(async (method: string, body?: object) => {
     const res = await fetch(`/api/undangan/${slug}/hadir`, { method, cache: "no-store", headers: { "x-kunci": key, "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
@@ -46,7 +47,29 @@ export default function CheckIn({ slug }: { slug: string }) {
     finally { setBusy(false); }
   }
 
-  if (!data) return <p role="status" className="grid min-h-screen place-content-center bg-[#f7f1f9] px-6 text-center text-ink">{message || "Memuat…"}</p>;
+  // Kamera membuka Safari/Chrome, yang tidak tahu tautan petugas yang dibuka di dalam WhatsApp.
+  function applyPasted(e: FormEvent) {
+    e.preventDefault();
+    const found = /#p=([A-Za-z0-9_-]+)/.exec(pasted)?.[1];
+    if (!found) return setMessage("Tautan petugas tidak lengkap. Salin seluruh tautannya.");
+    write(store, found);
+    setMessage("");
+    setKey(found);
+  }
+
+  if (!data) return (
+    <div className="grid min-h-screen place-content-center gap-4 bg-[#f7f1f9] px-6 text-center text-ink">
+      <p role="status">{message || "Memuat…"}</p>
+      {message && (
+        <form className="mx-auto grid w-full max-w-sm gap-2" onSubmit={applyPasted}>
+          <label className="text-sm">Tempel tautan petugas di sini
+            <input className={`${field} mt-1`} autoCapitalize="none" autoComplete="off" value={pasted} onChange={(e) => setPasted(e.target.value)} />
+          </label>
+          <button type="submit" className={primary}>Aktifkan di browser ini</button>
+        </form>
+      )}
+    </div>
+  );
 
   const here = new Map(data.present.map((p) => [p.name.toLowerCase(), p]));
   const invited = data.invitees.find((g) => g.name.toLowerCase() === scanned.toLowerCase());

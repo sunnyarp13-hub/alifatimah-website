@@ -22,7 +22,7 @@ export default function Invitation({ slug, to, pax, qrName, design, details, wis
   const video = youtubeId(details.music);
   const uploaded = details.music === "upload";
   // Pemutar resmi YouTube harus tetap terlihat (minimal 200px), jadi diberi tempat di bawah.
-  const space = video && sound ? 208 : 0;
+  const space = video && sound ? 232 : 0;
 
   // Dipanggil dari ketukan tamu: browser hanya mengizinkan suara setelah ada interaksi.
   function toggle(on: boolean) {
@@ -36,10 +36,11 @@ export default function Invitation({ slug, to, pax, qrName, design, details, wis
       {view !== "cover" && (uploaded || video) && (
         <button type="button" aria-pressed={sound} className="fixed right-3 top-3 z-[70] min-h-11 rounded-full bg-black/60 px-4 text-sm font-semibold text-white" onClick={() => toggle(!sound)}>{sound ? "♪ Matikan lagu" : "♪ Putar lagu"}</button>
       )}
-      {view !== "cover" && video && sound && (
+      {view !== "cover" && video && sound && (<>
+        <p className="fixed bottom-[208px] left-1/2 z-[70] -translate-x-1/2 whitespace-nowrap rounded-full bg-black/70 px-3 text-xs leading-5 text-white">Belum terdengar? Ketuk ▶ di pemutar</p>
         <iframe title="Lagu latar dari YouTube" className="fixed bottom-1 left-1/2 z-[70] h-[200px] w-[min(356px,100vw)] -translate-x-1/2 rounded-xl border-0 bg-black"
           src={`https://www.youtube.com/embed/${video}?autoplay=1&loop=1&playlist=${video}&playsinline=1`} allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" />
-      )}
+      </>)}
     </>
   );
 

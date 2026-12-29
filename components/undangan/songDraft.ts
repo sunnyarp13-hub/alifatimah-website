@@ -12,5 +12,18 @@ function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRe
     };
   });
 }
-export const saveSongDraft = (file: File | null) => run<unknown>("readwrite", (s) => (file ? s.put(file, "lagu") : s.delete("lagu"))).catch(() => {});
-export const loadSongDraft = () => run<File | undefined>("readonly", (s) => s.get("lagu")).catch(() => undefined);
+// Disimpan sebagai byte, bukan File: sebagian versi Safari gagal menyimpan File di IndexedDB.
+type Saved = { name: string; type: string; data: ArrayBuffer };
+
+export async function saveSongDraft(file: File | null) {
+  try {
+    const saved: Saved | null = file && { name: file.name, type: file.type, data: await file.arrayBuffer() };
+    await run<unknown>("readwrite", (s) => (saved ? s.put(saved, "lagu") : s.delete("lagu")));
+  } catch {}
+}
+export async function loadSongDraft() {
+  try {
+    const saved = await run<Saved | undefined>("readonly", (s) => s.get("lagu"));
+    return saved?.data && new File([saved.data], saved.name, { type: saved.type });
+  } catch {}
+}
