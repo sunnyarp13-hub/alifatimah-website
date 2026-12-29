@@ -93,7 +93,7 @@ export function toInvitees(rows: string[][]): (Invitee & Extras)[] {
   return filled.slice(hasHead ? start + 1 : 0).filter((r) => r[0]?.trim().toLowerCase() !== "contoh").map((r) => {
     let number = (r[phone] ?? "").trim();
     if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
-    return { name: (r[name] ?? "").trim().replace(/ {2,}/g, " "), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "", side: hasHead ? (r[side] ?? "").trim() : "", category: hasHead ? (r[category] ?? "").trim() : "", address: hasHead ? (r[address] ?? "").trim() : "" };
+    return { name: (r[name] ?? "").trim().replace(/ {2,}/g, " "), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(v?vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), vvip: hasHead && /^vvip$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "", side: hasHead ? (r[side] ?? "").trim() : "", category: hasHead ? (r[category] ?? "").trim() : "", address: hasHead ? (r[address] ?? "").trim() : "" };
   }).filter((g) => g.name);
 }
 

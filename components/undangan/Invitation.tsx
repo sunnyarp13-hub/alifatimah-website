@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { SceneConfig } from "@/lib/scene/config";
-import { SLOT, type Details } from "@/lib/undangan/details";
+import { SLOT, type Details, vipLabel } from "@/lib/undangan/details";
 import { lookOf, lookVars } from "@/lib/undangan/looks";
 import { lookFonts } from "./fonts";
 import GuestForm, { type Wish } from "./GuestForm";
@@ -13,7 +13,7 @@ import { toPhotos, type ServerPhoto } from "./photos";
 import { PhotoCover } from "./PhotoTheme";
 import Qr, { checkInUrl } from "./Qr";
 
-export type Ticket = { name: string; vip: boolean; table: string; count: number; declined: boolean };
+export type Ticket = { name: string; vip: boolean; vvip?: boolean; table: string; count: number; declined: boolean };
 
 /** Halaman tamu: sampul, lalu isi undangan yang digulir. */
 export default function Invitation({ slug, to, pax, ticket, photos, design, details, wishes }: { slug: string; to: string; pax: number; ticket: Ticket | null; photos: ServerPhoto[]; design: SceneConfig; details: Details; wishes: Wish[] }) {
@@ -41,7 +41,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
       {ticket && !declined && (
         <div className="grid gap-2 rounded-2xl border-2 border-gold bg-white p-5">
           <h3 className="text-2xl">QR tamu Anda</h3>
-          {ticket.vip && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold">VIP</p>}
+          {vipLabel(ticket) && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold">{vipLabel(ticket)}</p>}
           <Qr value={checkInUrl(location.origin, slug, ticket.name)} label={`QR kehadiran ${ticket.name}`} className="mx-auto w-56" />
           <p className="font-semibold">{ticket.name}</p>
           <p className="text-sm">{[coming > 0 ? `${coming} orang` : pax > 0 && `Undangan untuk ${pax} orang`, ticket.table && `Meja ${ticket.table}`].filter(Boolean).join(" · ")}</p>

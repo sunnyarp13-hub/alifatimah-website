@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present } from "@/lib/undangan/details";
+import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present, vipLabel } from "@/lib/undangan/details";
 import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, guestLink, inviteText, whatsapp } from "./client";
 import CopyButton from "./CopyButton";
@@ -52,7 +52,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     // Nama yang sudah ada hanya diperbarui nomornya; tautan dan status kirim tetap.
     for (const g of sanitizeInvitees(found)) {
       const old = known.get(g.name.toLowerCase());
-      known.set(g.name.toLowerCase(), old ? { ...old, phone: g.phone || old.phone, pax: g.pax || old.pax, vip: g.vip || old.vip, table: g.table || old.table } : g);
+      known.set(g.name.toLowerCase(), old ? { ...old, phone: g.phone || old.phone, pax: g.pax || old.pax, vip: g.vip || old.vip, vvip: g.vvip || old.vvip, table: g.table || old.table } : g);
     }
     const all = [...known.values()];
     const added = Math.min(all.length, MAX_INVITEES) - list.length;
@@ -149,26 +149,28 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
               const reply = replies.get(g.name.toLowerCase());
               return (
                 <li key={g.name} className="grid gap-1 border-t border-[#eee2f1] py-2">
-                  <p className="break-words text-sm font-semibold">{g.name} <span className="font-normal text-muted">{g.phone}{g.pax > 0 && ` · ${g.pax} orang`}{g.table && ` · meja ${g.table}`}</span>{g.vip && <span className="ml-1 rounded-full bg-gold px-2 text-xs font-bold text-ink">VIP</span>}</p>
+                  <p className="break-words text-sm font-semibold">{g.name} <span className="font-normal text-muted">{g.phone}{g.pax > 0 && ` · ${g.pax} orang`}{g.table && ` · meja ${g.table}`}</span>{vipLabel(g) && <span className="ml-1 rounded-full bg-gold px-2 text-xs font-bold text-ink">{vipLabel(g)}</span>}</p>
                   <p className="text-xs text-muted">{reply ? ATTENDANCE[reply] : "Belum konfirmasi"}{g.sent && " · sudah dikirim"}</p>
                   <div className="flex flex-wrap items-center gap-2">
                     <a className={secondary} href={whatsapp(invite(g), g.phone)} target="_blank" rel="noopener noreferrer" onClick={() => mark(g.name)}>Kirim WA</a>
                     <CopyButton text={link(g)} label="Salin tautan" className="min-h-11 px-2 text-sm underline" />
                     <button type="button" aria-expanded={qr === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setQr((n) => (n === g.name ? "" : g.name))}>QR</button>
-                    <button type="button" aria-expanded={editing === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setEditing((n) => (n === g.name ? "" : g.name))}>VIP / meja</button>
+                    <button type="button" aria-expanded={editing === g.name} className="min-h-11 px-2 text-sm underline" onClick={() => setEditing((n) => (n === g.name ? "" : g.name))}>VIP / VVIP / meja</button>
                     <button type="button" className="ml-auto min-h-11 px-2 text-sm text-red-700 underline" disabled={busy} onClick={() => confirm(`Hapus ${g.name} dari daftar?`) && save(list.filter((x) => x.name !== g.name))}>Hapus</button>
                   </div>
                   {editing === g.name && (
                     <form className="grid grid-cols-2 gap-2 rounded-xl bg-[#f7f1f9] p-3 text-sm" onSubmit={async (e) => {
                       e.preventDefault();
                       const form = new FormData(e.currentTarget);
-                      if (await change(g.name, { vip: form.has("vip"), table: String(form.get("table")).trim(), pax: Number(form.get("pax")) })) setEditing("");
+                      if (await change(g.name, { vip: form.get("level") !== "", vvip: form.get("level") === "VVIP", table: String(form.get("table")).trim(), pax: Number(form.get("pax")) })) setEditing("");
                     }}>
                       <label>Batas orang
                         <select name="pax" defaultValue={g.pax} className={`${field} mt-1`}><option value={0}>Bebas</option>{Array.from({ length: 10 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}</select>
                       </label>
                       <label>Nomor meja<input name="table" defaultValue={g.table} maxLength={10} className={`${field} mt-1`} /></label>
-                      <label className="flex min-h-11 items-center gap-2 font-semibold"><input type="checkbox" name="vip" defaultChecked={g.vip} className="size-5 accent-violet" />Tamu VIP</label>
+                      <label>Jenis tamu
+                        <select name="level" defaultValue={vipLabel(g)} className={`${field} mt-1`}><option value="">Biasa</option><option>VIP</option><option>VVIP</option></select>
+                      </label>
                       <button type="submit" className={primary} disabled={busy}>Simpan</button>
                     </form>
                   )}

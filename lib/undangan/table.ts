@@ -1,5 +1,5 @@
 /** Satu tabel undangan untuk unduhan Excel dan Google Sheet. */
-import { ATTENDANCE, isWishOnly, type Guest, type Invitee, type Present } from "./details";
+import { ATTENDANCE, isWishOnly, vipLabel, type Guest, type Invitee, type Present } from "./details";
 
 export const HEADER = ["Nama", "Nomor WA", "Diundang (orang)", "Tautan undangan", "Status kirim", "Kehadiran", "Hadir (orang)", "Ucapan", "Waktu konfirmasi", "Datang hari H (orang)", "Jam datang", "Kategori", "Meja", "Pintu masuk", "Petugas", "Suvenir", "Alasan berhalangan"];
 
@@ -23,7 +23,7 @@ export function guestTable(invitees: Invitee[], guests: Guest[], guestUrl: strin
     const i = info.get(name.toLowerCase());
     return [
       ...(p ? [p.count, new Date(p.createdAt).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })] : ["", ""]),
-      i?.vip ? "VIP" : "", i?.table ?? "", p?.gate ?? "", p?.staff ?? "", p?.souvenir ? "Sudah diambil" : "", replies.get(name.toLowerCase())?.reason ?? "",
+      vipLabel(i), i?.table ?? "", p?.gate ?? "", p?.staff ?? "", p?.souvenir ? "Sudah diambil" : "", replies.get(name.toLowerCase())?.reason ?? "",
     ];
   };
   // Tamu yang datang tanpa ada di daftar maupun buku tamu.

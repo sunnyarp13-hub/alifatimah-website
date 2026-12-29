@@ -89,13 +89,15 @@ export function sanitizeDetails(input: unknown): Details {
 
 /** Daftar tamu yang diundang (disusun pemilik). */
 /** `pax`: jumlah orang yang diundang; 0 = tidak ditentukan. */
-export interface Invitee { name: string; phone: string; pax: number; sent: boolean; vip: boolean; table: string }
+export interface Invitee { name: string; phone: string; pax: number; sent: boolean; vip: boolean; vvip: boolean; table: string }
+/** VVIP selalu juga terhitung VIP. */
+export const vipLabel = (g?: { vip?: boolean; vvip?: boolean }) => (g?.vvip ? "VVIP" : g?.vip ? "VIP" : "");
 export const MAX_INVITEES = 1000;
 export function sanitizeInvitees(input: unknown): Invitee[] {
   const seen = new Set<string>();
   return (Array.isArray(input) ? input : []).slice(0, MAX_INVITEES * 2).map((v) => {
     const g = obj(v);
-    return { name: text(g.name, 60), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true, vip: g.vip === true, table: text(g.table, 10) };
+    return { name: text(g.name, 60), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true, vip: g.vip === true || g.vvip === true, vvip: g.vvip === true, table: text(g.table, 10) };
   }).filter((g) => {
     // Satu nama satu tautan.
     const key = g.name.toLowerCase();

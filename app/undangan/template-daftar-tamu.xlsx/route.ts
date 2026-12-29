@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const filled = data.guests.slice(0, 1000).map((g): Filled => {
     const name = text(g?.name, 60).toWellFormed();
     const link = `${base}?to=${encodeURIComponent(name)}`, phone = text(g?.phone, 20);
-    return { name, phone, pax: Number(g?.pax) || 0, vip: g?.vip === true, sent: g?.sent === true, reply: text(g?.reply, 20), count: Number(g?.count) || "", reason: text(g?.reason, 200), arrived: Number(g?.arrived) || "", link, wa: whatsapp(inviteText(name, title, link), phone), side: text(g?.side, 40), category: text(g?.category, 40), address: text(g?.address, 120) };
+    return { name, phone, pax: Number(g?.pax) || 0, vip: g?.vip === true, vvip: g?.vvip === true, sent: g?.sent === true, reply: text(g?.reply, 20), count: Number(g?.count) || "", reason: text(g?.reason, 200), arrived: Number(g?.arrived) || "", link, wa: whatsapp(inviteText(name, title, link), phone), side: text(g?.side, 40), category: text(g?.category, 40), address: text(g?.address, 120) };
   });
   return file(filled, `daftar-tamu-${slug}.xlsx`);
 }

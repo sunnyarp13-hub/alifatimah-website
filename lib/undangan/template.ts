@@ -1,11 +1,11 @@
 /** Template daftar tamu (.xlsx) dibuat tanpa pustaka tambahan. */
 import { crc32, deflateRawSync } from "node:zlib";
-import { REASONS } from "./details";
+import { REASONS, vipLabel } from "./details";
 
 /** Rumus ditandai terpisah: nama tamu yang diawali "=" tetap dibaca sebagai teks. */
 type Value = string | number | { f: string };
 
-export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; reason: string; arrived: number | ""; link: string; wa: string; side: string; category: string; address: string };
+export type Filled = { name: string; phone: string; pax: number; vip: boolean; vvip: boolean; sent: boolean; reply: string; count: number | ""; reason: string; arrived: number | ""; link: string; wa: string; side: string; category: string; address: string };
 
 /** Tanpa `filled`: template kosong. Dengan `filled`: daftar tamu berisi link jadi yang bisa diklik. */
 export function guestTemplate(filled: Filled[] = []) {
@@ -32,13 +32,13 @@ export function guestTemplate(filled: Filled[] = []) {
     + row(5, ["Contoh", "Bapak Budi Santoso & Keluarga", "Mempelai Pria", "Keluarga", 2, "081234567890", "Bandung", "Belum Dikirim", "Belum Konfirmasi", "", ""], 5);
   for (let r = FIRST; r <= LAST; r++) {
     const g = filled[r - FIRST];
-    rows += row(r, [r - FIRST + 1, g?.name ?? "", g?.side ?? "", g?.category || (g?.vip ? "VIP" : ""), g?.pax || "", g?.phone ?? "", g?.address ?? "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.reason ?? "", g?.arrived ?? "", g?.link ?? "", ...(g ? ["Kirim WA"] : [])], g ? (i) => (i >= 12 ? 7 : bodyStyle(i)) : bodyStyle);
+    rows += row(r, [r - FIRST + 1, g?.name ?? "", g?.side ?? "", g?.category || vipLabel(g), g?.pax || "", g?.phone ?? "", g?.address ?? "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.reason ?? "", g?.arrived ?? "", g?.link ?? "", ...(g ? ["Kirim WA"] : [])], g ? (i) => (i >= 12 ? 7 : bodyStyle(i)) : bodyStyle);
   }
   // Dua tautan per baris: undangan (K) dan pesan WhatsApp (L).
   const targets = filled.flatMap((g, i) => [[`M${FIRST + i}`, g.link], [`N${FIRST + i}`, g.wa]]);
   const links = targets.map(([ref], i) => `<hyperlink ref="${ref}" r:id="rId${i + 1}"/>`).join("");
   const list = (c: string, values: string) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${c}5:${c}${LAST}"><formula1>"${values}"</formula1></dataValidation>`;
-  const validations = [list("C", "Mempelai Pria,Mempelai Wanita"), list("D", "Keluarga,Teman,Rekan Kerja,Tetangga,VIP,Lainnya"), list("H", "Belum Dikirim,Sudah Dikirim"), list("I", "Belum Konfirmasi,Hadir,Masih Ragu,Tidak Hadir"),
+  const validations = [list("C", "Mempelai Pria,Mempelai Wanita"), list("D", "Keluarga,Teman,Rekan Kerja,Tetangga,VIP,VVIP,Lainnya"), list("H", "Belum Dikirim,Sudah Dikirim"), list("I", "Belum Konfirmasi,Hadir,Masih Ragu,Tidak Hadir"),
     `<dataValidation type="whole" allowBlank="1" showErrorMessage="1" error="Isi angka 1 sampai 10." sqref="E5:E${LAST}"><formula1>1</formula1><formula2>10</formula2></dataValidation>`];
   const guests = sheet(`<sheetViews><sheetView workbookViewId="0" tabSelected="1"><pane xSplit="2" ySplit="4" topLeftCell="C5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`
     + widths([8, 32, 17, 14, 14, 20, 28, 16, 18, 13, 36, 14, 90, 14]) + `<sheetData>${rows}</sheetData><mergeCells count="2"><mergeCell ref="A1:M1"/><mergeCell ref="A2:M2"/></mergeCells><dataValidations count="${validations.length}">${validations.join("")}</dataValidations>` + (links && `<hyperlinks>${links}</hyperlinks>`));

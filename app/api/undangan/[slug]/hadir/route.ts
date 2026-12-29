@@ -20,7 +20,7 @@ export async function GET(request: Request, { params }: Context) {
     const design = (await getInvitation(slug))!.design;
     return Response.json({
       title: `${design.bride} & ${design.groom}`,
-      invitees: (await getInvitees(slug)).map(({ name, pax, vip, table }) => ({ name, pax, vip, table })),
+      invitees: (await getInvitees(slug)).map(({ name, pax, vip, vvip, table }) => ({ name, pax, vip, vvip, table })),
       present: await listPresent(slug),
     });
   } catch (e) { return storeError(e); }

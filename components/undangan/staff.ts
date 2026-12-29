@@ -11,6 +11,6 @@ export function loadStaffKey(slug: string) {
 
 export type StaffData = {
   title: string;
-  invitees: { name: string; pax: number; vip: boolean; table: string }[];
+  invitees: { name: string; pax: number; vip: boolean; vvip?: boolean; table: string }[];
   present: import("@/lib/undangan/details").Present[];
 };

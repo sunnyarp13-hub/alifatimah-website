@@ -38,7 +38,7 @@ async function Guest({ params, searchParams }: Props) {
   const found = name ? (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase()) : undefined;
   // Tamu di daftar langsung mendapat QR; disembunyikan bila jawaban terakhirnya "berhalangan".
   const reply = found && guests.find((g) => !isWishOnly(g) && g.name.toLowerCase() === found.name.toLowerCase());
-  const ticket = found && { name: found.name, vip: found.vip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0, declined: reply?.attendance === "tidak" };
+  const ticket = found && { name: found.name, vip: found.vip, vvip: found.vvip, table: found.table, count: reply?.attendance === "hadir" ? reply.count : 0, declined: reply?.attendance === "tidak" };
   // Galeri dilewati bila tabel foto belum dibuat.
   const photos = await listPhotos(slug).catch(() => []);
   return <Invitation slug={slug} to={name} pax={found?.pax ?? 0} ticket={ticket ?? null} photos={photos} design={data.design} details={visible(data.details)} wishes={wishes} />;

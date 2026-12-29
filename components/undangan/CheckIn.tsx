@@ -1,5 +1,6 @@
 "use client";
 
+import { vipLabel } from "@/lib/undangan/details";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { read, write } from "./client";
 import { loadStaffKey, saveStaffKey, type StaffData as Data } from "./staff";
@@ -104,7 +105,7 @@ export default function CheckIn({ slug }: { slug: string }) {
         {scanned && (
           <div className={`grid gap-3 rounded-2xl border-2 bg-white p-5 text-center ${arrived ? "border-emerald-600" : invited ? "border-violet" : "border-amber-500"}`}>
             <p className="break-words font-serif text-3xl">{scanned}</p>
-            {invited?.vip && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold text-ink">VIP</p>}
+            {vipLabel(invited) && <p className="justify-self-center rounded-full bg-gold px-4 py-1 text-sm font-bold text-ink">{vipLabel(invited)}</p>}
             {invited?.table && <p className="text-lg font-semibold">Meja {invited.table}</p>}
             {!invited && <p className="text-sm font-semibold text-amber-700">Tidak ada di daftar undangan</p>}
             {arrived ? (
