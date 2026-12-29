@@ -77,7 +77,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
         <h2 className="text-2xl">Buku Tamu <span className="rounded-full bg-gold px-2 align-middle font-sans text-xs font-bold text-ink">Aktif · gratis</span></h2>
-        <p className="my-1 text-sm">Impor daftar dari Excel. Tiap nama otomatis mendapat tautan undangan dan QR sendiri.</p>
+        <p className="my-1 text-sm">Unduh template, isi nama tamu, lalu impor. Tiap nama otomatis mendapat tautan undangan dan QR sendiri.</p>
         <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -85,7 +85,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
           Impor Excel / CSV
           <input type="file" accept=".xlsx,.xls,.csv,.txt" className="sr-only" disabled={busy} onChange={(e) => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
-        <button type="button" className={secondary} onClick={() => downloadCsv("contoh-daftar-tamu.csv", [["Nama", "Nomor WA", "Jumlah", "VIP", "Meja"], ["Bapak Budi & Keluarga", "081234567890", 2, "ya", "1"], ["Ibu Sari", "", 1, "", "A3"]])}>Unduh contoh</button>
+        <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
       </div>
       <details>
         <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>

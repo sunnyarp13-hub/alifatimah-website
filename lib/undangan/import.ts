@@ -67,7 +67,9 @@ async function parseExcel(buffer: ArrayBuffer): Promise<string[][]> {
 export function toInvitees(rows: string[][]): Invitee[] {
   const filled = rows.filter((r) => r.some((v) => v.trim()));
   if (!filled.length) return [];
-  const head = filled[0].map((v) => v.trim().toLowerCase());
+  // Template boleh punya judul dan petunjuk di atas baris nama kolom.
+  const start = Math.max(0, filled.slice(0, 10).findIndex((r) => r.some((v) => /^(nama|name)\b/i.test(v.trim()))));
+  const head = filled[start].map((v) => v.trim().toLowerCase());
   let name = head.findIndex((v) => /^(nama|name)\b/.test(v));
   // "Nomor meja" bukan nomor telepon.
   let phone = head.findIndex((v) => !/meja/.test(v) && /(wa\b|whatsapp|\bhp\b|telp|telepon|nomor|phone)/.test(v));
@@ -81,7 +83,8 @@ export function toInvitees(rows: string[][]): Invitee[] {
     phone = name + 1;
     pax = name + 2;
   }
-  return filled.slice(hasHead ? 1 : 0).map((r) => {
+  // Baris bertanda "Contoh" di template tidak ikut diimpor.
+  return filled.slice(hasHead ? start + 1 : 0).filter((r) => r[0]?.trim().toLowerCase() !== "contoh").map((r) => {
     let number = (r[phone] ?? "").trim();
     if (/^[\d.]+e\+?\d+$/i.test(number)) number = Number(number).toFixed(0);
     return { name: (r[name] ?? "").trim(), phone: number, pax: parseInt(r[pax] ?? "", 10) || 0, sent: false, vip: hasHead && /^(vip|ya|yes|y|1)$/i.test((r[vip] ?? "").trim()), table: hasHead ? (r[table] ?? "").trim() : "" };
