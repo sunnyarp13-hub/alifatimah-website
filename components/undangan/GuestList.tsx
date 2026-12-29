@@ -100,7 +100,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
         const a = answers.get(g.name.toLowerCase());
         return { ...g, ...extras.current.get(g.name.toLowerCase()), reply: !a ? "Belum Konfirmasi" : a.attendance === "tidak" ? "Tidak Hadir" : a.attendance === "hadir" ? "Hadir" : "Belum Konfirmasi", count: a?.attendance === "hadir" ? a.count : "" };
       });
-      const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, guests: rows }) });
+      const res = await fetch("/undangan/template-daftar-tamu.xlsx", { method: "POST", body: JSON.stringify({ slug, title, guests: rows }) });
       if (!res.ok) throw new Error();
       const url = URL.createObjectURL(await res.blob());
       const a = document.createElement("a");
@@ -116,7 +116,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
         <h2 className="text-2xl">Buku Tamu <span className="rounded-full bg-gold px-2 align-middle font-sans text-xs font-bold text-ink">Aktif · gratis</span></h2>
-        <p className="my-1 text-sm">Unduh template, isi nama tamu, simpan, lalu impor. Excel dengan kolom link terisi otomatis terunduh; tiap nama punya tautan undangan dan QR sendiri.</p>
+        <p className="my-1 text-sm">Unduh template, isi nama tamu (nomor HP tidak wajib), simpan, lalu impor. Excel dengan kolom link terisi otomatis terunduh; tiap nama punya tautan undangan dan QR sendiri.</p>
         <p className="text-xs text-muted">{list.length} tamu = {list.length} tautan pribadi · {list.filter((g) => g.sent).length} sudah dikirim</p>
       </div>
       <div className="grid grid-cols-2 gap-2">
@@ -128,7 +128,7 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
       </div>
       <details>
         <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>
-        <textarea rows={4} aria-label="Daftar nama tamu" className={`${field} py-2`} placeholder={"Nama, nomor WA, jumlah orang:\nBapak Budi & Keluarga, 081234567890, 2\nIbu Sari,, 1"} value={paste} onChange={(e) => setPaste(e.target.value)} />
+        <textarea rows={4} aria-label="Daftar nama tamu" className={`${field} py-2`} placeholder={"Cukup nama, satu per baris:\nBapak Budi & Keluarga\nIbu Sari"} value={paste} onChange={(e) => setPaste(e.target.value)} />
         <button type="button" className={`${secondary} mt-2`} disabled={busy || !paste.trim()} onClick={async () => { if (await add(toInvitees(parseText(paste)))) setPaste(""); }}>Tambahkan</button>
       </details>
       {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}

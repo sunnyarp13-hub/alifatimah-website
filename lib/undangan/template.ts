@@ -4,7 +4,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 /** Rumus ditandai terpisah: nama tamu yang diawali "=" tetap dibaca sebagai teks. */
 type Value = string | number | { f: string };
 
-export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; link: string; side: string; category: string; address: string };
+export type Filled = { name: string; phone: string; pax: number; vip: boolean; sent: boolean; reply: string; count: number | ""; link: string; wa: string; side: string; category: string; address: string };
 
 /** Tanpa `filled`: template kosong. Dengan `filled`: daftar tamu berisi link jadi yang bisa diklik. */
 export function guestTemplate(filled: Filled[] = []) {
@@ -21,24 +21,26 @@ export function guestTemplate(filled: Filled[] = []) {
   const widths = (w: number[]) => `<cols>${w.map((n, i) => `<col min="${i + 1}" max="${i + 1}" width="${n}" customWidth="1"/>`).join("")}</cols>`;
   const sheet = (body: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${body}</worksheet>`;
 
-  const head = ["No", "Nama Tamu", "Pihak", "Kategori", "Jumlah Undangan (orang)", "No. HP / WhatsApp", "Alamat", "Status Undangan", "Konfirmasi RSVP", "Jumlah Hadir (orang)", "Link Undangan"];
+  const head = ["No", "Nama Tamu", "Pihak", "Kategori", "Jumlah Undangan (orang)", "No. HP / WhatsApp", "Alamat", "Status Undangan", "Konfirmasi RSVP", "Jumlah Hadir (orang)", "Link Undangan", ...(filled.length ? ["Kirim WA"] : [])];
   const FIRST = 6, LAST = Math.max(505, FIRST - 1 + filled.length);
   // Kolom F (nomor HP) berformat teks supaya angka 0 di depan tidak hilang.
   const bodyStyle = (i: number) => (i === 5 ? 4 : 3);
   let rows = row(1, ["DAFTAR TAMU UNDANGAN PERNIKAHAN"], 1, 24)
-    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar), lalu isi No. HP / WhatsApp. " + (filled.length ? "Link Undangan sudah jadi: klik untuk mengecek, atau salin dan kirim ke tamunya. Menambah tamu: tulis di baris kosong, impor lagi, lalu unduh ulang." : "Kolom Link Undangan biarkan kosong. Setelah diisi, simpan, lalu impor di Buku Tamu: Excel yang sama dengan link terisi akan terunduh. Baris 5 hanya contoh.")], 6, 34)
+    + row(2, ["Cara pakai: tulis nama tamu mulai baris 6 (satu baris satu undangan, nama jangan kembar). Cukup nama saja; No. HP / WhatsApp boleh dikosongkan. " + (filled.length ? "Link Undangan sudah jadi. Klik \"Kirim WA\" di kolom paling kanan untuk membuka WhatsApp dengan pesan tamu itu. Menambah tamu: tulis di baris kosong, impor lagi, lalu unduh ulang." : "Kolom Link Undangan biarkan kosong. Setelah diisi, simpan, lalu impor di Buku Tamu: Excel yang sama dengan link terisi akan terunduh. Baris 5 hanya contoh.")], 6, 34)
     + row(4, head, 2, 32)
     + row(5, ["Contoh", "Bapak Budi Santoso & Keluarga", "Mempelai Pria", "Keluarga", 2, "081234567890", "Bandung", "Belum Dikirim", "Belum Konfirmasi", "", ""], 5);
   for (let r = FIRST; r <= LAST; r++) {
     const g = filled[r - FIRST];
-    rows += row(r, [r - FIRST + 1, g?.name ?? "", g?.side ?? "", g?.category || (g?.vip ? "VIP" : ""), g?.pax || "", g?.phone ?? "", g?.address ?? "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.link ?? ""], g ? (i) => (i === 10 ? 7 : bodyStyle(i)) : bodyStyle);
+    rows += row(r, [r - FIRST + 1, g?.name ?? "", g?.side ?? "", g?.category || (g?.vip ? "VIP" : ""), g?.pax || "", g?.phone ?? "", g?.address ?? "", g ? (g.sent ? "Sudah Dikirim" : "Belum Dikirim") : "", g?.reply ?? "", g?.count ?? "", g?.link ?? "", ...(g ? ["Kirim WA"] : [])], g ? (i) => (i >= 10 ? 7 : bodyStyle(i)) : bodyStyle);
   }
-  const links = filled.map((_, i) => `<hyperlink ref="K${FIRST + i}" r:id="rId${i + 1}"/>`).join("");
+  // Dua tautan per baris: undangan (K) dan pesan WhatsApp (L).
+  const targets = filled.flatMap((g, i) => [[`K${FIRST + i}`, g.link], [`L${FIRST + i}`, g.wa]]);
+  const links = targets.map(([ref], i) => `<hyperlink ref="${ref}" r:id="rId${i + 1}"/>`).join("");
   const list = (c: string, values: string) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="${c}5:${c}${LAST}"><formula1>"${values}"</formula1></dataValidation>`;
   const validations = [list("C", "Mempelai Pria,Mempelai Wanita"), list("D", "Keluarga,Teman,Rekan Kerja,Tetangga,VIP,Lainnya"), list("H", "Belum Dikirim,Sudah Dikirim"), list("I", "Belum Konfirmasi,Hadir,Tidak Hadir"),
     `<dataValidation type="whole" allowBlank="1" showErrorMessage="1" error="Isi angka 1 sampai 10." sqref="E5:E${LAST}"><formula1>1</formula1><formula2>10</formula2></dataValidation>`];
   const guests = sheet(`<sheetViews><sheetView workbookViewId="0" tabSelected="1"><pane xSplit="2" ySplit="4" topLeftCell="C5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`
-    + widths([8, 32, 17, 14, 14, 20, 28, 16, 18, 13, 90]) + `<sheetData>${rows}</sheetData><mergeCells count="2"><mergeCell ref="A1:K1"/><mergeCell ref="A2:K2"/></mergeCells><dataValidations count="${validations.length}">${validations.join("")}</dataValidations>` + (links && `<hyperlinks>${links}</hyperlinks>`));
+    + widths([8, 32, 17, 14, 14, 20, 28, 16, 18, 13, 90, 14]) + `<sheetData>${rows}</sheetData><mergeCells count="2"><mergeCell ref="A1:K1"/><mergeCell ref="A2:K2"/></mergeCells><dataValidations count="${validations.length}">${validations.join("")}</dataValidations>` + (links && `<hyperlinks>${links}</hyperlinks>`));
 
   const r = (c: string) => `'Daftar Tamu'!$${c}$${FIRST}:$${c}$${LAST}`;
   const totals = [["Jumlah undangan (nama)", { f: `COUNTA(${r("B")})` }], ["Total orang diundang", { f: `SUM(${r("E")})` }], ["Undangan sudah dikirim", { f: `COUNTIF(${r("H")},"Sudah Dikirim")` }], ["Konfirmasi hadir", { f: `COUNTIF(${r("I")},"Hadir")` }], ["Konfirmasi tidak hadir", { f: `COUNTIF(${r("I")},"Tidak Hadir")` }], ["Total orang hadir", { f: `SUM(${r("J")})` }]];
@@ -59,7 +61,7 @@ export function guestTemplate(filled: Filled[] = []) {
     "xl/workbook.xml": `${xml}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets><sheet name="Daftar Tamu" sheetId="1" r:id="rId1"/><sheet name="Ringkasan" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'Daftar Tamu'!$4:$4</definedName></definedNames><calcPr fullCalcOnLoad="1"/></workbook>`,
     "xl/_rels/workbook.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${[1, 2].map((i) => `<Relationship Id="rId${i}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i}.xml"/>`).join("")}<Relationship Id="rId3" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
     "xl/styles.xml": styles, "xl/worksheets/sheet1.xml": guests, "xl/worksheets/sheet2.xml": summary,
-    ...(filled.length && { "xl/worksheets/_rels/sheet1.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${filled.map((g, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/hyperlink" Target="${esc(g.link)}" TargetMode="External"/>`).join("")}</Relationships>` }),
+    ...(filled.length && { "xl/worksheets/_rels/sheet1.xml.rels": `${xml}<Relationships xmlns="${ns}/package/2006/relationships">${targets.map(([, url], i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/hyperlink" Target="${esc(url)}" TargetMode="External"/>`).join("")}</Relationships>` }),
   };
   const parts: Buffer[] = [], central: Buffer[] = []; let at = 0;
   for (const [name, text] of Object.entries(files)) {

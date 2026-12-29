@@ -61,7 +61,7 @@ export default function SendList({ slug }: { slug: string }) {
         <a className="min-h-11 py-2 text-sm underline" href={`/undangan/kelola/${slug}#k=${key}`}>← Kembali ke kelola undangan</a>
         <h1 className="text-center text-3xl">Kirim Undangan</h1>
         <p className="text-center text-sm">{title} · {list.filter((g) => g.sent).length} dari {list.length} sudah dikirim</p>
-        <p className="rounded-xl bg-white px-3 py-2 text-xs text-muted">Halaman ini khusus untuk Anda. Jangan bagikan alamat halaman ini; yang dikirim ke tamu hanya tautan di bawah namanya.</p>
+        <p className="rounded-xl bg-white px-3 py-2 text-xs text-muted">Halaman ini khusus untuk Anda. Jangan bagikan alamat halaman ini; yang dikirim ke tamu hanya tautan di bawah namanya. Nomor HP tidak wajib: tekan Kirim WA, lalu pilih kontaknya di WhatsApp.</p>
         <div className="sticky top-0 z-10 flex gap-2 bg-[#f7f1f9] py-2">
           <input type="search" aria-label="Cari tamu" placeholder="Cari nama…" className={field} value={search} onChange={(e) => setSearch(e.target.value)} />
           <button type="button" aria-pressed={unsent} className={`${chip(unsent)} whitespace-nowrap`} onClick={() => setUnsent((v) => !v)}>Belum dikirim</button>
