@@ -7,7 +7,7 @@ import { AFFILIATE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Alifatimah Affiliate",
-  description: `Program affiliate Alifatimah: daftar gratis, rekomendasikan paket wedding Islami, dapatkan komisi ${AFFILIATE.commission} per closing.`,
+  description: `Program affiliate Alifatimah: daftar gratis, rekomendasikan paket wedding Islami, dapatkan komisi untuk setiap closing.`,
 };
 
 const STEPS = [
@@ -21,7 +21,7 @@ const TERMS = [
   "Terbuka untuk siapa saja, baik klien Alifatimah maupun bukan.",
   "Gratis. Tidak ada biaya daftar, iuran, atau kewajiban membeli.",
   "Satu tingkat: komisi hanya dari penjualan paket, bukan dari mengajak orang menjadi affiliate.",
-  `Komisi ${AFFILIATE.commission} untuk setiap closing ${AFFILIATE.packageLabel}. Komisi paket lain dikonfirmasi admin sebelum klien booking.`,
+  "Komisi diberikan untuk setiap closing. Besaran komisi dikonfirmasi admin sebelum klien booking.",
   "Komisi dibayarkan setelah klien melunasi pembayaran. Booking yang batal tidak mendapat komisi.",
   "Referral dihitung untuk affiliate yang pertama mengirimkannya, dan belum pernah menghubungi Alifatimah sebelumnya.",
   "Promosikan dengan jujur: jangan menjanjikan harga, diskon, atau fasilitas di luar informasi resmi.",
@@ -31,7 +31,7 @@ export default function AffiliatePage() {
   return (
     <>
       <PageHero eyebrow="5 Program Solusi · Mitra Syiar" title={<>Bantu Orang Menikah, <em>Dapat Komisi</em></>}
-        text={`Daftar gratis, rekomendasikan Alifatimah, dan dapatkan ${AFFILIATE.commission} untuk setiap closing ${AFFILIATE.packageLabel}.`} />
+        text={`Daftar gratis, rekomendasikan Alifatimah, dan dapatkan komisi untuk setiap closing ${AFFILIATE.packageLabel}.`} />
 
       <section className="on-light bg-[#faf6fc] py-20">
         <Container>
