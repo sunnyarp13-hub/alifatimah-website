@@ -12,17 +12,13 @@ const SUPABASE = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SECRET = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const FILE = path.join(process.cwd(), ".data", "kalkulator.json");
 
-/** Hanya kategori dan 4 wilayah yang dikenal; yang tidak lengkap memakai daftar bawaan. */
+/** Hanya layanan yang dikenal; yang kosong atau tidak valid memakai isi bawaan. */
 export function cleanVendors(input: unknown): Vendors {
   const source = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   return Object.fromEntries(Object.entries(VENDORS).map(([key, fallback]) => {
-    const lists = source[key];
-    return [key, fallback.map((list, i) => {
-      const next = Array.isArray(lists) ? lists[i] : undefined;
-      if (!Array.isArray(next)) return list;
-      const names = next.filter((n): n is string => typeof n === "string").map((n) => n.trim().slice(0, 80)).filter(Boolean);
-      return [...new Set(names)].slice(0, 100);
-    })];
+    const next = source[key];
+    const lines = Array.isArray(next) ? next.filter((n): n is string => typeof n === "string").map((n) => n.trim().slice(0, 80)).filter(Boolean) : [];
+    return [key, lines.length ? [...new Set(lines)].slice(0, 20) : fallback];
   })) as Vendors;
 }
 
