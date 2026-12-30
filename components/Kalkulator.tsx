@@ -14,7 +14,7 @@ const SERVICES: { id: keyof Vendors; name: string; detail: string }[] = [
   { id: "katering", name: "Katering", detail: "Menu nasi, ayam/sapi, ikan, sayur & sup, pembuka, air mineral, buah" },
   { id: "dekorasi", name: "Dekorasi pelaminan 3 meter", detail: "Backdrop, bunga artificial, karpet, lampu hias, meja akad" },
   { id: "mua", name: "MUA & busana pengantin", detail: "MUA muslimah, busana syar’i, aksesori, hijab styling, hand bouquet" },
-  { id: "ortu", name: "MUA & busana orang tua", detail: "Rias dan busana untuk orang tua" },
+  { id: "ortu", name: "Make up ibu & busana orang tua", detail: "Make up kedua ibu, busana ibu dan bapak" },
   { id: "foto", name: "Fotografi", detail: "1 fotografer, 4 jam, 30 foto edit, semua file asli" },
   { id: "wcc", name: "Wedding content creator", detail: "Konten untuk media sosial" },
   { id: "mc", name: "MC", detail: "MC profesional" },

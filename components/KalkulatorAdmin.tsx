@@ -5,7 +5,7 @@ import type { Vendors } from "@/lib/vendors";
 
 const LABELS: Record<keyof Vendors, string> = {
   venue: "Venue", katering: "Katering (harga per pax)", dekorasi: "Dekorasi", mua: "MUA & busana pengantin",
-  ortu: "MUA & busana orang tua", foto: "Fotografi", wcc: "Wedding Content Creator", mc: "MC", wo: "Wedding Organizer",
+  ortu: "Make up ibu & busana orang tua", foto: "Fotografi", wcc: "Wedding Content Creator", mc: "MC", wo: "Wedding Organizer",
 };
 const field = "w-full rounded-xl border border-deep/20 bg-white px-4 py-3 text-ink";
 const button = "rounded-full bg-deep px-5 py-3 font-semibold text-white disabled:opacity-50";

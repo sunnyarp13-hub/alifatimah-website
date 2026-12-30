@@ -9,7 +9,7 @@ import {
 
 const MARQUEE = [
   SITE.tagline, ...(PRICING.show && PRICING.verified ? [`Intimate Wedding mulai ${PRICING.short}`] : []), "Paket untuk 100 pax",
-  "Venue di Haber Cafe", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
+  "Venue pilihan", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
 ];
 
 export function Marquee() {

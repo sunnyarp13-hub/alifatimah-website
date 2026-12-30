@@ -44,7 +44,7 @@ export const SITE = {
   price: PRICING.amount,
   pax: 100,
   showcaseSeats: 5,
-  partners: ["Sakinah Hive", "Haber Cafe"],
+  partners: ["Sakinah Hive"],
 } as const;
 
 export const WA_MESSAGES = {
@@ -80,16 +80,16 @@ export const WHY = [
   { icon: "moon", title: "Konsep Pernikahan Islami", text: "Acara yang menjaga nilai syar’i, dari busana hingga alur akad dan resepsi." },
   { icon: "users", title: "Tim Profesional", text: "Didampingi MC, fotografer, MUA muslimah, dan crew wedding organizer." },
   { icon: "link", title: "Vendor Terkoordinasi", text: "Semua vendor dikoordinasikan oleh tim kami, kamu tidak perlu mengurus satu per satu." },
-  { icon: "pin", title: "Pilihan Venue Eksklusif", text: "Venue di Haber Cafe, lengkap dengan ruang rias dan area akad & resepsi." },
+  { icon: "pin", title: "Pilihan Venue Eksklusif", text: "Venue pilihan, lengkap dengan ruang rias dan area akad & resepsi." },
   { icon: "clip", title: "Perencanaan Praktis & Transparan", text: "Isi paket jelas sejak awal, dengan rundown dan technical meeting sebelum hari H." },
 ] as const;
 
 export const FACILITIES = [
-  { letter: "A", title: "Venue & Fasilitas", items: ["Venue di Haber Cafe", "Ruang rias", "Sound system", "Area akad & resepsi"] },
+  { letter: "A", title: "Venue & Fasilitas", items: ["Venue pilihan", "Ruang rias", "Sound system", "Area akad & resepsi"] },
   { letter: "B", title: "Katering", items: ["Menu nasi", "Pilihan ayam/sapi", "Pilihan ikan", "Aneka sayuran dan sup", "Aneka hidangan pembuka", "Air mineral dan buah"] },
   { letter: "C", title: "Dekorasi", items: ["Backdrop kain 3 meter", "Bunga artificial", "Ring backdrop", "Dekorasi pelaminan", "Karpet", "Lampu hias", "Kursi dan meja akad"] },
-  { letter: "D", title: "Busana & Make Up", items: ["MUA muslimah (CPW)", "Busana pengantin syar’i", "Aksesori lengkap", "Hijab styling", "Hand bouquet", "Mahar box", "Busana dan make up orang tua"] },
-  { letter: "E", title: "Fotografi", items: ["Unlimited photo sessions", "30 foto edit untuk media sosial", "All original files via Google Drive", "1 fotografer profesional", "4 jam pelayanan"] },
+  { letter: "D", title: "Busana & Make Up", items: ["MUA muslimah (CPW)", "Busana pengantin syar’i", "Aksesori lengkap", "Hijab styling", "Hand bouquet", "Mahar box", "Make up kedua ibu", "Busana ibu dan bapak"] },
+  { letter: "E", title: "Fotografi & Konten", items: ["Unlimited photo sessions", "30 foto edit untuk media sosial", "All original files via Google Drive", "1 fotografer profesional", "4 jam pelayanan", "Wedding content creator"] },
   { letter: "F", title: "MC & Wedding Organizer", items: ["MC profesional", "Rundown acara", "Technical meeting", "2 crew WO", "Pendamping acara", "Kursi dan meja penerima tamu", "Sofa tamu/crossback chairs", "1 meja akad"] },
 ] as const;
 
@@ -102,7 +102,7 @@ export const SHOWCASE_BENEFITS = [
 ] as const;
 
 export const FAQS = [
-  { q: `Apakah harga ${PRICING.short} sudah termasuk venue?`, a: `Ya. Paket Intimate Wedding ${PRICING.amount} sudah mencakup venue di Haber Cafe, lengkap dengan ruang rias, sound system, serta area akad & resepsi.${PRICING.verified ? "" : ` ${PRICING.note}`}` },
+  { q: `Apakah harga ${PRICING.short} sudah termasuk venue?`, a: `Ya. Paket Intimate Wedding ${PRICING.amount} sudah mencakup venue pilihan, lengkap dengan ruang rias, sound system, serta area akad & resepsi.${PRICING.verified ? "" : ` ${PRICING.note}`}` },
   { q: "Paket ini untuk berapa orang?", a: "Paket ini untuk kapasitas 100 pax." },
   { q: "Apakah bisa konsultasi sebelum booking?", a: "Bisa. Kamu dapat berkonsultasi lewat WhatsApp di 081111118886, atau bertemu langsung dengan tim kami melalui program Wedding Showcase." },
   { q: "Apakah bisa request konsep dekorasi?", a: "Paket sudah mencakup dekorasi sesuai rincian di bagian Dekorasi. Jika kamu punya referensi konsep, sampaikan saat konsultasi; tim kami akan menjelaskan apa saja yang dapat disesuaikan." },
