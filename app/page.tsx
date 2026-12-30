@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { Marquee, Why, PackageDetail, ShowcaseSection, FaqSection, Closing } from "@/components/sections";
+import { Marquee, Why, PackageDetail, ShowcaseSection, KalkulatorSection, FaqSection, Closing } from "@/components/sections";
 
 export default function Home() {
   return (
@@ -9,6 +9,7 @@ export default function Home() {
       <Why />
       <PackageDetail />
       <ShowcaseSection />
+      <KalkulatorSection />
       <FaqSection />
       <Closing />
     </>

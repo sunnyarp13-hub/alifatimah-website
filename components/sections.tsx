@@ -158,6 +158,20 @@ export function ShowcaseSection({ withVideo = true, asH1 = false }: { withVideo?
   );
 }
 
+export function KalkulatorSection() {
+  return (
+    <section className="star-pattern bg-ink py-20 text-center sm:py-24">
+      <Container narrow>
+        <Reveal>
+          <SectionHead eyebrow="Kalkulator Wedding" title={<>Hitung Budget <em>Intimate Wedding</em> Anda</>}
+            text="Pilih jumlah tamu dan vendor yang kamu suka, estimasi biayanya langsung terlihat." />
+          <Button href="/kalkulator" size="lg">Buka Kalkulator Wedding <ArrowRight className="h-4 w-4" /></Button>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
 export function FaqSection() {
   return (
     <section className="on-light bg-[#faf6fc] py-20 sm:py-28">

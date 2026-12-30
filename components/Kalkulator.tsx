@@ -23,17 +23,11 @@ const SERVICES: { id: keyof Vendors; name: string; detail: string }[] = [
 
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
 const signed = (n: number) => (n > 0 ? "+" : "−") + rp(Math.abs(n));
-/** Baris dari admin: "Nama vendor | harga". Tanpa angka berarti harganya belum ditentukan. */
-function parse(line: string) {
-  const [name, raw = ""] = line.split("|");
-  const digits = raw.replace(/[^0-9]/g, "");
-  return { name: name.trim(), price: digits ? Number(digits) : null };
-}
 const field = "w-full rounded-xl border border-gold/30 bg-night px-4 py-3 text-white";
 
 export default function Kalkulator() {
   const [paxText, setPax] = useState("");
-  // Baris vendor yang dipilih per layanan; kosong berarti vendor bawaan paket.
+  // Nama vendor yang dipilih per layanan; kosong berarti vendor bawaan paket.
   const [chosen, setChosen] = useState<Record<string, string>>({});
   const [vendors, setVendors] = useState<Vendors>(VENDORS);
 
@@ -48,8 +42,8 @@ export default function Kalkulator() {
   const pax = Math.min(MAX, Math.max(MIN, Math.floor(Number(paxText) || MIN)));
   const rows = SERVICES.map((item) => {
     const list = vendors[item.id];
-    const base = parse(list[0]);
-    const picked = parse(chosen[item.id] && list.includes(chosen[item.id]) ? chosen[item.id] : list[0]);
+    const base = list[0];
+    const picked = list.find((v) => v.name === chosen[item.id]) ?? base;
     const changed = picked.name !== base.name;
     // Ganti vendor = harga vendor bawaan dikeluarkan, harga vendor pilihan dimasukkan.
     const known = !changed || (picked.price !== null && base.price !== null);
@@ -58,7 +52,7 @@ export default function Kalkulator() {
   });
   const catering = rows.find((r) => r.item.id === "katering")!;
   // Tamu di atas 100 dihitung memakai harga per pax katering yang dipilih.
-  const perPax = (catering.known ? catering.picked.price : parse(catering.list[0]).price) ?? 75_000;
+  const perPax = (catering.known ? catering.picked.price : catering.list[0].price) ?? 75_000;
   const total = BASE + (pax - MIN) * perPax + rows.reduce((a, r) => a + r.diff, 0);
   const unpriced = rows.filter((r) => !r.known).length;
   const wa = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
@@ -89,9 +83,9 @@ export default function Kalkulator() {
                   <b>{item.name}</b>
                   <p className="text-sm text-lav/70">{item.detail}</p>
                   {list.length > 1 ? (
-                    <select className={`${field} mt-3 text-sm`} aria-label={`Vendor ${item.name}`} value={chosen[item.id] ?? list[0]}
+                    <select className={`${field} mt-3 text-sm`} aria-label={`Vendor ${item.name}`} value={picked.name}
                       onChange={(e) => setChosen({ ...chosen, [item.id]: e.target.value })}>
-                      {list.map((line, i) => <option key={line} value={line}>{parse(line).name}{i === 0 ? " (bawaan paket)" : ""}</option>)}
+                      {list.map((v, i) => <option key={v.name} value={v.name}>{v.name}{i === 0 ? " (bawaan paket)" : ""}</option>)}
                     </select>
                   ) : <p className="mt-2 text-sm text-gold">{picked.name}</p>}
                   {changed && (
