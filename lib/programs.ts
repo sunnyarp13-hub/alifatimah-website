@@ -6,14 +6,20 @@
 export const PROGRAMS = [
   { href: "/program/tunai", title: "Tunai", when: "Dananya sudah siap", ready: true,
     summary: "Pilih paket, bayar, lalu fokus mempersiapkan hari bahagiamu." },
-  { href: "/program/tabungan-berjangka", title: "Tabungan Berjangka", when: "Nikahnya masih lama", ready: false,
-    summary: "Menyiapkan biaya nikah sedikit demi sedikit." },
+  { href: "/program/tabungan-berjangka", title: "Tabungan Berjangka", when: "Nikahnya masih lama", ready: true,
+    summary: "Tabungan nikah atas nama sendiri di Bank Syariah Indonesia (BSI)." },
   { href: "/program/affiliate", title: "Mitra Syiar / Affiliate", when: "Ingin menambah dana nikah", ready: true,
     summary: "Rekomendasikan Alifatimah dan dapatkan komisi." },
   { href: "/program/ndbk", title: "Nikah Dulu Bayar Kemudian", when: "Ingin menikah dulu", ready: true,
     summary: "Bayar minimal 80% sebelum acara, sisanya dicicil." },
-  { href: "/program/sedekah-nikah", title: "Sedekah Nikah", when: "Untuk penghafal Al-Qur’an dan aktivis dakwah", ready: false,
-    summary: "Bantuan nikah bagi penghafal Al-Qur’an dan aktivis dakwah." },
+  { href: "/program/sedekah-nikah", title: "Sedekah Nikah", when: "Untuk penghafal Al-Qur’an dan aktivis dakwah", ready: true,
+    summary: "Bantuan nikah bersama BAZNAS dan DT Peduli." },
 ] as const;
+
+/**
+ * Rekening donasi Sedekah Nikah. Isi dari data resmi, contoh:
+ * { bank: "BSI", number: "…", holder: "…" }. Selama null, halaman mengarahkan donatur ke admin.
+ */
+export const SEDEKAH_ACCOUNT: { bank: string; number: string; holder: string } | null = null;
 
 export type Program = (typeof PROGRAMS)[number];
