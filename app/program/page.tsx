@@ -29,9 +29,9 @@ const PROGRAMS = [
     links: [{ href: "/affiliate", label: "Daftar affiliate" }],
   },
   {
-    title: "Nikah Dulu Bayar Kemudian", when: "Ingin menikah dulu, melunasi bertahap", ready: false,
-    text: `Untuk paket Intimate Wedding ${PRICING.short}, cicilan direncanakan langsung ke Alifatimah. Untuk paket di atasnya, pembiayaan lewat bank syariah dengan jaminan, mengikuti syarat dan persetujuan bank.`,
-    links: [{ href: interest("Nikah Dulu Bayar Kemudian"), label: "Kabari saya", external: true }],
+    title: "Nikah Dulu Bayar Kemudian", when: "Ingin menikah dulu, melunasi bertahap", ready: true,
+    text: `Untuk paket Intimate Wedding ${PRICING.short}: bayar minimal 80% sebelum acara, sisa maksimal 20% dicicil ke Alifatimah paling lama 6 bulan setelah acara, sesuai perjanjian tertulis. Untuk paket di atasnya, pembiayaan lewat bank syariah dengan jaminan (segera hadir).`,
+    links: [{ href: wa("Halo Alifatimah, saya ingin mengajukan Nikah Dulu Bayar Kemudian untuk paket Intimate Wedding."), label: "Ajukan lewat WhatsApp", external: true }],
   },
   {
     title: "Sedekah Nikah", when: "Untuk penghafal Al-Qur’an dan aktivis dakwah", ready: false,
