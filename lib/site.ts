@@ -51,10 +51,9 @@ export const SITE = {
 
 /**
  * ALIFATIMAH AFFILIATE — gratis, satu tingkat, diproses manual oleh admin.
- * Ubah besaran komisi di sini.
+ * Besaran komisi tidak ditampilkan di website; dikonfirmasi admin.
  */
 export const AFFILIATE = {
-  commission: "Rp500.000",
   packageLabel: `paket Intimate Wedding ${PRICING.short}`,
 } as const;
 
