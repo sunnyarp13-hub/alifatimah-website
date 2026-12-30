@@ -87,6 +87,15 @@ export function estimate({ vendors: all, addons }: Data, pax: number, chosen: Re
   return { total: 21_000_000 + (pax - 100) * perPax + diffs, unpriced, unpricedExtras };
 }
 
+/** Paket bawaan dengan tamu terbanyak (kelipatan 5, 100–300) yang masih masuk budget. */
+export function packageFor(data: Data, budget: number) {
+  const base = estimate(data, 100, {}, {}).total;
+  const perPax = estimate(data, 101, {}, {}).total - base;
+  const extra = perPax > 0 ? Math.floor((budget - base) / perPax / 5) * 5 : 0;
+  const pax = 100 + Math.min(200, Math.max(0, extra));
+  return { pax, ...estimate(data, pax, {}, {}) };
+}
+
 async function rest(query: string, init: RequestInit = {}) {
   if (!SUPABASE || !SECRET) throw new StoreOff();
   const res = await fetch(`${SUPABASE}/rest/v1/${query}`, {

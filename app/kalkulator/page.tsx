@@ -12,7 +12,7 @@ export default function KalkulatorPage() {
   return (
     <>
       <PageHero eyebrow="Intimate Wedding" title={<>Hitung Budget <em>Intimate Wedding</em> Anda</>}
-        text={`Paket all in 100 pax ${PRICING.short}. Ganti vendor sesuai selera, harganya langsung terhitung.`} />
+        text={`Paket all in 100 pax ${PRICING.short}. Masukkan budget Anda, atau racik paket sendiri.`} />
       <Kalkulator />
     </>
   );

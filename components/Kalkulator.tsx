@@ -23,7 +23,13 @@ const SERVICES: { id: keyof Vendors; name: string; detail: string }[] = [
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
 const field = "w-full rounded-xl border border-gold/30 bg-night px-4 py-3 text-white";
 
+const CHIPS = [25_000_000, 30_000_000, 40_000_000];
+const MODES = [["budget", "Budget saya"], ["racik", "Racik sendiri"]] as const;
+
 export default function Kalkulator() {
+  const [mode, setMode] = useState<"budget" | "racik">("budget");
+  // Budget klien (angka saja); dipakai menyusun paket dan menghitung sisa.
+  const [budgetText, setBudget] = useState("");
   const [paxText, setPax] = useState("");
   // Nama vendor yang dipilih per layanan; kosong berarti vendor bawaan paket.
   const [chosen, setChosen] = useState<Record<string, string>>({});
@@ -31,7 +37,7 @@ export default function Kalkulator() {
   const [addons, setAddons] = useState<Record<string, string[]>>({});
   // Layanan tambahan yang dicentang: bagian → nama → jumlah (teks dari kotak isian).
   const [extras, setExtras] = useState<Record<string, Record<string, string>>>({});
-  const [result, setResult] = useState<{ query: string; total: number; unpriced: string[]; unpricedExtras: string[] } | null>(null);
+  const [result, setResult] = useState<{ query: string; pax: number; total: number; unpriced: string[]; unpricedExtras: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -41,8 +47,10 @@ export default function Kalkulator() {
       .catch(() => setFailed(true));
   }, []);
 
-  const pax = Math.min(MAX, Math.max(MIN, Math.floor(Number(paxText) || MIN)));
-  const query = JSON.stringify({ pax, chosen, extras });
+  const auto = mode === "budget";
+  const budget = Number(budgetText) || 0;
+  const typedPax = Math.min(MAX, Math.max(MIN, Math.floor(Number(paxText) || MIN)));
+  const query = auto ? (budget ? JSON.stringify({ budget }) : "") : JSON.stringify({ pax: typedPax, chosen, extras });
   const changed = Object.keys(chosen).length > 0 || Object.values(extras).some((e) => Object.keys(e).length > 0);
   const setExtra = (key: string, name: string, qty: string | null) => {
     const next = { ...extras[key] };
@@ -53,6 +61,7 @@ export default function Kalkulator() {
 
   // Total dihitung di server; jeda singkat agar tidak mengirim tiap ketikan.
   useEffect(() => {
+    if (!query) return;
     const stop = new AbortController();
     const timer = setTimeout(() => {
       fetch("/api/kalkulator/hitung", { method: "POST", headers: { "Content-Type": "application/json" }, body: query, signal: stop.signal })
@@ -64,30 +73,80 @@ export default function Kalkulator() {
   }, [query]);
 
   const fresh = result?.query === query ? result : null;
+  const pax = auto ? (fresh?.pax ?? MIN) : typedPax;
   // Tanpa ganti vendor, total paket bisa ditampilkan langsung.
-  const total = fresh?.total ?? (changed ? result?.total : 21_000_000 + (pax - MIN) * 75_000);
+  const total = auto ? fresh?.total : fresh?.total ?? (changed ? result?.total : 21_000_000 + (pax - MIN) * 75_000);
+  const gap = budget && total !== undefined ? budget - total : null;
+  // Budget di bawah paket minimal: tidak ada paket yang bisa disusun.
+  const short = auto && gap !== null && gap < 0;
+  const ready = !auto || (!!fresh && !short);
   const unpriced = fresh?.unpriced ?? [];
   const unpricedCount = unpriced.length + (fresh?.unpricedExtras.length ?? 0);
-  const added = SERVICES.flatMap((s) => Object.entries(extras[s.id] ?? {}).map(([name, qty]) => `- Tambahan ${s.name}: ${name} x${Math.max(1, Number(qty) || 1)}`));
+  const added = auto ? [] : SERVICES.flatMap((s) => Object.entries(extras[s.id] ?? {}).map(([name, qty]) => `- Tambahan ${s.name}: ${name} x${Math.max(1, Number(qty) || 1)}`));
   const wa = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.\nJumlah: ${pax} pax\n${SERVICES.map((s) => `- ${s.name}: ${chosen[s.id] ?? vendors?.[s.id][0] ?? "sesuai paket"}`).join("\n")}${added.length ? `\n${added.join("\n")}` : ""}${fresh ? `\nEstimasi: ${rp(fresh.total)}` : ""}${unpricedCount ? ` (${unpricedCount} pilihan dikonfirmasi tim)` : ""}`,
+    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.${budget ? `\nBudget saya: ${rp(budget)}` : ""}\nJumlah: ${pax} pax\n${SERVICES.map((s) => `- ${s.name}: ${(auto ? undefined : chosen[s.id]) ?? vendors?.[s.id][0] ?? "sesuai paket"}`).join("\n")}${added.length ? `\n${added.join("\n")}` : ""}${fresh ? `\nEstimasi: ${rp(fresh.total)}` : ""}${unpricedCount ? ` (${unpricedCount} pilihan dikonfirmasi tim)` : ""}`,
   )}`;
 
   return (
     <section className="bg-ink py-12 pb-28 sm:py-16">
       <Container narrow>
-        <label className="text-sm text-lav/80">Jumlah tamu ({MIN}–{MAX} pax)
-          <input className={`${field} mt-1`} type="number" inputMode="numeric" min={MIN} max={MAX} placeholder={String(MIN)}
-            value={paxText} onChange={(e) => setPax(e.target.value)} onBlur={() => paxText && setPax(String(pax))} />
-          <span className="mt-1 block text-xs text-lav/60">Lebih dari {MAX} tamu, hubungi kami.</span>
-        </label>
+        <div className="grid grid-cols-2 gap-2" role="group" aria-label="Cara menghitung">
+          {MODES.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}
+              className={`min-h-11 rounded-full border px-4 py-3 text-sm font-bold ${mode === id ? "border-gold bg-gold text-night" : "border-gold/30 text-white"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
 
-        <div className="sticky top-16 z-10 mt-6 rounded-3xl border border-gold/40 bg-night p-5 text-center" aria-live="polite">
-          <small className="text-xs uppercase tracking-[.2em] text-lav/60">Estimasi {pax} pax, all in</small>
-          <strong className="gold-text block font-serif text-4xl">{total === undefined ? "Menghitung…" : rp(total)}</strong>
+        {auto ? (
+          <div className="mt-5">
+            <label className="text-sm text-lav/80">Budget Anda (Rp)
+              <input className={`${field} mt-1`} inputMode="numeric" placeholder="30.000.000"
+                value={budget ? budget.toLocaleString("id-ID") : ""} onChange={(e) => setBudget(e.target.value.replace(/\D/g, "").slice(0, 10))} />
+            </label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {CHIPS.map((n) => (
+                <button key={n} type="button" onClick={() => setBudget(String(n))} className="min-h-11 rounded-full border border-gold/30 px-4 text-sm text-white">
+                  {n / 1_000_000} juta
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <label className="mt-5 block text-sm text-lav/80">Jumlah tamu ({MIN}–{MAX} pax)
+            <input className={`${field} mt-1`} type="number" inputMode="numeric" min={MIN} max={MAX} placeholder={String(MIN)}
+              value={paxText} onChange={(e) => setPax(e.target.value)} onBlur={() => paxText && setPax(String(typedPax))} />
+            <span className="mt-1 block text-xs text-lav/60">Lebih dari {MAX} tamu, hubungi kami.</span>
+          </label>
+        )}
+
+        <div className={`${query ? "sticky top-16 z-10" : ""} mt-6 rounded-3xl border border-gold/40 bg-night p-5 text-center`} aria-live="polite">
+          {!query ? (
+            <p className="text-sm text-lav/80">Isi budget Anda, paketnya langsung kami susunkan.</p>
+          ) : short ? (
+            <>
+              <strong className="gold-text block font-serif text-2xl">Budget kurang {rp(-gap!)}</strong>
+              <p className="mt-1 text-sm text-lav/80">Paket intimate mulai {rp(total!)} untuk {MIN} pax.</p>
+            </>
+          ) : (
+            <>
+              <small className="text-xs uppercase tracking-[.2em] text-lav/60">{auto ? "Paket untuk budget Anda" : "Estimasi"}{auto && !fresh ? "" : `, ${pax} pax, all in`}</small>
+              <strong className="gold-text block font-serif text-4xl">{total === undefined ? "Menghitung…" : rp(total)}</strong>
+              {gap !== null && <p className="mt-1 text-sm font-bold text-white">{gap >= 0 ? `Sisa budget ${rp(gap)}` : `Lebih ${rp(-gap)} dari budget`}</p>}
+              {auto && fresh && pax === MAX && <p className="mt-1 text-xs text-lav/70">Untuk lebih dari {MAX} tamu, hubungi kami.</p>}
+            </>
+          )}
           {failed && <p className="mt-1 text-xs text-lav/70">Gagal menghitung. Periksa koneksi lalu muat ulang.</p>}
           {unpricedCount > 0 && <p className="mt-1 text-xs text-lav/70">{unpricedCount} pilihan harganya dikonfirmasi tim.</p>}
         </div>
+
+        {auto && ready && (
+          <button type="button" className="mt-3 min-h-11 w-full text-sm font-bold text-gold underline"
+            onClick={() => { setPax(String(pax)); setChosen({}); setExtras({}); setMode("racik"); }}>
+            Ubah vendor atau tambah layanan
+          </button>
+        )}
 
         <ul className="mt-6 space-y-3">
           {SERVICES.map((item) => {
@@ -99,7 +158,7 @@ export default function Kalkulator() {
                   <div className="min-w-0 flex-1">
                     <b>{item.name}</b>
                     <p className="text-sm text-lav/70">{item.detail}</p>
-                    {list.length > 1 ? (
+                    {!auto && list.length > 1 ? (
                       <select className={`${field} mt-3 text-sm`} aria-label={`Vendor ${item.name}`} value={chosen[item.id] ?? list[0]}
                         onChange={(e) => {
                           const next = { ...chosen, [item.id]: e.target.value };
@@ -109,8 +168,8 @@ export default function Kalkulator() {
                         {list.map((name, i) => <option key={name} value={name}>{name}{i === 0 ? " (bawaan paket)" : ""}</option>)}
                       </select>
                     ) : list[0] && <p className="mt-2 text-sm text-gold">{list[0]}</p>}
-                    {unpriced.includes(item.id) && <p className="mt-2 text-sm text-gold">Harga vendor ini dikonfirmasi tim.</p>}
-                    {(addons[item.id]?.length ?? 0) > 0 && (
+                    {!auto && unpriced.includes(item.id) && <p className="mt-2 text-sm text-gold">Harga vendor ini dikonfirmasi tim.</p>}
+                    {!auto && (addons[item.id]?.length ?? 0) > 0 && (
                       <fieldset className="mt-3 border-t border-gold/20 pt-3">
                         <legend className="sr-only">Layanan tambahan {item.name}</legend>
                         <p className="text-xs uppercase tracking-[.15em] text-lav/60">Layanan tambahan</p>
@@ -144,9 +203,11 @@ export default function Kalkulator() {
         </ul>
 
         <p className="mt-6 text-xs text-lav/60">{PRICING.verified ? "" : PRICING.note}</p>
-        <div className="mt-6 text-center">
-          <Button href={wa} external size="lg"><MessageCircle className="h-5 w-5" /> Kirim ke WhatsApp</Button>
-        </div>
+        {ready && (
+          <div className="mt-6 text-center">
+            <Button href={wa} external size="lg"><MessageCircle className="h-5 w-5" /> Kirim ke WhatsApp</Button>
+          </div>
+        )}
       </Container>
     </section>
   );
