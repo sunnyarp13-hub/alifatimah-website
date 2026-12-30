@@ -35,7 +35,7 @@ export default function Header() {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm transition hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
+                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm transition xl:px-3 hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
                 {n.label}
               </Link>
             );

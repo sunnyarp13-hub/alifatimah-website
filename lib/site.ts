@@ -68,6 +68,7 @@ export const NAV = [
   { href: "/", label: "Beranda" },
   { href: "/tentang", label: "Tentang" },
   { href: "/paket", label: "Paket" },
+  { href: "/kalkulator", label: "Kalkulator" },
   { href: "/showcase", label: "Showcase" },
   { href: "/undangan", label: "Undangan Digital" },
   { href: "/faq", label: "FAQ" },
