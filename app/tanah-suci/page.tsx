@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Accordion from "@/components/Accordion";
 import BookingTanahSuci from "@/components/BookingTanahSuci";
+import TanahSuciArches from "@/components/TanahSuciArches";
 import { waText } from "@/components/Program";
 import { Button, Container, SectionHead } from "@/components/ui";
 import { SEDEKAH_ACCOUNT } from "@/lib/programs";
@@ -53,25 +54,19 @@ const FAQ = [
 export default function TanahSuciPage() {
   return (
     <>
-      <section className="bg-ink pb-20 pt-12 sm:pt-20">
+      <section className="star-pattern overflow-hidden bg-gradient-to-b from-night via-ink to-ink pb-20 pt-12 text-center sm:pt-16">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div className="text-center lg:text-left">
-              <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Program Spesial Menjelang Ramadan</p>
-              <h1 className="mt-4 text-5xl sm:text-6xl">Nikah di <em className="text-gold">Tanah Suci</em></h1>
-              <p className="mt-5 text-lg leading-relaxed text-lav/80">{description}</p>
-              <p className="mt-8 text-sm uppercase tracking-[.2em] text-gold">Mulai dari</p>
-              <p className="mt-1 font-serif text-5xl text-gold">{TANAH_SUCI.price}</p>
-              <p className="mt-2 text-lav/80">untuk {TANAH_SUCI.people}</p>
-              {!TANAH_SUCI.verified && <p className="mt-2 text-sm text-white/60">{PRICING.note}</p>}
-              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <Button href="#booking" size="lg">Daftar / Booking</Button>
-                <Button href={WA} external variant="ghost" size="lg">Konsultasi lewat WhatsApp</Button>
-              </div>
-            </div>
-            <Image src={POSTER} width={1080} height={1350} priority sizes="(min-width: 1024px) 28rem, 90vw"
-              alt={`Poster ${TANAH_SUCI.title}, mulai ${TANAH_SUCI.price} untuk 6 orang`}
-              className="mx-auto w-full max-w-md rounded-3xl border border-gold/30" />
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Program Spesial Menjelang Ramadan</p>
+          <h1 className="mt-4 text-5xl sm:text-7xl">Nikah di <em className="text-gold">Tanah Suci</em></h1>
+          <p className="mx-auto mb-12 mt-5 max-w-xl text-lg leading-relaxed text-lav/80">{description}</p>
+          <TanahSuciArches />
+          <p className="mt-12 text-sm uppercase tracking-[.2em] text-gold">Mulai dari</p>
+          <p className="mt-1 font-serif text-5xl text-gold sm:text-6xl">{TANAH_SUCI.price}</p>
+          <p className="mt-2 text-lav/80">untuk {TANAH_SUCI.people}</p>
+          {!TANAH_SUCI.verified && <p className="mt-2 text-sm text-white/60">{PRICING.note}</p>}
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button href="#booking" size="lg">Daftar / Booking</Button>
+            <Button href={WA} external variant="ghost" size="lg">Konsultasi lewat WhatsApp</Button>
           </div>
         </Container>
       </section>
@@ -126,6 +121,11 @@ export default function TanahSuciPage() {
             </div>
           )}
 
+          <h2 className="mb-5 mt-16 text-center text-4xl">Poster untuk dibagikan</h2>
+          <Image src={POSTER} width={1080} height={1350} sizes="(min-width: 768px) 28rem, 90vw"
+            alt={`Poster ${TANAH_SUCI.title}, mulai ${TANAH_SUCI.price} untuk 6 orang`}
+            className="mx-auto w-full max-w-md rounded-3xl border border-gold/30" />
+
           <h2 className="mb-5 mt-16 text-center text-4xl">Pertanyaan yang sering ditanyakan</h2>
           <Accordion items={FAQ.map(([q, a]) => ({ key: q, label: q, body: a }))} />
 
@@ -133,6 +133,12 @@ export default function TanahSuciPage() {
             <p className="mb-5 text-lg text-lav/80">Ajak calon pasangan dan orang tua, lalu konsultasikan bersama kami.</p>
             <Button href={WA} external size="lg">Konsultasi lewat WhatsApp</Button>
           </div>
+          <p className="mt-10 text-center text-xs text-white/40">
+            Foto Ka’bah:{" "}
+            <a className="underline" href="https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg" target="_blank" rel="noopener noreferrer">Adli Wahid</a>,{" "}
+            <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (dipotong).
+            Foto Kubah Hijau: TheHadiRahim, CC0. Sumber: Wikimedia Commons.
+          </p>
         </Container>
       </section>
     </>
