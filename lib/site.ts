@@ -1,4 +1,5 @@
 import { PROGRAMS } from "./programs";
+import { TANAH_SUCI } from "./tanah-suci";
 
 /**
  * HARGA — SATU-SATUNYA TEMPAT untuk mengubah harga di seluruh website.
@@ -83,6 +84,7 @@ export const NAV = [
   { href: "/showcase", label: "Showcase" },
   { href: "/program", label: "5 Program Solusi", children: PROGRAMS },
   { href: "/undangan", label: "Undangan Digital" },
+  { href: TANAH_SUCI.href, label: TANAH_SUCI.title, highlight: true },
   { href: "/faq", label: "FAQ" },
   { href: "/kontak", label: "Kontak" },
 ] as const;
