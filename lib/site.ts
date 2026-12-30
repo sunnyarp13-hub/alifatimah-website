@@ -47,6 +47,15 @@ export const SITE = {
   partners: ["Sakinah Hive"],
 } as const;
 
+/**
+ * ALIFATIMAH AFFILIATE — gratis, satu tingkat, diproses manual oleh admin.
+ * Ubah besaran komisi di sini.
+ */
+export const AFFILIATE = {
+  commission: "Rp500.000",
+  packageLabel: `paket Intimate Wedding ${PRICING.short}`,
+} as const;
+
 export const WA_MESSAGES = {
   package:
     PRICING.verified
@@ -70,6 +79,7 @@ export const NAV = [
   { href: "/paket", label: "Paket" },
   { href: "/kalkulator", label: "Kalkulator" },
   { href: "/showcase", label: "Showcase" },
+  { href: "/affiliate", label: "Affiliate" },
   { href: "/undangan", label: "Undangan Digital" },
   { href: "/faq", label: "FAQ" },
   { href: "/kontak", label: "Kontak" },
