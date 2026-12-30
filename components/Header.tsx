@@ -26,16 +26,17 @@ export default function Header() {
           <Image src="/images/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" priority />
           <span className="whitespace-nowrap leading-tight">
             <b className="block font-serif text-xl">Alifatimah</b>
-            <small className="block text-[10px] uppercase tracking-[.18em] text-gold">Islamic Wedding Organizer</small>
+            <small className="block text-[10px] uppercase tracking-[.18em] text-gold xl:hidden">Islamic Wedding Organizer</small>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navigasi utama">
           {NAV.map((n) => {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+            const highlight = "highlight" in n;
             const link = (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} onClick={(e) => e.currentTarget.blur()}
-                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm transition hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
+                className={`whitespace-nowrap rounded-full py-2 text-sm transition hover:text-gold ${highlight ? "mx-1 border border-gold/60 px-3 text-gold" : `px-2 ${active ? "text-gold" : "text-white/80"}`}`}>
                 {n.label}
               </Link>
             );
@@ -75,7 +76,7 @@ export default function Header() {
         <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gold/20 bg-ink px-5 pb-6 pt-2 xl:hidden" aria-label="Navigasi seluler">
           {NAV.map((n) => (
             <div key={n.href} className="border-b border-white/10">
-              <Link href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lg text-white/90">{n.label}</Link>
+              <Link href={n.href} onClick={() => setOpen(false)} className={`block py-3 text-lg ${"highlight" in n ? "text-gold" : "text-white/90"}`}>{n.label}</Link>
               {"children" in n && (
                 <ul className="pb-2 pl-4">
                   {n.children.map((c) => (
