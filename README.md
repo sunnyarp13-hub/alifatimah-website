@@ -27,3 +27,14 @@ Semua teks, harga, kontak, dan link ada di `lib/site.ts`
   atau di Environment Variables Vercel. Selama kosong, di Vercel dipakai alamat `*.vercel.app` dan baris "Website"
   di footer dan Kontak disembunyikan. Dipakai untuk sitemap, robots, dan metadata.
 - Video showcase (±10 MB) sebaiknya dipindah ke YouTube/hosting video untuk produksi.
+
+## 1 SHAF (ta'aruf)
+
+Halaman: `/shaf`, `/shaf/daftar`, `/shaf/cv` (tautan pribadi peserta), `/shaf/admin`.
+Kode: `app/shaf`, `components/shaf`, `lib/shaf`, `app/api/shaf`.
+
+Sebelum dipakai online:
+
+1. Jalankan `supabase/shaf.sql` sekali di Supabase (SQL Editor).
+2. Pastikan `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, dan `ADMIN_PASSWORD` sudah diisi di Vercel.
+3. Opsional, untuk `shaf.alifatimah.com`: tambahkan domain itu di Vercel dan buat record DNS sesuai petunjuk Vercel.

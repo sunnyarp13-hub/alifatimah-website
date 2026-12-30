@@ -20,7 +20,7 @@ const FILE = path.join(process.cwd(), ".data", "undangan.json");
 
 export class StoreOff extends Error {}
 
-async function rest(query: string, init: RequestInit = {}, prefer = "return=minimal") {
+export async function rest(query: string, init: RequestInit = {}, prefer = "return=minimal") {
   const res = await fetch(`${SUPABASE}/rest/v1/${query}`, {
     ...init,
     cache: "no-store",
@@ -35,7 +35,7 @@ interface PresentRow { slug: string; name_key: string; name: string; count: numb
 interface PhotoRow { slug: string; n: number; data: string; version: number; x?: number; y?: number }
 export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
 type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[]; foto?: PhotoRow[] };
-const online = () => {
+export const online = () => {
   if (SUPABASE && SECRET) return true;
   // Di Vercel sistem file tidak menetap, jadi tanpa database fitur ini dimatikan.
   if (process.env.VERCEL) throw new StoreOff();

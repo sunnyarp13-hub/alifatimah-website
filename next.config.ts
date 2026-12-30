@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       { source: "/undangan/:slug([a-z0-9-]+)/tamu", destination: "/undangan/u/:slug/tamu" },
     ];
   },
+  // Subdomain 1 SHAF: shaf.alifatimah.com membuka halaman /shaf.
+  async redirects() {
+    return [{ source: "/", has: [{ type: "host", value: "shaf.alifatimah.com" }], destination: "/shaf", permanent: false }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

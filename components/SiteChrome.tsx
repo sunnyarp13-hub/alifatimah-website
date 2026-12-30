@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
-/** Menyembunyikan header/footer/CTA situs pada halaman undangan tamu yang tampil penuh. */
+/** Menyembunyikan header/footer/CTA situs pada halaman undangan tamu dan 1 SHAF yang tampil penuh. */
 function Chrome({ children }: { children: ReactNode }) {
-  return usePathname().startsWith("/undangan/") ? null : children;
+  return /^\/(undangan\/|shaf)/.test(usePathname()) ? null : children;
 }
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
