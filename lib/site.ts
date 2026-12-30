@@ -84,7 +84,7 @@ export const NAV = [
   { href: "/showcase", label: "Showcase" },
   { href: "/program", label: "5 Program Solusi", children: PROGRAMS },
   { href: "/undangan", label: "Undangan Digital" },
-  { href: TANAH_SUCI.href, label: TANAH_SUCI.title, highlight: true },
+  { href: TANAH_SUCI.href, label: TANAH_SUCI.title },
   { href: "/faq", label: "FAQ" },
   { href: "/kontak", label: "Kontak" },
 ] as const;
