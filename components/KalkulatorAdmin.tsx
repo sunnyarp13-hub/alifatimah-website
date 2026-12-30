@@ -76,9 +76,10 @@ export default function KalkulatorAdmin() {
                 {REGIONS.map((r, i) => <option key={r} value={i}>{r}</option>)}
               </select>
             </label>
-            <label className="text-sm font-medium">Nama vendor, satu per baris
+            <label className="text-sm font-medium">Vendor, satu per baris
               <textarea rows={12} className={`${field} mt-1`} value={text} onChange={(e) => setText(e.target.value)} />
             </label>
+            <p className="text-xs text-muted">Kalau ganti vendor ini harga berubah, tulis selisihnya setelah garis tegak. Contoh: <b>Nama Vendor | 500000</b> (lebih mahal) atau <b>Nama Vendor | -250000</b> (lebih murah). Katering diisi selisih per pax. Tambahan (entertain, hantaran, souvenir) diisi harganya.</p>
             <p className="text-xs text-muted">Daftar ini dilihat klien. Jangan isi nomor HP, harga vendor, atau catatan internal.</p>
             <button type="submit" className={button} disabled={busy || !dirty}>Simpan</button>
           </form>

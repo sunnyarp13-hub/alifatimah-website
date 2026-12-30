@@ -4,15 +4,15 @@ import { PRICING } from "@/lib/site";
 import Kalkulator from "@/components/Kalkulator";
 
 export const metadata: Metadata = {
-  title: "Kalkulator Wedding",
-  description: "Hitung estimasi biaya pernikahan Intimate (100–300 pax) atau Signature (di atas 300 pax) dan pilih vendornya.",
+  title: "Hitung Budget Intimate Wedding",
+  description: "Hitung estimasi biaya Intimate Wedding 100–300 pax dan pilih sendiri vendornya.",
 };
 
 export default function KalkulatorPage() {
   return (
     <>
-      <PageHero eyebrow="Kalkulator Wedding" title={<>Hitung <em>Hari Bahagiamu</em></>}
-        text={`Pilih Intimate atau Signature, lalu hitung dari budget atau racik sendiri. Paket 100 pax ${PRICING.short}.`} />
+      <PageHero eyebrow="Intimate Wedding" title={<>Hitung Budget <em>Intimate Wedding</em> Anda</>}
+        text={`Paket 100 pax ${PRICING.short}. Ganti vendor sesuai selera, harganya langsung terhitung.`} />
       <Kalkulator />
     </>
   );
