@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { NoTable, cleanList, getVendors, publicVendors, saveVendors } from "@/lib/kalkulator-store";
+import { NoTable, cleanList, getVendors, saveVendors, vendorNames } from "@/lib/kalkulator-store";
 import { adminReady, isAdmin } from "@/lib/undangan/codes";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
 import { VENDORS, type Vendors } from "@/lib/vendors";
@@ -7,10 +7,10 @@ import { VENDORS, type Vendors } from "@/lib/vendors";
 const broken = (e: unknown) =>
   e instanceof NoTable ? fail(503, "Tabel kalkulator belum dibuat di Supabase.") : storeError(e);
 
-/** Untuk halaman klien: nama dan harga publish saja. */
+/** Untuk halaman klien: nama vendor saja, tanpa harga. */
 export async function GET() {
   await connection();
-  try { return Response.json({ vendors: publicVendors(await getVendors()) }); }
+  try { return Response.json({ vendors: vendorNames(await getVendors()) }); }
   catch (e) { return broken(e); }
 }
 

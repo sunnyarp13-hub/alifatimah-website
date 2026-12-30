@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { Button, Check, Container, MessageCircle } from "@/components/ui";
 import { PRICING, SITE } from "@/lib/site";
-import { VENDORS, type Vendors } from "@/lib/vendors";
+import type { Vendors } from "@/lib/vendors";
 
-const BASE = 21_000_000;
 const MIN = 100;
 const MAX = 300;
 
@@ -22,41 +21,45 @@ const SERVICES: { id: keyof Vendors; name: string; detail: string }[] = [
 ];
 
 const rp = (n: number) => "Rp" + n.toLocaleString("id-ID");
-const signed = (n: number) => (n > 0 ? "+" : "−") + rp(Math.abs(n));
 const field = "w-full rounded-xl border border-gold/30 bg-night px-4 py-3 text-white";
 
 export default function Kalkulator() {
   const [paxText, setPax] = useState("");
   // Nama vendor yang dipilih per layanan; kosong berarti vendor bawaan paket.
   const [chosen, setChosen] = useState<Record<string, string>>({});
-  const [vendors, setVendors] = useState<Vendors>(VENDORS);
+  const [vendors, setVendors] = useState<Record<keyof Vendors, string[]> | null>(null);
+  const [result, setResult] = useState<{ query: string; total: number; unpriced: string[] } | null>(null);
+  const [failed, setFailed] = useState(false);
 
-  // Daftar yang disimpan lewat /kalkulator/admin; bila tidak terbaca, pakai daftar bawaan.
   useEffect(() => {
     fetch("/api/kalkulator", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data?.vendors && setVendors(data.vendors))
-      .catch(() => {});
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => setVendors(data.vendors))
+      .catch(() => setFailed(true));
   }, []);
 
   const pax = Math.min(MAX, Math.max(MIN, Math.floor(Number(paxText) || MIN)));
-  const rows = SERVICES.map((item) => {
-    const list = vendors[item.id];
-    const base = list[0];
-    const picked = list.find((v) => v.name === chosen[item.id]) ?? base;
-    const changed = picked.name !== base.name;
-    // Ganti vendor = harga vendor bawaan dikeluarkan, harga vendor pilihan dimasukkan.
-    const known = !changed || (picked.price !== null && base.price !== null);
-    const diff = changed && known ? (picked.price! - base.price!) * (item.id === "katering" ? MIN : 1) : 0;
-    return { item, list, picked, changed, known, diff };
-  });
-  const catering = rows.find((r) => r.item.id === "katering")!;
-  // Tamu di atas 100 dihitung memakai harga per pax katering yang dipilih.
-  const perPax = (catering.known ? catering.picked.price : catering.list[0].price) ?? 75_000;
-  const total = BASE + (pax - MIN) * perPax + rows.reduce((a, r) => a + r.diff, 0);
-  const unpriced = rows.filter((r) => !r.known).length;
+  const query = JSON.stringify({ pax, chosen });
+  const changed = Object.keys(chosen).length > 0;
+
+  // Total dihitung di server; jeda singkat agar tidak mengirim tiap ketikan.
+  useEffect(() => {
+    const stop = new AbortController();
+    const timer = setTimeout(() => {
+      fetch("/api/kalkulator/hitung", { method: "POST", headers: { "Content-Type": "application/json" }, body: query, signal: stop.signal })
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => { setResult({ query, ...data }); setFailed(false); })
+        .catch(() => { if (!stop.signal.aborted) setFailed(true); });
+    }, 250);
+    return () => { clearTimeout(timer); stop.abort(); };
+  }, [query]);
+
+  const fresh = result?.query === query ? result : null;
+  // Tanpa ganti vendor, total paket bisa ditampilkan langsung.
+  const total = fresh?.total ?? (changed ? result?.total : 21_000_000 + (pax - MIN) * 75_000);
+  const unpriced = fresh?.unpriced ?? [];
   const wa = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.\nJumlah: ${pax} pax\n${rows.map((r) => `- ${r.item.name}: ${r.picked.name}`).join("\n")}\nEstimasi: ${rp(total)}${unpriced ? ` (${unpriced} vendor pengganti belum ada harganya)` : ""}`,
+    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.\nJumlah: ${pax} pax\n${SERVICES.map((s) => `- ${s.name}: ${chosen[s.id] ?? vendors?.[s.id][0] ?? "sesuai paket"}`).join("\n")}${fresh ? `\nEstimasi: ${rp(fresh.total)}` : ""}${unpriced.length ? ` (${unpriced.length} vendor pengganti dikonfirmasi tim)` : ""}`,
   )}`;
 
   return (
@@ -65,38 +68,42 @@ export default function Kalkulator() {
         <label className="text-sm text-lav/80">Jumlah tamu ({MIN}–{MAX} pax)
           <input className={`${field} mt-1`} type="number" inputMode="numeric" min={MIN} max={MAX} placeholder={String(MIN)}
             value={paxText} onChange={(e) => setPax(e.target.value)} onBlur={() => paxText && setPax(String(pax))} />
-          <span className="mt-1 block text-xs text-lav/60">Tambahan katering {rp(perPax)} per pax. Lebih dari {MAX} tamu, hubungi kami.</span>
+          <span className="mt-1 block text-xs text-lav/60">Lebih dari {MAX} tamu, hubungi kami.</span>
         </label>
 
         <div className="sticky top-16 z-10 mt-6 rounded-3xl border border-gold/40 bg-night p-5 text-center" aria-live="polite">
           <small className="text-xs uppercase tracking-[.2em] text-lav/60">Estimasi {pax} pax, all in</small>
-          <strong className="gold-text block font-serif text-4xl">{rp(total)}</strong>
-          {unpriced > 0 && <p className="mt-1 text-xs text-lav/70">{unpriced} vendor pengganti belum ada harganya.</p>}
+          <strong className="gold-text block font-serif text-4xl">{total === undefined ? "Menghitung…" : rp(total)}</strong>
+          {failed && <p className="mt-1 text-xs text-lav/70">Gagal menghitung. Periksa koneksi lalu muat ulang.</p>}
+          {unpriced.length > 0 && <p className="mt-1 text-xs text-lav/70">{unpriced.length} vendor pengganti harganya dikonfirmasi tim.</p>}
         </div>
 
         <ul className="mt-6 space-y-3">
-          {rows.map(({ item, list, picked, changed, known, diff }) => (
-            <li key={item.id} className="rounded-2xl border border-gold/20 bg-night p-4">
-              <div className="flex items-start gap-3">
-                <Check className="mt-1 h-5 w-5 shrink-0 text-gold" />
-                <div className="min-w-0 flex-1">
-                  <b>{item.name}</b>
-                  <p className="text-sm text-lav/70">{item.detail}</p>
-                  {list.length > 1 ? (
-                    <select className={`${field} mt-3 text-sm`} aria-label={`Vendor ${item.name}`} value={picked.name}
-                      onChange={(e) => setChosen({ ...chosen, [item.id]: e.target.value })}>
-                      {list.map((v, i) => <option key={v.name} value={v.name}>{v.name}{i === 0 ? " (bawaan paket)" : ""}</option>)}
-                    </select>
-                  ) : <p className="mt-2 text-sm text-gold">{picked.name}</p>}
-                  {changed && (
-                    <p className="mt-2 text-sm text-gold">
-                      {!known ? "Harga vendor ini dikonfirmasi tim." : diff === 0 ? "Harga tetap." : `Harga berubah ${signed(diff)}.`}
-                    </p>
-                  )}
+          {SERVICES.map((item) => {
+            const list = vendors?.[item.id] ?? [];
+            return (
+              <li key={item.id} className="rounded-2xl border border-gold/20 bg-night p-4">
+                <div className="flex items-start gap-3">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-gold" />
+                  <div className="min-w-0 flex-1">
+                    <b>{item.name}</b>
+                    <p className="text-sm text-lav/70">{item.detail}</p>
+                    {list.length > 1 ? (
+                      <select className={`${field} mt-3 text-sm`} aria-label={`Vendor ${item.name}`} value={chosen[item.id] ?? list[0]}
+                        onChange={(e) => {
+                          const next = { ...chosen, [item.id]: e.target.value };
+                          if (e.target.value === list[0]) delete next[item.id];
+                          setChosen(next);
+                        }}>
+                        {list.map((name, i) => <option key={name} value={name}>{name}{i === 0 ? " (bawaan paket)" : ""}</option>)}
+                      </select>
+                    ) : list[0] && <p className="mt-2 text-sm text-gold">{list[0]}</p>}
+                    {unpriced.includes(item.id) && <p className="mt-2 text-sm text-gold">Harga vendor ini dikonfirmasi tim.</p>}
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
 
         <p className="mt-6 text-xs text-lav/60">{PRICING.verified ? "" : PRICING.note}</p>

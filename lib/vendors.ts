@@ -6,18 +6,23 @@
  */
 export type Vendor = { name: string; price: number | null; cost?: number | null };
 
-const one = (name: string, price: number): Vendor[] => [{ name, price }];
+// File ini hanya dipakai server, supaya harga tidak ikut terkirim ke halaman klien.
+const list = (name: string, price: number, ...others: (string | [string, number])[]): Vendor[] => [
+  { name, price },
+  ...others.map((o) => (typeof o === "string" ? { name: o, price: null } : { name: o[0], price: o[1] })),
+];
+const MUA = ["Syar’i Wedding Bandung", "Yuyun Make Up", "ERN Wedding"];
 
 export const VENDORS = {
-  venue: one("Venue pilihan", 0),
-  katering: one("Sesuai paket", 75_000),
-  dekorasi: one("White Clover", 4_000_000),
-  mua: [...one("Adel Bandung", 4_000_000), ...one("Desivilla", 5_000_000)],
-  ortu: one("Sesuai paket", 1_500_000),
-  foto: one("Sesuai paket", 1_500_000),
-  wcc: one("Sesuai paket", 500_000),
-  mc: one("Sesuai paket", 1_000_000),
-  wo: one("Alifatimah", 1_000_000),
+  venue: list("Venue pilihan", 0),
+  katering: list("Sesuai paket", 75_000, "Heni Catering", "Sino Catering Bandung", "Destiny Catering", "Minity Catering", "Resep Bunda Catering", "Dapur Kartika"),
+  dekorasi: list("White Clover", 4_000_000, "Glowing Art Decoration", "Annisa Wedding & Dekorasi", "Spechelle Decoration", "Ani Zainuddin Decoration", "Resep Bunda Decoration"),
+  mua: list("Adel Bandung", 4_000_000, ["Desivilla", 5_000_000], ...MUA, "Riasti Salon"),
+  ortu: list("Sesuai paket", 1_500_000, "Adel Bandung", "Desivilla", ...MUA),
+  foto: list("Sesuai paket", 1_500_000, "Lemia Project", "MATEHA Production", "Serasa Studio", "Lankah Photography", "Tokofoto.co", "Global Pesta"),
+  wcc: list("Sesuai paket", 500_000, "Tillwemet", "Kupunyastory", "The Vow Press", "Mimorylens", "Wedco Creator", "Framed Chapters"),
+  mc: list("Sesuai paket", 1_000_000, "Rizal Sastra", "Agung Wibisono", "Andri M. Baihaqi", "Luqman Oktaviana", "Fanny Naftalena", "Mia Audina"),
+  wo: list("Alifatimah", 1_000_000),
 };
 
 export type Vendors = Record<keyof typeof VENDORS, Vendor[]>;
