@@ -17,9 +17,12 @@ export const PROGRAMS = [
 ] as const;
 
 /**
- * Rekening donasi Sedekah Nikah. Isi dari data resmi, contoh:
- * { bank: "BSI", number: "…", holder: "…" }. Selama null, halaman mengarahkan donatur ke admin.
+ * Rekening donasi Sedekah Nikah. Periksa ulang dengan data resmi sebelum mengubah.
  */
-export const SEDEKAH_ACCOUNT: { bank: string; number: string; holder: string } | null = null;
+export const SEDEKAH_ACCOUNT: { bank: string; number: string; holder: string } | null = {
+  bank: "Bank Syariah Indonesia (BSI)",
+  number: "7840000448",
+  holder: "PT Alifatimah Perdana Grup",
+};
 
 export type Program = (typeof PROGRAMS)[number];
