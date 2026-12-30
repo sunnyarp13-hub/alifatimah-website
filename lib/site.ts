@@ -43,7 +43,6 @@ export const SITE = {
   instagramHandle: "@alifatimah.wo",
   whatsappNumber: "6281111118886",
   whatsappDisplay: "081111118886",
-  formUrl: "https://forms.gle/7WRQ7kTh9vHJdNCN9",
   price: PRICING.amount,
   pax: 100,
   showcaseSeats: 5,
@@ -68,8 +67,8 @@ export const WA_MESSAGES = {
     "Halo Alifatimah, saya ingin konsultasi mengenai paket intimate wedding dan Wedding Showcase.",
   shaf:
     "Halo Alifatimah, saya ingin dikabari saat Satu Shaf sudah dibuka.",
-  formHelp:
-    "Halo Alifatimah, saya mengalami kendala saat mengisi formulir pendaftaran Wedding Showcase. Mohon bantuannya.",
+  showcase:
+    "Halo Alifatimah, saya ingin daftar Wedding Showcase. Mohon info jadwal dan konfirmasinya.",
 } as const;
 
 export function waLink(key: keyof typeof WA_MESSAGES = "general") {
@@ -120,6 +119,6 @@ export const FAQS = [
   { q: "Paket ini untuk berapa orang?", a: "Paket ini untuk kapasitas 100 pax." },
   { q: "Apakah bisa konsultasi sebelum booking?", a: "Bisa. Kamu dapat berkonsultasi lewat WhatsApp di 081111118886, atau bertemu langsung dengan tim kami melalui program Wedding Showcase." },
   { q: "Apakah bisa request konsep dekorasi?", a: "Paket sudah mencakup dekorasi sesuai rincian di bagian Dekorasi. Jika kamu punya referensi konsep, sampaikan saat konsultasi; tim kami akan menjelaskan apa saja yang dapat disesuaikan." },
-  { q: "Bagaimana cara mengikuti Wedding Showcase?", a: "Klik tombol “Daftar Wedding Showcase” dan isi formulir konfirmasi kehadiran. Kapasitas maksimal hanya 5 pasangan. Jika ada kendala saat mengisi formulir, hubungi kami via WhatsApp." },
+  { q: "Bagaimana cara mengikuti Wedding Showcase?", a: "Klik tombol “Daftar Wedding Showcase” untuk daftar lewat WhatsApp. Jadwal dan konfirmasi kehadiran disampaikan oleh admin di sana. Kapasitas maksimal hanya 5 pasangan." },
   { q: "Bagaimana cara melakukan booking wedding?", a: "Mulailah dengan konsultasi via WhatsApp atau Wedding Showcase. Tim kami akan menjelaskan paket serta prosedur pemesanan secara rinci sebelum kamu memutuskan." },
 ] as const;
