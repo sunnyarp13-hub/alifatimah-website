@@ -345,3 +345,4 @@ export const VENDORS = {
   ]
  ]
 } satisfies Record<string, string[][]>;
+export type Vendors = Record<keyof typeof VENDORS, string[][]>;

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Check, Container, MessageCircle } from "@/components/ui";
 import { PRICING, SITE } from "@/lib/site";
-import { REGIONS, VENDORS } from "@/lib/vendors";
+import { REGIONS, VENDORS, type Vendors } from "@/lib/vendors";
 
 const BASE = 21_000_000;
 const PER_PAX = 75_000;
@@ -46,6 +46,15 @@ export default function Kalkulator() {
   const [off, setOff] = useState<string[]>([]);
   const [extras, setExtras] = useState<string[]>([]);
   const [chosen, setChosen] = useState<Record<string, string>>({});
+  const [vendors, setVendors] = useState<Vendors>(VENDORS);
+
+  // Daftar yang disimpan lewat /kalkulator/admin; bila tidak terbaca, pakai daftar bawaan.
+  useEffect(() => {
+    fetch("/api/kalkulator", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data?.vendors && setVendors(data.vendors))
+      .catch(() => {});
+  }, []);
 
   const t = TIERS[tier];
   const floor = priceFor(t.min);
@@ -70,8 +79,8 @@ export default function Kalkulator() {
     <select className={`${field} mt-3 text-sm`} aria-label={`Pilihan vendor ${key}`} value={chosen[id] ?? ""}
       onChange={(e) => setChosen({ ...chosen, [id]: e.target.value })}>
       <option value="">{key === "venue" ? "Artopia (sesuai paket)" : "Dipilihkan tim Alifatimah"}</option>
-      {chosen[id] && !VENDORS[key][region].includes(chosen[id]) && <option>{chosen[id]}</option>}
-      {VENDORS[key][region].map((v) => <option key={v}>{v}</option>)}
+      {chosen[id] && !vendors[key][region].includes(chosen[id]) && <option>{chosen[id]}</option>}
+      {vendors[key][region].map((v) => <option key={v}>{v}</option>)}
     </select>
   );
 
