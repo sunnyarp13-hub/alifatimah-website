@@ -31,7 +31,7 @@ export default function KontakPage() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Button href={SITE.formUrl} external size="lg">Daftar Wedding Showcase</Button>
+            <Button href={waLink("showcase")} external size="lg">Daftar Wedding Showcase</Button>
           </div>
         </Container>
       </section>
