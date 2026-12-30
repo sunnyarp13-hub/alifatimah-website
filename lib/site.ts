@@ -54,6 +54,8 @@ export const WA_MESSAGES = {
       : "Halo Alifatimah, saya tertarik dengan paket intimate wedding. Mohon info harga dan detail terbarunya.",
   general:
     "Halo Alifatimah, saya ingin konsultasi mengenai paket intimate wedding dan Wedding Showcase.",
+  shaf:
+    "Halo Alifatimah, saya ingin dikabari saat Satu Shaf sudah dibuka.",
   formHelp:
     "Halo Alifatimah, saya mengalami kendala saat mengisi formulir pendaftaran Wedding Showcase. Mohon bantuannya.",
 } as const;
