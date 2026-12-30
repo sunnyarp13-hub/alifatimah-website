@@ -1,0 +1,19 @@
+/**
+ * 5 PROGRAM SOLUSI — dipakai menu, halaman /program, dan halaman tiap program.
+ * Ubah `ready` menjadi true hanya bila programnya sudah fix. Selama belum,
+ * cukup tampil "Segera hadir" tanpa rincian.
+ */
+export const PROGRAMS = [
+  { href: "/program/tunai", title: "Tunai", when: "Dananya sudah siap", ready: true,
+    summary: "Pilih paket, bayar, lalu fokus mempersiapkan hari bahagiamu." },
+  { href: "/program/tabungan-berjangka", title: "Tabungan Berjangka", when: "Nikahnya masih lama", ready: false,
+    summary: "Menyiapkan biaya nikah sedikit demi sedikit." },
+  { href: "/program/affiliate", title: "Mitra Syiar / Affiliate", when: "Ingin menambah dana nikah", ready: true,
+    summary: "Rekomendasikan Alifatimah dan dapatkan komisi." },
+  { href: "/program/ndbk", title: "Nikah Dulu Bayar Kemudian", when: "Ingin menikah dulu", ready: true,
+    summary: "Bayar minimal 80% sebelum acara, sisanya dicicil." },
+  { href: "/program/sedekah-nikah", title: "Sedekah Nikah", when: "Untuk penghafal Al-Qur’an dan aktivis dakwah", ready: false,
+    summary: "Bantuan nikah bagi penghafal Al-Qur’an dan aktivis dakwah." },
+] as const;
+
+export type Program = (typeof PROGRAMS)[number];

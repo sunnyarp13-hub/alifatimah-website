@@ -33,11 +33,31 @@ export default function Header() {
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navigasi utama">
           {NAV.map((n) => {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
-            return (
-              <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined}
+            const link = (
+              <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} onClick={(e) => e.currentTarget.blur()}
                 className={`whitespace-nowrap rounded-full px-2 py-2 text-sm transition hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
                 {n.label}
               </Link>
+            );
+            if (!("children" in n)) return link;
+            return (
+              <div key={n.href} className="group relative flex items-center">
+                {link}
+                <span aria-hidden="true" className="text-[10px] text-gold">▾</span>
+                <div className="invisible absolute left-0 top-full pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="w-64 rounded-2xl border border-gold/30 bg-ink p-2 shadow-xl">
+                    {n.children.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} onClick={(e) => e.currentTarget.blur()}
+                          className={`block rounded-xl px-3 py-2.5 text-sm hover:bg-white/10 ${path === c.href ? "text-gold" : "text-white/85"}`}>
+                          {c.title}
+                          {!c.ready && <small className="ml-2 text-white/50">segera</small>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             );
           })}
           <Link href="/showcase" className="ml-2 whitespace-nowrap rounded-full bg-gradient-to-br from-[#f0cd82] to-gold px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">
@@ -52,9 +72,23 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-gold/20 bg-ink px-5 pb-6 pt-2 xl:hidden" aria-label="Navigasi seluler">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gold/20 bg-ink px-5 pb-6 pt-2 xl:hidden" aria-label="Navigasi seluler">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3 text-lg text-white/90">{n.label}</Link>
+            <div key={n.href} className="border-b border-white/10">
+              <Link href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lg text-white/90">{n.label}</Link>
+              {"children" in n && (
+                <ul className="pb-2 pl-4">
+                  {n.children.map((c) => (
+                    <li key={c.href}>
+                      <Link href={c.href} onClick={() => setOpen(false)} className="block py-2 text-white/70">
+                        {c.title}
+                        {!c.ready && <small className="ml-2 text-white/40">segera</small>}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           ))}
           <Link href="/showcase" onClick={() => setOpen(false)} className="mt-5 block rounded-full bg-gradient-to-br from-[#f0cd82] to-gold py-3 text-center font-semibold text-ink">
             Daftar Wedding Showcase

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AffiliateForm from "@/components/AffiliateForm";
+import Link from "next/link";
 import { PageHero } from "@/components/sections";
 import { Container, SectionHead } from "@/components/ui";
 import { AFFILIATE } from "@/lib/site";
@@ -29,7 +30,7 @@ const TERMS = [
 export default function AffiliatePage() {
   return (
     <>
-      <PageHero eyebrow="Alifatimah Affiliate" title={<>Bantu Orang Menikah, <em>Dapat Komisi</em></>}
+      <PageHero eyebrow="5 Program Solusi · Mitra Syiar" title={<>Bantu Orang Menikah, <em>Dapat Komisi</em></>}
         text={`Daftar gratis, rekomendasikan Alifatimah, dan dapatkan ${AFFILIATE.commission} untuk setiap closing ${AFFILIATE.packageLabel}.`} />
 
       <section className="on-light bg-[#faf6fc] py-20">
@@ -55,6 +56,9 @@ export default function AffiliatePage() {
           <ul className="grid list-disc gap-2 pl-5 leading-relaxed text-lav/80 marker:text-gold">
             {TERMS.map((t) => <li key={t}>{t}</li>)}
           </ul>
+          <p className="mt-12 text-center">
+            <Link href="/program" className="text-sm text-gold hover:underline">← Lihat 5 Program Solusi</Link>
+          </p>
         </Container>
       </section>
     </>

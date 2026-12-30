@@ -1,3 +1,5 @@
+import { PROGRAMS } from "./programs";
+
 /**
  * HARGA — SATU-SATUNYA TEMPAT untuk mengubah harga di seluruh website.
  * Semua teks harga (hero, paket, FAQ, WhatsApp, SEO, marquee) membaca dari sini.
@@ -79,8 +81,7 @@ export const NAV = [
   { href: "/paket", label: "Paket" },
   { href: "/kalkulator", label: "Kalkulator" },
   { href: "/showcase", label: "Showcase" },
-  { href: "/program", label: "Program" },
-  { href: "/affiliate", label: "Affiliate" },
+  { href: "/program", label: "5 Program Solusi", children: PROGRAMS },
   { href: "/undangan", label: "Undangan Digital" },
   { href: "/faq", label: "FAQ" },
   { href: "/kontak", label: "Kontak" },
