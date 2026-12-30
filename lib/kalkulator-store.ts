@@ -6,7 +6,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { StoreOff } from "@/lib/undangan/store";
-import { VENDORS, type Vendor, type Vendors } from "@/lib/vendors";
+import { ADDONS, VENDORS, type Addons, type Vendor, type Vendors } from "@/lib/vendors";
 
 const SUPABASE = process.env.SUPABASE_URL?.replace(/\/$/, "");
 const SECRET = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -46,12 +46,23 @@ export function cleanVendors(input: unknown): Vendors {
   })) as Vendors;
 }
 
+/** Bagian yang belum pernah disimpan memakai bawaan; daftar kosong tetap kosong. */
+export function cleanAddons(input: unknown): Addons {
+  const source = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  return Object.fromEntries((Object.keys(VENDORS) as (keyof Vendors)[]).map((key) =>
+    [key, source[key] === undefined ? (ADDONS[key] ?? []) : cleanList(source[key])])) as Addons;
+}
+
+export interface Data { vendors: Vendors; addons: Addons }
+/** Tersimpan sebagai satu objek: daftar vendor per bagian, ditambah kunci `addons`. */
+const cleanData = (raw: unknown): Data => ({ vendors: cleanVendors(raw), addons: cleanAddons((raw as { addons?: unknown } | null | undefined)?.addons) });
+
 /** Halaman klien hanya menerima nama vendor, tanpa harga apa pun. */
-export const vendorNames = (all: Vendors) =>
+export const vendorNames = (all: Vendors | Addons) =>
   Object.fromEntries(Object.entries(all).map(([key, list]) => [key, list.map((v) => v.name)])) as Record<keyof Vendors, string[]>;
 
 /** Ganti vendor = harga vendor bawaan dikeluarkan, harga vendor pilihan dimasukkan. Dihitung di server. */
-export function estimate(all: Vendors, pax: number, chosen: Record<string, unknown>) {
+export function estimate({ vendors: all, addons }: Data, pax: number, chosen: Record<string, unknown>, extras: Record<string, unknown>) {
   let diffs = 0;
   let perPax = 75_000;
   const unpriced: string[] = [];
@@ -63,7 +74,17 @@ export function estimate(all: Vendors, pax: number, chosen: Record<string, unkno
     else if (picked !== base) diffs += (picked.price! - base.price!) * (key === "katering" ? 100 : 1);
     if (key === "katering") perPax = (known ? picked.price : base.price) ?? perPax;
   }
-  return { total: 21_000_000 + (pax - 100) * perPax + diffs, unpriced };
+  const unpricedExtras: string[] = [];
+  for (const [key, list] of Object.entries(addons)) {
+    const picked = (extras[key] ?? {}) as Record<string, unknown>;
+    for (const item of list) {
+      if (!Object.hasOwn(picked, item.name)) continue;
+      const qty = Math.min(2000, Math.max(1, Math.floor(Number(picked[item.name]) || 1)));
+      if (item.price === null) unpricedExtras.push(`${key}:${item.name}`);
+      else diffs += item.price * qty;
+    }
+  }
+  return { total: 21_000_000 + (pax - 100) * perPax + diffs, unpriced, unpricedExtras };
 }
 
 async function rest(query: string, init: RequestInit = {}) {
@@ -83,19 +104,20 @@ async function rest(query: string, init: RequestInit = {}) {
 }
 const local = () => !(SUPABASE && SECRET) && !process.env.VERCEL;
 
-export async function getVendors(): Promise<Vendors> {
+export async function getData(): Promise<Data> {
   if (local()) {
-    try { return cleanVendors(JSON.parse(await readFile(FILE, "utf8"))); }
-    catch (e) { if ((e as NodeJS.ErrnoException).code === "ENOENT") return VENDORS; throw e; }
+    try { return cleanData(JSON.parse(await readFile(FILE, "utf8"))); }
+    catch (e) { if ((e as NodeJS.ErrnoException).code === "ENOENT") return cleanData({}); throw e; }
   }
-  return cleanVendors((await rest("kalkulator?id=eq.1&select=vendors"))[0]?.vendors);
+  return cleanData((await rest("kalkulator?id=eq.1&select=vendors"))[0]?.vendors);
 }
 
-export async function saveVendors(vendors: Vendors) {
+export async function saveData({ vendors, addons }: Data) {
+  const stored = { ...vendors, addons };
   if (local()) {
     await mkdir(path.dirname(FILE), { recursive: true });
-    await writeFile(FILE, JSON.stringify(vendors));
+    await writeFile(FILE, JSON.stringify(stored));
     return;
   }
-  await rest("kalkulator", { method: "POST", body: JSON.stringify({ id: 1, vendors, updated_at: new Date().toISOString() }) });
+  await rest("kalkulator", { method: "POST", body: JSON.stringify({ id: 1, vendors: stored, updated_at: new Date().toISOString() }) });
 }

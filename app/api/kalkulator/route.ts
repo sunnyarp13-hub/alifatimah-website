@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { NoTable, cleanList, getVendors, saveVendors, vendorNames } from "@/lib/kalkulator-store";
+import { NoTable, cleanList, getData, saveData, vendorNames } from "@/lib/kalkulator-store";
 import { adminReady, isAdmin } from "@/lib/undangan/codes";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
 import { VENDORS, type Vendors } from "@/lib/vendors";
@@ -10,7 +10,9 @@ const broken = (e: unknown) =>
 /** Untuk halaman klien: nama vendor saja, tanpa harga. */
 export async function GET() {
   await connection();
-  try { return Response.json({ vendors: vendorNames(await getVendors()) }); }
+  try { const { vendors, addons } = await getData();
+    return Response.json({ vendors: vendorNames(vendors), addons: vendorNames(addons) });
+  }
   catch (e) { return broken(e); }
 }
 
@@ -24,7 +26,7 @@ function refuse(request: Request) {
 export async function POST(request: Request) {
   const no = refuse(request);
   if (no) return no;
-  try { return Response.json({ vendors: await getVendors() }, { headers: { "Cache-Control": "no-store" } }); }
+  try { return Response.json(await getData(), { headers: { "Cache-Control": "no-store" } }); }
   catch (e) { return broken(e); }
 }
 
@@ -32,13 +34,15 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   const no = refuse(request);
   if (no) return no;
-  const body = await readBody(request, 20_000);
+  const body = await readBody(request, 40_000);
   const key = String(body?.key) as keyof Vendors;
   const list = cleanList(body?.list);
   if (!Object.hasOwn(VENDORS, key) || !list.length) return fail(400, "Minimal satu vendor dengan nama.");
   try {
-    const vendors = { ...(await getVendors()), [key]: list };
-    await saveVendors(vendors);
-    return Response.json({ vendors });
+    const data = await getData();
+    data.vendors[key] = list;
+    data.addons[key] = cleanList(body?.addons);
+    await saveData(data);
+    return Response.json(data);
   } catch (e) { return broken(e); }
 }

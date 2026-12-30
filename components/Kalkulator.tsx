@@ -28,19 +28,28 @@ export default function Kalkulator() {
   // Nama vendor yang dipilih per layanan; kosong berarti vendor bawaan paket.
   const [chosen, setChosen] = useState<Record<string, string>>({});
   const [vendors, setVendors] = useState<Record<keyof Vendors, string[]> | null>(null);
-  const [result, setResult] = useState<{ query: string; total: number; unpriced: string[] } | null>(null);
+  const [addons, setAddons] = useState<Record<string, string[]>>({});
+  // Layanan tambahan yang dicentang: bagian → nama → jumlah (teks dari kotak isian).
+  const [extras, setExtras] = useState<Record<string, Record<string, string>>>({});
+  const [result, setResult] = useState<{ query: string; total: number; unpriced: string[]; unpricedExtras: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch("/api/kalkulator", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => setVendors(data.vendors))
+      .then((data) => { setVendors(data.vendors); setAddons(data.addons ?? {}); })
       .catch(() => setFailed(true));
   }, []);
 
   const pax = Math.min(MAX, Math.max(MIN, Math.floor(Number(paxText) || MIN)));
-  const query = JSON.stringify({ pax, chosen });
-  const changed = Object.keys(chosen).length > 0;
+  const query = JSON.stringify({ pax, chosen, extras });
+  const changed = Object.keys(chosen).length > 0 || Object.values(extras).some((e) => Object.keys(e).length > 0);
+  const setExtra = (key: string, name: string, qty: string | null) => {
+    const next = { ...extras[key] };
+    if (qty === null) delete next[name];
+    else next[name] = qty;
+    setExtras({ ...extras, [key]: next });
+  };
 
   // Total dihitung di server; jeda singkat agar tidak mengirim tiap ketikan.
   useEffect(() => {
@@ -58,8 +67,10 @@ export default function Kalkulator() {
   // Tanpa ganti vendor, total paket bisa ditampilkan langsung.
   const total = fresh?.total ?? (changed ? result?.total : 21_000_000 + (pax - MIN) * 75_000);
   const unpriced = fresh?.unpriced ?? [];
+  const unpricedCount = unpriced.length + (fresh?.unpricedExtras.length ?? 0);
+  const added = SERVICES.flatMap((s) => Object.entries(extras[s.id] ?? {}).map(([name, qty]) => `- Tambahan ${s.name}: ${name} x${Math.max(1, Number(qty) || 1)}`));
   const wa = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.\nJumlah: ${pax} pax\n${SERVICES.map((s) => `- ${s.name}: ${chosen[s.id] ?? vendors?.[s.id][0] ?? "sesuai paket"}`).join("\n")}${fresh ? `\nEstimasi: ${rp(fresh.total)}` : ""}${unpriced.length ? ` (${unpriced.length} vendor pengganti dikonfirmasi tim)` : ""}`,
+    `Assalamualaikum Alifatimah, saya sudah hitung Intimate Wedding.\nJumlah: ${pax} pax\n${SERVICES.map((s) => `- ${s.name}: ${chosen[s.id] ?? vendors?.[s.id][0] ?? "sesuai paket"}`).join("\n")}${added.length ? `\n${added.join("\n")}` : ""}${fresh ? `\nEstimasi: ${rp(fresh.total)}` : ""}${unpricedCount ? ` (${unpricedCount} pilihan dikonfirmasi tim)` : ""}`,
   )}`;
 
   return (
@@ -75,7 +86,7 @@ export default function Kalkulator() {
           <small className="text-xs uppercase tracking-[.2em] text-lav/60">Estimasi {pax} pax, all in</small>
           <strong className="gold-text block font-serif text-4xl">{total === undefined ? "Menghitung…" : rp(total)}</strong>
           {failed && <p className="mt-1 text-xs text-lav/70">Gagal menghitung. Periksa koneksi lalu muat ulang.</p>}
-          {unpriced.length > 0 && <p className="mt-1 text-xs text-lav/70">{unpriced.length} vendor pengganti harganya dikonfirmasi tim.</p>}
+          {unpricedCount > 0 && <p className="mt-1 text-xs text-lav/70">{unpricedCount} pilihan harganya dikonfirmasi tim.</p>}
         </div>
 
         <ul className="mt-6 space-y-3">
@@ -99,6 +110,32 @@ export default function Kalkulator() {
                       </select>
                     ) : list[0] && <p className="mt-2 text-sm text-gold">{list[0]}</p>}
                     {unpriced.includes(item.id) && <p className="mt-2 text-sm text-gold">Harga vendor ini dikonfirmasi tim.</p>}
+                    {(addons[item.id]?.length ?? 0) > 0 && (
+                      <fieldset className="mt-3 border-t border-gold/20 pt-3">
+                        <legend className="sr-only">Layanan tambahan {item.name}</legend>
+                        <p className="text-xs uppercase tracking-[.15em] text-lav/60">Layanan tambahan</p>
+                        {addons[item.id].map((name) => {
+                          const qty = extras[item.id]?.[name];
+                          return (
+                            <div key={name} className="mt-2">
+                              <div className="flex min-h-11 items-center gap-3">
+                                <label className="flex flex-1 items-center gap-3 text-sm">
+                                  <input type="checkbox" className="h-5 w-5 shrink-0 accent-[#d6a84f]" checked={qty !== undefined}
+                                    onChange={(e) => setExtra(item.id, name, e.target.checked ? "1" : null)} />
+                                  {name}
+                                </label>
+                                {qty !== undefined && (
+                                  <input type="number" inputMode="numeric" min={1} max={2000} aria-label={`Jumlah ${name}`} value={qty}
+                                    className="w-20 rounded-xl border border-gold/30 bg-ink px-3 py-2 text-white"
+                                    onChange={(e) => setExtra(item.id, name, e.target.value)} />
+                                )}
+                              </div>
+                              {fresh?.unpricedExtras.includes(`${item.id}:${name}`) && <p className="text-xs text-gold">Harga dikonfirmasi tim.</p>}
+                            </div>
+                          );
+                        })}
+                      </fieldset>
+                    )}
                   </div>
                 </div>
               </li>

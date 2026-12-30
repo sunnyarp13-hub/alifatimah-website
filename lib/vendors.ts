@@ -25,4 +25,14 @@ export const VENDORS = {
   wo: list("Alifatimah", 1_000_000),
 };
 
+// Layanan tambahan per bagian. Harga per satuan; diisi lewat admin.
+const extra = (...names: string[]): Vendor[] => names.map((name) => ({ name, price: null }));
+
+export const ADDONS: Partial<Record<keyof typeof VENDORS, Vendor[]>> = {
+  dekorasi: extra("Tambahan kursi", "Tambahan meja"),
+  mua: extra("Baju orang tua tambahan", "Baju pagar ayu", "Baju pagar bagus"),
+  foto: extra("Cetak foto"),
+};
+
+export type Addons = Record<keyof typeof VENDORS, Vendor[]>;
 export type Vendors = Record<keyof typeof VENDORS, Vendor[]>;

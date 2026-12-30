@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import type { Vendor, Vendors } from "@/lib/vendors";
+import type { Addons, Vendor, Vendors } from "@/lib/vendors";
 
 const LABELS: Record<keyof Vendors, string> = {
   venue: "Venue", katering: "Katering (harga per pax)", dekorasi: "Dekorasi", mua: "MUA & busana pengantin",
@@ -25,6 +25,8 @@ export default function KalkulatorAdmin() {
   const [vendors, setVendors] = useState<Vendors | null>(null);
   const [cat, setCat] = useState<keyof Vendors>("mua");
   const [rows, setRows] = useState<Vendor[]>([]);
+  const [addons, setAddons] = useState<Addons | null>(null);
+  const [services, setServices] = useState<Vendor[]>([]);
   const [dirty, setDirty] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,21 +43,26 @@ export default function KalkulatorAdmin() {
     catch (e) { setMessage(e instanceof TypeError ? "Tidak ada koneksi. Coba lagi." : (e as Error).message); }
     finally { setBusy(false); }
   }
-  const show = (data: Vendors, c: keyof Vendors) => { setVendors(data); setCat(c); setRows(data[c]); setDirty(false); };
+  const show = (data: { vendors: Vendors; addons: Addons }, c: keyof Vendors) => {
+    setVendors(data.vendors); setAddons(data.addons); setCat(c); setRows(data.vendors[c]); setServices(data.addons[c]); setDirty(false);
+  };
   const move = (c: keyof Vendors) => {
-    if (vendors && (!dirty || confirm("Perubahan belum disimpan. Pindah saja?"))) { setMessage(""); show(vendors, c); }
+    if (vendors && addons && (!dirty || confirm("Perubahan belum disimpan. Pindah saja?"))) { setMessage(""); show({ vendors, addons }, c); }
   };
   const edit = (next: Vendor[]) => { setRows(next); setDirty(true); };
   const change = (i: number, patch: Partial<Vendor>) => edit(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
+  const editServices = (next: Vendor[]) => { setServices(next); setDirty(true); };
+  const changeService = (i: number, patch: Partial<Vendor>) => editServices(services.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+
   const login = (e: FormEvent) => {
     e.preventDefault();
-    run(async () => show((await call("POST")).vendors, cat));
+    run(async () => show(await call("POST"), cat));
   };
   const save = (e: FormEvent) => {
     e.preventDefault();
     run(async () => {
-      show((await call("PUT", { key: cat, list: rows })).vendors, cat);
+      show(await call("PUT", { key: cat, list: rows, addons: services }), cat);
       setMessage("Tersimpan. Halaman kalkulator sudah memakai data ini.");
     });
   };
@@ -107,6 +114,25 @@ export default function KalkulatorAdmin() {
             ))}
             <button type="button" className="rounded-full border border-deep/30 bg-white px-5 py-3 font-semibold" disabled={rows.length >= 20}
               onClick={() => edit([...rows, { name: "", price: null, cost: null }])}>+ Tambah vendor</button>
+
+            <h2 className="mt-4 text-2xl">Layanan tambahan</h2>
+            <p className="-mt-2 text-sm text-muted">Untuk kategori ini. Isi harga per satuan (per orang, per lembar, per buah).</p>
+            {services.map((r, i) => (
+              <fieldset key={i} className="grid gap-3 rounded-2xl bg-white p-4">
+                <label className="text-sm font-medium">Nama layanan
+                  <input required maxLength={80} className={`${field} mt-1`} value={r.name} onChange={(e) => changeService(i, { name: e.target.value })} />
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <Money label="Harga vendor" value={r.cost} onChange={(cost) => changeService(i, { cost })} />
+                  <Money label="Harga publish" value={r.price} onChange={(price) => changeService(i, { price })} />
+                </div>
+                <p className="text-sm text-muted">Margin: {r.price != null && r.cost != null ? <b>{rp(r.price - r.cost)}</b> : "isi kedua harga"}</p>
+                <button type="button" className="min-h-11 justify-self-end text-sm text-red-700 underline" onClick={() => confirm(`Hapus ${r.name || "layanan ini"}?`) && editServices(services.filter((_, j) => j !== i))}>Hapus</button>
+              </fieldset>
+            ))}
+            <button type="button" className="rounded-full border border-deep/30 bg-white px-5 py-3 font-semibold" disabled={services.length >= 20}
+              onClick={() => editServices([...services, { name: "", price: null, cost: null }])}>+ Tambah layanan</button>
+
             <button type="submit" className={button} disabled={busy || !dirty}>Simpan</button>
             <p className="text-xs text-muted">Klien hanya melihat nama vendor dan harga publish. Harga vendor hanya terbuka dengan kata sandi admin.</p>
           </form>
