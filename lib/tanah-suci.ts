@@ -10,3 +10,6 @@ export const TANAH_SUCI = {
   verified: false,
   people: "6 orang: calon pengantin dan 4 orang tua",
 } as const;
+
+/** Travel umroh (PPIU) rekanan. Isi nama travel di sini; selama kosong, formulir menampilkan "menyusul". */
+export const TRAVELS: readonly string[] = [];
