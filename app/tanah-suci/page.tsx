@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Accordion from "@/components/Accordion";
+import BookingTanahSuci from "@/components/BookingTanahSuci";
 import { waText } from "@/components/Program";
 import { Button, Container, SectionHead } from "@/components/ui";
+import { SEDEKAH_ACCOUNT } from "@/lib/programs";
 import { PRICING } from "@/lib/site";
 import { TANAH_SUCI } from "@/lib/tanah-suci";
 
@@ -16,6 +18,9 @@ export const metadata: Metadata = {
 };
 
 const WA = waText(`Halo Alifatimah, saya tertarik dengan program ${TANAH_SUCI.title}. Mohon info jadwal, harga, dan syaratnya.`);
+
+/** Rekening PT Alifatimah yang sama dengan halaman Sedekah Nikah. */
+const ACCOUNT = SEDEKAH_ACCOUNT;
 
 const REASONS = [
   ["Satu program, satu tim", "Umroh, akad, dan resepsi direncanakan bersama, tidak perlu mengurus satu per satu."],
@@ -59,7 +64,10 @@ export default function TanahSuciPage() {
               <p className="mt-1 font-serif text-5xl text-gold">{TANAH_SUCI.price}</p>
               <p className="mt-2 text-lav/80">untuk {TANAH_SUCI.people}</p>
               {!TANAH_SUCI.verified && <p className="mt-2 text-sm text-white/60">{PRICING.note}</p>}
-              <div className="mt-8"><Button href={WA} external size="lg">Konsultasi lewat WhatsApp</Button></div>
+              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <Button href="#booking" size="lg">Daftar / Booking</Button>
+                <Button href={WA} external variant="ghost" size="lg">Konsultasi lewat WhatsApp</Button>
+              </div>
             </div>
             <Image src={POSTER} width={1080} height={1350} priority sizes="(min-width: 1024px) 28rem, 90vw"
               alt={`Poster ${TANAH_SUCI.title}, mulai ${TANAH_SUCI.price} untuk 6 orang`}
@@ -102,6 +110,21 @@ export default function TanahSuciPage() {
               </div>
             ))}
           </div>
+
+          <div id="booking" className="mt-16 scroll-mt-24">
+            <h2 className="mb-5 text-center text-4xl">Daftar &amp; cek tanggal umroh</h2>
+            <BookingTanahSuci />
+          </div>
+
+          {ACCOUNT && (
+            <div className="mt-8 rounded-2xl border border-gold/30 bg-white/[.04] p-6 text-center">
+              <h2 className="text-3xl">Rekening Pembayaran</h2>
+              <p className="mt-3 text-lav/80">{ACCOUNT.bank}</p>
+              <p className="mt-1 select-all font-serif text-4xl">{ACCOUNT.number}</p>
+              <p className="mt-1 text-lav/80">a.n. {ACCOUNT.holder}</p>
+              <p className="mt-4 text-sm text-white/60">Transfer hanya setelah tanggal, travel, dan harga final dikonfirmasi tertulis oleh admin. Kirim bukti transfer lewat WhatsApp.</p>
+            </div>
+          )}
 
           <h2 className="mb-5 mt-16 text-center text-4xl">Pertanyaan yang sering ditanyakan</h2>
           <Accordion items={FAQ.map(([q, a]) => ({ key: q, label: q, body: a }))} />
