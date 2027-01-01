@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { waText } from "@/components/Program";
 import { Check, Container, SectionHead } from "@/components/ui";
 import { CATEGORIES, type Package } from "@/lib/paket";
@@ -52,6 +53,9 @@ export default function PaketKatalog({ packages }: { packages: Package[] }) {
           <div key={g.id} id={g.id} className="mb-16 scroll-mt-24 last:mb-0">
             <h2 className="text-center text-4xl text-deep">{g.title}</h2>
             <p className="mb-6 mt-2 text-center text-muted">{g.text}</p>
+            {g.photo && (
+              <Image {...g.photo} alt={`Foto paket ${g.title}`} sizes="(max-width: 768px) 100vw, 640px" className="mx-auto mb-8 h-auto max-h-80 w-auto max-w-full rounded-3xl" />
+            )}
             <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => <Card key={p.id} p={p} category={g.title} />)}
             </ul>
