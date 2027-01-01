@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { HALAL_TRIP } from "@/lib/halal-trip";
 import { NAV, SITE } from "@/lib/site";
 
 export default function Header() {
@@ -26,16 +27,16 @@ export default function Header() {
           <Image src="/images/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" priority />
           <span className="whitespace-nowrap leading-tight">
             <b className="block font-serif text-xl">Alifatimah</b>
-            <small className="block text-[10px] uppercase tracking-[.18em] text-gold">Islamic Wedding Organizer</small>
+            <small className="hidden text-[10px] uppercase tracking-[.18em] text-gold min-[440px]:block">Islamic Wedding Organizer</small>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Navigasi utama">
-          {NAV.map((n) => {
+          {NAV.filter((n) => n.href !== HALAL_TRIP.href).map((n) => {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             const link = (
               <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} onClick={(e) => e.currentTarget.blur()}
-                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm transition hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
+                className={`whitespace-nowrap rounded-full px-1.5 py-2 text-sm transition hover:text-gold ${active ? "text-gold" : "text-white/80"}`}>
                 {n.label}
               </Link>
             );
@@ -61,6 +62,11 @@ export default function Header() {
             );
           })}
         </nav>
+
+        <Link href={HALAL_TRIP.href} aria-current={path === HALAL_TRIP.href ? "page" : undefined} onClick={() => setOpen(false)}
+          className="ml-auto mr-1 whitespace-nowrap rounded-full bg-gradient-to-br from-[#f0cd82] to-gold px-3 py-2 text-xs font-semibold text-ink hover:brightness-110 sm:text-sm xl:ml-2 xl:mr-0">
+          {HALAL_TRIP.title}
+        </Link>
 
         <button className="rounded-lg p-2 xl:hidden" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open}
           onClick={() => setOpen(!open)}>
