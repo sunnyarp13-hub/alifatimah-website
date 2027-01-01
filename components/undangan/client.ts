@@ -9,6 +9,8 @@ export const STEP = "alifatimah-langkah";
 export const CODE = "alifatimah-kode";
 export const LINK = "alifatimah-tautan";
 export const ADMIN_SESSION = "alifatimah-admin";
+/** Undangan yang terakhir dikelola di HP ini, untuk tombol "Edit" di halaman undangannya. */
+export const MANAGED = "alifatimah-kelola";
 export type Owned = { slug: string; key: string };
 
 export function read(key: string): unknown {

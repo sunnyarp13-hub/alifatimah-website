@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { loadOwned, MANAGED, read, type Owned } from "./client";
 import type { SceneConfig } from "@/lib/scene/config";
 import { SLOT, type Details, vipLabel } from "@/lib/undangan/details";
 import { lookOf, lookVars } from "@/lib/undangan/looks";
@@ -12,6 +13,12 @@ import { useQuiet } from "./quiet";
 import { toPhotos, type ServerPhoto } from "./photos";
 import { PhotoCover } from "./PhotoTheme";
 import Qr, { checkInUrl, downloadQr } from "./Qr";
+
+const noWatch = () => () => {};
+/** Kunci kelola hanya ada di HP pemilik; tamu tidak punya, jadi tidak melihat apa pun. */
+function ownerKey(slug: string) {
+  return [read(MANAGED) as Owned | null, loadOwned()].find((o) => o?.slug === slug && typeof o.key === "string")?.key ?? "";
+}
 
 export type Ticket = { name: string; vip: boolean; vvip?: boolean; table: string; count: number; declined: boolean };
 
@@ -26,6 +33,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   const [sound, setSound] = useState(false);
   const uploaded = details.music === "upload";
   useQuiet(audio);
+  const mine = useSyncExternalStore(noWatch, () => ownerKey(slug), () => "");
 
   const ticketNote = ticket ? [coming > 0 ? `${coming} orang` : pax > 0 && `Undangan untuk ${pax} orang`, ticket.table && `Meja ${ticket.table}`].filter(Boolean).join(" · ") : "";
   function saveQr() {
@@ -67,6 +75,7 @@ export default function Invitation({ slug, to, pax, ticket, photos, design, deta
   return (
     <div className={lookFonts} style={lookVars(look)}>
       {uploaded && <audio ref={audio} src={`/api/undangan/${slug}/lagu`} loop preload="none" onPlay={() => setSound(true)} onPause={() => setSound(false)} />}
+      {mine && <a href={`/undangan/kelola/${slug}#k=${mine}`} className="fixed left-3 top-3 z-[70] inline-flex min-h-11 items-center rounded-full bg-gold px-4 text-sm font-semibold text-ink shadow-lg">✏️ Edit undangan</a>}
       {!opened ? (
         <div className="fixed inset-0 z-[60] bg-ink">
           <div className="mx-auto h-full max-w-md"><PhotoCover names={design} title={details.title} to={to} photo={pictures[SLOT.cover]} look={look} stickers={details.stickers} live onOpen={() => { setOpened(true); toggle(true); scrollTo(0, 0); }} /></div>

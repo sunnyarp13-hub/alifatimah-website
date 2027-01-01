@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { sanitize } from "@/lib/scene/config";
 import { ATTENDANCE, isWishOnly, sanitizeDetails, type Guest, type Invitee, type Present } from "@/lib/undangan/details";
 import type { Invitation } from "@/lib/undangan/store";
-import { DRAFT, EVENT, OWNED, loadOwned, write } from "./client";
+import { DRAFT, EVENT, MANAGED, OWNED, loadOwned, write } from "./client";
 import CopyButton from "./CopyButton";
 import PhotoEditor from "./PhotoEditor";
 import { saveSongDraft } from "./songDraft";
@@ -32,6 +32,7 @@ export default function Manage({ slug }: { slug: string }) {
       const res = await fetch(`/api/undangan/${slug}`, { headers: { "x-kunci": key }, cache: "no-store" });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) return setMessage(body.message ?? "Gagal memuat.");
+      write(MANAGED, { slug, key });
       setData(body); setUpdated(new Date().toLocaleTimeString("id-ID"));
     } catch { setMessage("Tidak ada koneksi. Coba lagi."); }
   }, [slug, key]);
@@ -110,11 +111,16 @@ export default function Manage({ slug }: { slug: string }) {
           <button type="button" className={secondary} onClick={() => report("pdf")}>Laporan PDF (1 halaman)</button>
           <button type="button" className={secondary} onClick={() => report("xlsx")}>Laporan Excel</button>
         </div>
-        <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" className={primary} onClick={edit}>Ubah undangan</button>
+          <button type="button" className={primary} onClick={() => { const box = document.getElementById("foto") as HTMLDetailsElement | null; if (box) { box.open = true; box.scrollIntoView({ behavior: "smooth" }); } }}>Ganti foto</button>
+        </div>
+        <p className="-mt-2 text-center text-xs text-muted">Sudah terbit pun tetap bisa diubah. Tautan undangan tidak berubah.</p>
         <GuestList slug={slug} ownerKey={key} title={title} guestUrl={guestUrl} initial={invitees} guests={guests} present={present ?? []} />
         <SheetSync slug={slug} ownerKey={key} initial={sheet} />
-        <details className="rounded-2xl bg-white p-4" open>
+        <details id="foto" className="scroll-mt-20 rounded-2xl bg-white p-4" open>
           <summary className="min-h-11 cursor-pointer py-2 text-2xl">Foto undangan</summary>
+          <p className="mb-3 text-sm text-muted">Foto langsung tersimpan begitu dipilih. Tidak perlu diterbitkan ulang.</p>
           {photoError ? <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">Galeri belum aktif: jalankan supabase/fitur-baru.sql di Supabase.</p> : <PhotoEditor source={source} photos={photos} onChange={setPhotos} />}
         </details>
         {linkCard("Absensi hari H (petugas)", present ? `${present.length} undangan sudah datang. Buka tautan ini di Safari (iPhone) atau Chrome (Android) pada HP petugas, lalu pindai QR tamu dengan kamera.` : "Belum aktif: jalankan supabase/fitur-baru.sql di Supabase.", `${location.origin}/undangan/hadir/${slug}#p=${staff}`)}
