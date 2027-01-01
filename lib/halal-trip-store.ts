@@ -1,7 +1,7 @@
 /**
  * Penyimpanan Halal Trip. HANYA untuk server.
  * Online: menumpang tabel `kalkulator` di Supabase (supabase/kalkulator.sql), jadi tidak perlu SQL baru:
- * baris id=2 berisi daftar paket, baris id>=1000 berisi foto unggahan dan pendaftaran klien
+ * baris id=2 berisi daftar paket, baris id=3 katalog paket wedding (lib/paket-store.ts), baris id>=1000 berisi foto unggahan dan pendaftaran klien
  * (pendaftaran ditandai jenis="daftar"). Lokal: .data/halal-trip.json.
  */
 import { randomInt } from "node:crypto";
@@ -33,13 +33,13 @@ async function rest(query: string, init: RequestInit = {}) {
   return body ? JSON.parse(body) : null;
 }
 
-async function readRow(id: number): Promise<Record<string, unknown> | undefined> {
+export async function readRow(id: number): Promise<Record<string, unknown> | undefined> {
   if (!local()) return (await rest(`kalkulator?id=eq.${id}&select=vendors`))[0]?.vendors;
   try { return JSON.parse(await readFile(FILE, "utf8"))[id]; }
   catch (e) { if ((e as NodeJS.ErrnoException).code === "ENOENT") return undefined; throw e; }
 }
 
-async function writeRow(id: number, value: Record<string, unknown>) {
+export async function writeRow(id: number, value: Record<string, unknown>) {
   if (!local()) {
     await rest("kalkulator", { method: "POST", body: JSON.stringify({ id, vendors: value, updated_at: new Date().toISOString() }) });
     return;
