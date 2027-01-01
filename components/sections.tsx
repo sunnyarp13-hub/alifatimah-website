@@ -9,7 +9,7 @@ import {
 
 const MARQUEE = [
   SITE.tagline, ...(PRICING.show && PRICING.verified ? [`Intimate Wedding mulai ${PRICING.short}`] : []), "Paket untuk 100 pax",
-  "Venue eksklusif di Artopia", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
+  "Venue pilihan", "Wedding Showcase terbatas untuk 5 pasangan", "Busana syar’i & MUA muslimah",
 ];
 
 export function Marquee() {
@@ -144,15 +144,25 @@ export function ShowcaseSection({ withVideo = true, asH1 = false }: { withVideo?
                 ))}
               </div>
               <p className="mb-5 text-sm text-muted">Kapasitas maksimal <b>{SITE.showcaseSeats} pasangan</b></p>
-              <Button href={SITE.formUrl} external size="lg" block>Daftar Wedding Showcase Sekarang <ArrowRight className="h-4 w-4" /></Button>
-              <p className="mt-4 text-sm text-muted">Tempat terbatas hanya untuk {SITE.showcaseSeats} pasangan. Isi formulir konfirmasi kehadiran untuk mengamankan kesempatan mengikuti Wedding Showcase Alifatimah.</p>
-              <a href={waLink("formHelp")} target="_blank" rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-violet hover:underline">
-                <MessageCircle className="h-4 w-4" /> Kendala mengisi formulir? Chat WhatsApp
-              </a>
+              <Button href={waLink("showcase")} external size="lg" block>Daftar Wedding Showcase Sekarang <ArrowRight className="h-4 w-4" /></Button>
+              <p className="mt-4 text-sm text-muted">Tempat terbatas hanya untuk {SITE.showcaseSeats} pasangan. Daftar lewat WhatsApp; jadwal dan konfirmasi kehadiran disampaikan admin di sana.</p>
             </div>
           </Reveal>
         </div>
+      </Container>
+    </section>
+  );
+}
+
+export function KalkulatorSection() {
+  return (
+    <section className="star-pattern bg-ink py-20 text-center sm:py-24">
+      <Container narrow>
+        <Reveal>
+          <SectionHead eyebrow="Kalkulator Wedding" title={<>Hitung Budget <em>Intimate Wedding</em> Anda</>}
+            text="Pilih jumlah tamu dan vendor yang kamu suka, estimasi biayanya langsung terlihat." />
+          <Button href="/kalkulator" size="lg">Buka Kalkulator Wedding <ArrowRight className="h-4 w-4" /></Button>
+        </Reveal>
       </Container>
     </section>
   );
@@ -181,7 +191,7 @@ export function Closing() {
           <h2 className="text-4xl sm:text-5xl">Setiap Pernikahan Punya Ceritanya. Mari Mulai Ceritamu Bersama <em>Alifatimah.</em></h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-lav/80">Jangan tunda rencana baikmu. Wujudkan pernikahan impian yang lebih mudah, praktis, dan penuh keberkahan.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button href={SITE.formUrl} external size="lg">Daftar Wedding Showcase <ArrowRight className="h-4 w-4" /></Button>
+            <Button href={waLink("showcase")} external size="lg">Daftar Wedding Showcase <ArrowRight className="h-4 w-4" /></Button>
             <Button href={waLink("general")} external variant="ghost" size="lg"><MessageCircle className="h-5 w-5" /> Konsultasi via WhatsApp</Button>
           </div>
         </Reveal>
