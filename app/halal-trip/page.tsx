@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { Pencil } from "lucide-react";
 import { waText } from "@/components/Program";
 import { Button, Check, Container, SectionHead } from "@/components/ui";
+import Account from "./Account";
 import { DEFAULT_TRIPS, HALAL_TRIP, type Trip } from "@/lib/halal-trip";
 import { getTrips } from "@/lib/halal-trip-store";
 import { CREDITS } from "@/lib/halal-trip-photos";
@@ -54,9 +54,7 @@ function Packages({ trips }: { trips: Trip[] }) {
               <p className="text-sm text-muted">Mulai dari</p>
               <p className="font-serif text-4xl font-bold text-deep">{rp(t.price!)}</p>
               <p className="mb-4 text-sm text-muted">per pasangan</p>
-              <Button external block href={waText(`Assalamu’alaikum Alifatimah, saya mau booking Halal Trip ${t.name}${t.duration ? ` (${t.duration})` : ""}, mulai ${rp(t.price!)}. Mohon info jadwal dan detailnya.`)}>
-                Pesan lewat WhatsApp
-              </Button>
+              <Button block href={`${HALAL_TRIP.href}/daftar?paket=${encodeURIComponent(t.id)}`}>Booking Sekarang</Button>
             </div>
           </div>
         </li>
@@ -70,7 +68,7 @@ function Destinations({ trips }: { trips: Trip[] }) {
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {trips.map((t) => (
         <li key={t.id}>
-          <a href={waText(`Assalamu’alaikum Alifatimah, saya tertarik Halal Trip ke ${t.name}. Mohon info harga paketnya.`)} target="_blank" rel="noopener noreferrer"
+          <Link href={`${HALAL_TRIP.href}/daftar?paket=${encodeURIComponent(t.id)}`}
             className="group relative block aspect-[4/5] overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-gold">
             <Image {...photoProps(t.image)} alt={`${t.name}, ${t.area}`} fill sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" className="object-cover transition duration-500 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
@@ -78,9 +76,9 @@ function Destinations({ trips }: { trips: Trip[] }) {
               <small className="block text-xs font-semibold uppercase tracking-[.15em] text-gold">{t.area}</small>
               <b className="block font-serif text-3xl">{t.name}</b>
               <span className="mt-1 block whitespace-pre-line text-sm text-white/80">{t.highlights}</span>
-              <span className="mt-3 inline-block rounded-full border border-gold/60 px-4 py-2 text-sm font-semibold text-gold">Tanya harga di WhatsApp</span>
+              <span className="mt-3 inline-block rounded-full border border-gold/60 px-4 py-2 text-sm font-semibold text-gold">Daftar &amp; tanya harga</span>
             </span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -98,11 +96,6 @@ function Lists({ trips }: { trips: Trip[] }) {
             text="Harga per pasangan, belum termasuk tiket pesawat atau kereta ke kota tujuan." />
           {priced.length ? <Packages trips={priced} /> : <p className="text-center text-muted">Paket sedang disiapkan. Tanyakan lewat WhatsApp.</p>}
           {!PRICING.verified && <p className="mt-6 text-center text-sm text-muted">{PRICING.note}</p>}
-          <p className="mt-6 text-center">
-            <Link href="/halal-trip/admin" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-deep/30 px-5 text-sm font-semibold text-deep hover:bg-deep/5">
-              <Pencil className="h-4 w-4" /> Edit paket (admin)
-            </Link>
-          </p>
         </Container>
       </section>
       {others.length > 0 && (
@@ -143,6 +136,10 @@ export default function HalalTripPage() {
             <Button href="#paket" size="lg">Lihat Paket</Button>
             <Button href={WA} external variant="ghost" size="lg">Konsultasi lewat WhatsApp</Button>
           </div>
+          <div className="mx-auto mt-6 grid max-w-md gap-3 sm:grid-cols-2">
+            <Link href={`${HALAL_TRIP.href}/daftar`} className="grid min-h-16 place-content-center rounded-2xl bg-gradient-to-br from-[#f0cd82] to-gold px-6 font-semibold text-ink">Saya Klien<span className="text-xs font-normal">Daftar &amp; booking</span></Link>
+            <Link href={`${HALAL_TRIP.href}/admin`} className="grid min-h-16 place-content-center rounded-2xl border border-gold bg-ink/60 px-6 font-semibold">Saya Admin<span className="text-xs font-normal text-white/70">Masuk dengan kata sandi</span></Link>
+          </div>
         </Container>
       </section>
 
@@ -162,6 +159,10 @@ export default function HalalTripPage() {
       <Suspense fallback={<p id="paket" className="bg-ink py-20 text-center text-lav/80">Memuat paket…</p>}>
         <LiveLists />
       </Suspense>
+
+      <section className="bg-ink py-16">
+        <Container narrow><Account /></Container>
+      </section>
 
       <section className="star-pattern bg-night py-20 text-center">
         <Container narrow>

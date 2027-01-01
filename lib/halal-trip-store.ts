@@ -1,11 +1,13 @@
 /**
  * Penyimpanan Halal Trip. HANYA untuk server.
  * Online: menumpang tabel `kalkulator` di Supabase (supabase/kalkulator.sql), jadi tidak perlu SQL baru:
- * baris id=2 berisi daftar paket, baris id>=1000 berisi foto unggahan. Lokal: .data/halal-trip.json.
+ * baris id=2 berisi daftar paket, baris id>=1000 berisi foto unggahan dan pendaftaran klien
+ * (pendaftaran ditandai jenis="daftar"). Lokal: .data/halal-trip.json.
  */
 import { randomInt } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { Booking } from "@/lib/halal-trip-booking";
 import { NoTable } from "@/lib/kalkulator-store";
 import { StoreOff } from "@/lib/undangan/store";
 import { DEFAULT_TRIPS, cleanTrips, type Trip } from "@/lib/halal-trip";
@@ -64,4 +66,33 @@ export async function addPhoto(data: string) {
 export async function getPhoto(id: number) {
   const data = (await readRow(id))?.photo;
   return typeof data === "string" ? Buffer.from(data.slice(data.indexOf(",") + 1), "base64") : null;
+}
+
+export async function addBooking(booking: Omit<Booking, "id" | "createdAt">) {
+  await writeRow(randomInt(1000, 2_000_000_000), { jenis: "daftar", createdAt: new Date().toISOString(), ...booking });
+}
+
+/** Terbaru di atas. Berisi data pribadi: hanya untuk admin. */
+export async function listBookings(): Promise<Booking[]> {
+  let rows: [number, Record<string, unknown>][];
+  if (!local()) {
+    const found = (await rest("kalkulator?vendors->>jenis=eq.daftar&select=id,vendors&order=updated_at.desc&limit=500")) as { id: number; vendors: Record<string, unknown> }[];
+    rows = found.map((r) => [r.id, r.vendors]);
+  } else {
+    let all: Record<string, Record<string, unknown>> = {};
+    try { all = JSON.parse(await readFile(FILE, "utf8")); }
+    catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
+    rows = Object.entries(all).filter(([, v]) => v.jenis === "daftar").map(([id, v]) => [Number(id), v]);
+  }
+  return rows.map(([id, v]) => ({ ...(v as unknown as Booking), id })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function removeBooking(id: number) {
+  if (!local()) {
+    await rest(`kalkulator?id=eq.${id}&vendors->>jenis=eq.daftar`, { method: "DELETE" });
+    return;
+  }
+  const all = JSON.parse(await readFile(FILE, "utf8"));
+  if (all[id]?.jenis === "daftar") delete all[id];
+  await writeFile(FILE, JSON.stringify(all));
 }

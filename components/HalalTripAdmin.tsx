@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { PHOTOS, type Trip } from "@/lib/halal-trip";
+import { priceText, type Booking } from "@/lib/halal-trip-booking";
 
 const field = "mt-1 w-full rounded-xl border border-deep/20 bg-white px-4 py-3 text-ink";
 const button = "rounded-full bg-deep px-5 py-3 font-semibold text-white disabled:opacity-50";
@@ -21,6 +22,8 @@ async function shrink(file: File) {
 export default function HalalTripAdmin() {
   const [password, setPassword] = useState("");
   const [trips, setTrips] = useState<Trip[] | null>(null);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [tab, setTab] = useState<"paket" | "daftar">("paket");
   const [open, setOpen] = useState("");
   const [dirty, setDirty] = useState(false);
   const [message, setMessage] = useState("");
@@ -33,7 +36,7 @@ export default function HalalTripAdmin() {
     return () => removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  async function call(method: "POST" | "PUT", url: string, body?: object) {
+  async function call(method: "GET" | "POST" | "PUT" | "DELETE", url: string, body?: object) {
     const res = await fetch(url, { method, cache: "no-store", headers: { "x-admin": encodeURIComponent(password), "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message ?? "Gagal.");
@@ -64,8 +67,17 @@ export default function HalalTripAdmin() {
 
   const login = (e: FormEvent) => {
     e.preventDefault();
-    run(async () => setTrips((await call("POST", "/api/halal-trip")).trips));
+    run(async () => {
+      const list = (await call("POST", "/api/halal-trip")).trips;
+      setBookings((await call("GET", "/api/halal-trip/daftar")).bookings);
+      setTrips(list);
+    });
   };
+  const reload = () => run(async () => setBookings((await call("GET", "/api/halal-trip/daftar")).bookings));
+  const remove = (b: Booking) => confirm(`Hapus pendaftaran ${b.husband} & ${b.wife}?`) && run(async () => {
+    await call("DELETE", "/api/halal-trip/daftar", { id: b.id });
+    setBookings((all) => all.filter((x) => x.id !== b.id));
+  });
   const save = (e: FormEvent) => {
     e.preventDefault();
     const unnamed = trips!.find((t) => !t.name.trim());
@@ -91,6 +103,34 @@ export default function HalalTripAdmin() {
             <button type="submit" className={button} disabled={busy}>Masuk</button>
           </form>
         ) : (
+          <>
+          <div className="grid grid-cols-2 gap-2" role="tablist">
+            {([["paket", "Paket & harga"], ["daftar", `Pendaftar (${bookings.length})`]] as const).map(([key, label]) => (
+              <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => { setTab(key); setMessage(""); }}
+                className={tab === key ? button : "rounded-full border border-deep/30 bg-white px-5 py-3 font-semibold"}>{label}</button>
+            ))}
+          </div>
+          {tab === "daftar" ? (
+            <div className="grid gap-3">
+              {message && <p role="status" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+              <button type="button" className="min-h-11 text-sm underline" disabled={busy} onClick={reload}>Muat ulang</button>
+              {!bookings.length && <p className="rounded-2xl bg-white p-4 text-sm text-muted">Belum ada pendaftar.</p>}
+              {bookings.map((b) => (
+                <article key={b.id} className="grid gap-1 rounded-2xl bg-white p-4 text-sm">
+                  <b className="text-base">{b.husband} & {b.wife}</b>
+                  <span>{b.trip}{b.duration && ` · ${b.duration}`} · {priceText(b.price)}</span>
+                  <span>Berangkat: {b.date} · dari {b.city}</span>
+                  {b.note && <span className="text-muted">Catatan: {b.note}</span>}
+                  <span className="text-muted">Daftar: {new Date(b.createdAt).toLocaleString("id-ID")}</span>
+                  <div className="mt-2 flex items-center justify-between">
+                    <a className="inline-flex min-h-11 items-center font-semibold underline" target="_blank" rel="noopener noreferrer"
+                      href={`https://wa.me/${b.phone.replace(/\D/g, "").replace(/^0/, "62")}`}>WhatsApp {b.phone}</a>
+                    <button type="button" className="min-h-11 text-red-700 underline" disabled={busy} onClick={() => remove(b)}>Hapus</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
           <form className="grid gap-3" onSubmit={save} noValidate>
             <button type="button" className="rounded-full border border-deep/30 bg-white px-5 py-3 font-semibold" disabled={trips.length >= 60} onClick={add}>+ Tambah tempat wisata</button>
             {trips.map((t) => (
@@ -146,6 +186,8 @@ export default function HalalTripAdmin() {
             </div>
             <p className="text-xs text-muted">Tempat yang harganya diisi tampil sebagai paket (termurah di atas). Yang tanpa harga tampil di daftar destinasi.</p>
           </form>
+          )}
+          </>
         )}
       </div>
     </div>
