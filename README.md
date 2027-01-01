@@ -17,6 +17,7 @@ Semua teks, harga, kontak, dan link ada di `lib/site.ts`
 
 ## Struktur
 
+- `app/halal-trip` — paket honeymoon; diubah dari `/halal-trip/admin` (kata sandi `ADMIN_PASSWORD`, tabel `supabase/kalkulator.sql`)
 - `app/` — halaman: `/`, `/tentang`, `/paket`, `/showcase`, `/faq`, `/kontak`, plus `sitemap.ts` dan `robots.ts`
 - `components/` — Header, Footer, StickyCTA, sections, Accordion, Reveal
 - `public/images`, `public/videos` — logo, poster, video showcase

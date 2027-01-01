@@ -1,3 +1,4 @@
+import { HALAL_TRIP } from "./halal-trip";
 import { PROGRAMS } from "./programs";
 import { TANAH_SUCI } from "./tanah-suci";
 
@@ -80,6 +81,7 @@ export const NAV = [
   { href: "/paket", label: "Paket" },
   { href: "/kalkulator", label: "Kalkulator" },
   { href: "/showcase", label: "Showcase" },
+  { href: HALAL_TRIP.href, label: HALAL_TRIP.title },
   { href: "/program", label: "5 Program Solusi", children: PROGRAMS },
   { href: "/undangan", label: "Undangan Digital" },
   { href: TANAH_SUCI.href, label: TANAH_SUCI.title },
