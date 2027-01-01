@@ -87,6 +87,7 @@ export const NAV = [
   { href: HALAL_TRIP.href, label: HALAL_TRIP.title },
   { href: "/faq", label: "FAQ" },
   { href: "/kontak", label: "Kontak" },
+  { href: "/sakinah-hive", label: "Sakinah Hive" },
 ] as const;
 
 export const WHY = [
