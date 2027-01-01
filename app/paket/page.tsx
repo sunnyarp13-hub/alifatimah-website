@@ -12,7 +12,7 @@ import { StoreOff } from "@/lib/undangan/store";
 
 export const metadata: Metadata = {
   title: "Paket Wedding",
-  description: "Paket wedding Alifatimah: intimate wedding sebagai paket utama, paket akad, paket dengan venue, wedding di rumah, dan resepsi.",
+  description: "Paket wedding Alifatimah: intimate wedding sebagai paket utama, Habasyi, paket akad Ruby dan Beryl, serta akad dengan venue. Price list 2027.",
 };
 
 async function Katalog() {
