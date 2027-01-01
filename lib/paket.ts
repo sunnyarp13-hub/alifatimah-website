@@ -5,10 +5,10 @@
  * `show: false` = belum ditampilkan (promo lewat periode atau harga lama); aktifkan lewat admin.
  */
 export const CATEGORIES = [
-  { id: "intimate", title: "Intimate Package", text: "Paket Habasyi, dengan atau tanpa katering." },
-  { id: "intimate-venue", title: "Intimate + Venue", text: "Sudah termasuk venue, katering, dekorasi, busana, dokumentasi, dan WO." },
-  { id: "akad", title: "Paket Akad", text: "Untuk akad di tempat sendiri, dengan atau tanpa katering." },
-  { id: "akad-venue", title: "Akad + Venue", text: "Akad lengkap dengan venue dan katering 100 pax." },
+  { id: "intimate", title: "Intimate Package", text: "Paket Habasyi di rumah (non-venue), dengan atau tanpa katering. Berbeda dengan paket Intimate Wedding utama yang sudah termasuk venue." },
+  { id: "intimate-venue", title: "Intimate + Venue", text: "Sudah termasuk venue, katering, dekorasi, busana, dokumentasi, dan WO. Isi dan harga mengikuti venue, berbeda dengan paket Intimate utama." },
+  { id: "akad", title: "Paket Akad", text: "Khusus akad di tempat sendiri (non-venue), dengan atau tanpa katering. Bukan paket Intimate Wedding." },
+  { id: "akad-venue", title: "Akad + Venue", text: "Khusus akad, dengan venue dan katering 100 pax. Bukan paket Intimate Wedding." },
   { id: "rumah", title: "Wedding di Rumah", text: "Pesta di rumah dengan tenda dan dekorasi." },
   { id: "resepsi", title: "Resepsi 1000 Pax", text: "All-in, belum termasuk venue." },
   { id: "wo", title: "Jasa WO & MC", text: "Untuk yang sudah punya vendor sendiri." },
@@ -41,7 +41,7 @@ const HABASYI_CATERING = [
   "Katering Lawu 350 pax: nasi, ayam, ikan, sop/soto, gado-gado/cah, kerupuk udang, air mineral, buah potong, soft drink, es krim",
   "Perlengkapan katering, pramusaji, dan cleaning service",
 ];
-const TENDA = "Tambah tenda Rp3.000.000: tenda 60 m, panggung 4x3 m, kursi tamu + cover 50";
+const TENDA = "Di rumah (non-venue), belum termasuk tenda. Tambah tenda Rp3.000.000: tenda 60 m, panggung 4x3 m, kursi tamu + cover 50.";
 const habasyi = (id: string, name: string, attire: string[], prices: [number, number, number]) =>
   pkg(id, "intimate", name,
     [jt("Tanpa katering", prices[0]), jt("Katering 100 pax", prices[1]), jt("Katering 350 pax", prices[2])],
