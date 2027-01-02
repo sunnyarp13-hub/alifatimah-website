@@ -72,7 +72,7 @@ export function Lesson({ id, chapters }: { id: string; chapters: Chapter[] }) {
           </button>
         )}
         {last && finished && (
-          <Link href={next ? lessonHref(next.id) : `${WEDDING_KIT.href}#checklist`} className={primary}>
+          <Link href={next ? lessonHref(next.id) : `${WEDDING_KIT.href}/saya#checklist`} className={primary}>
             {next ? "Materi berikutnya" : "Kembali ke checklist"} <ArrowRight className="h-4 w-4" />
           </Link>
         )}

@@ -8,6 +8,8 @@
 export const WEDDING_KIT = {
   name: "Wedding Kit",
   href: "/wedding-kit",
+  /** Pesan WhatsApp saat calon klien meminta kode. */
+  askCode: "Assalamu’alaikum Alifatimah, saya ingin minta kode akses Wedding Kit. Nama saya: ",
   tagline: "Otw halal? Cek dulu persiapanmu.",
   description:
     "Checklist persiapan nikah dari A sampai Z: persiapan diri, keluarga, KUA, mahar, seserahan, vendor, budget, hitung undangan, sampai setelah akad.",

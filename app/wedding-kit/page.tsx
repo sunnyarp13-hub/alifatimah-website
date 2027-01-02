@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BudgetPlanner, Checklist, GuestCalc } from "@/components/WeddingKit";
 import { waText } from "@/components/Program";
 import { PageHero } from "@/components/sections";
-import { Button, Container, SectionHead } from "@/components/ui";
-import { WEDDING_KIT, REFERENCES, TIMELINE } from "@/lib/wedding-kit";
+import { Container, SectionHead } from "@/components/ui";
+import { LESSONS, SECTIONS, WEDDING_KIT } from "@/lib/wedding-kit";
 
 export const metadata: Metadata = {
   title: `${WEDDING_KIT.name} — Checklist Persiapan Nikah`,
@@ -12,79 +11,36 @@ export const metadata: Metadata = {
   openGraph: { title: `${WEDDING_KIT.name} — Checklist Persiapan Nikah`, description: WEDDING_KIT.description },
 };
 
-const consult = waText("Assalamu’alaikum Alifatimah, saya sedang menyiapkan pernikahan lewat Wedding Kit dan ingin konsultasi.");
+const FEATURES = [
+  { title: "Checklist A sampai Z", text: SECTIONS.map((s) => s.title).join(" · ") },
+  { title: `${LESSONS.length} materi persiapan pribadi`, text: "Dibaca berurutan: niat, ilmu, mental, sosial, kesehatan, sampai keuangan dan urusan rumah tangga." },
+  { title: "Hitung tamu & budget", text: "Perkiraan porsi, pembagian dana, dan catatan yang sudah dibayar." },
+];
 
 export default function WeddingKitPage() {
   return (
     <>
       <PageHero eyebrow="Checklist persiapan nikah" title={<>Wedding <em>Kit</em></>}
-        text={`${WEDDING_KIT.tagline} Dari niat, ilmu, mental, keluarga, KUA, mahar, vendor, sampai budget. Tinggal centang, kelihatan apa yang belum.`} />
-      <div className="bg-ink pb-12 text-center">
-        <Button href="#checklist" size="lg">Buka Wedding Kit</Button>
-        <p className="mt-3 px-5 text-xs text-lav/60">Gratis, tanpa daftar. Centangmu tersimpan di HP atau browser ini.</p>
+        text={`${WEDDING_KIT.tagline} Dari niat, ilmu, mental, keluarga, KUA, mahar, vendor, sampai budget.`} />
+      <div className="bg-ink px-5 pb-14">
+        <div className="mx-auto grid max-w-md gap-3 sm:grid-cols-2">
+          <Link href={`${WEDDING_KIT.href}/masuk`} className="grid min-h-16 place-content-center rounded-2xl bg-gradient-to-br from-[#f0cd82] to-gold px-6 text-center font-semibold text-ink">Saya Klien<span className="text-xs font-normal">Masuk dengan kode akses</span></Link>
+          <Link href={`${WEDDING_KIT.href}/admin`} className="grid min-h-16 place-content-center rounded-2xl border border-gold px-6 text-center font-semibold">Saya Admin<span className="text-xs font-normal text-white/70">Masuk dengan kata sandi</span></Link>
+        </div>
+        <p className="mt-4 text-center text-sm text-lav/70">Belum punya kode? <a className="font-semibold text-gold underline" href={waText(WEDDING_KIT.askCode)} target="_blank" rel="noopener noreferrer">Minta ke admin lewat WhatsApp</a></p>
       </div>
-
-      <section id="checklist" className="on-light scroll-mt-16 bg-[#faf6fc] py-16">
-        <Container narrow>
-          <SectionHead light eyebrow="Dari A sampai Z" title={<>Apa yang <em>belum siap?</em></>} />
-          <Checklist />
-        </Container>
-      </section>
-
-      <section id="hitung" className="on-light scroll-mt-16 bg-[#f1e8f5] py-16">
-        <Container>
-          <SectionHead light eyebrow="Biar nggak boncos" title={<>Hitung <em>tamu & budget</em></>}
-            text="Ganti angkanya sesuai rencanamu." />
-          <div className="grid items-start gap-6 lg:grid-cols-2">
-            <GuestCalc />
-            <BudgetPlanner />
-          </div>
-          <p className="mt-6 text-center text-sm text-muted">
-            Mau cek harga layanan satu per satu? <Link href="/kalkulator" className="font-semibold text-violet">Buka Kalkulator Wedding →</Link>
-          </p>
-        </Container>
-      </section>
-
-      <section className="bg-ink py-16">
-        <Container narrow>
-          <SectionHead eyebrow="Biar nggak mepet" title={<>Kapan <em>mulai apa?</em></>} />
-          <ol className="grid gap-3">
-            {TIMELINE.map((t) => (
-              <li key={t.when} className="rounded-2xl border border-gold/25 p-5 sm:flex sm:gap-5">
-                <p className="shrink-0 font-serif text-2xl text-gold sm:w-40">{t.when}</p>
-                <p className="leading-relaxed text-lav/85">{t.what}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
 
       <section className="on-light bg-[#faf6fc] py-16">
         <Container narrow>
-          <SectionHead light eyebrow="Ilmunya dulu" title={<>Referensi <em>belajar</em></>} />
+          <SectionHead light eyebrow="Isinya" title={<>Apa yang <em>kamu dapat?</em></>} />
           <ul className="grid gap-3">
-            {REFERENCES.map((r) => (
-              <li key={r.title} className="rounded-2xl border border-deep/10 bg-white p-5">
-                <p className="text-xs font-semibold uppercase tracking-[.2em] text-violet">{r.type}</p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-deep">{r.title}</p>
-                <p className="text-muted">{r.note}</p>
+            {FEATURES.map((f) => (
+              <li key={f.title} className="rounded-2xl border border-deep/10 bg-white p-5">
+                <p className="font-serif text-2xl font-semibold text-deep">{f.title}</p>
+                <p className="text-muted">{f.text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-center">
-            <Link href="/sakinah-hive" className="font-semibold text-violet">Gabung kelas pranikah di Sakinah Hive →</Link>
-          </p>
-        </Container>
-      </section>
-
-      <section className="star-pattern bg-night py-16 text-center">
-        <Container narrow>
-          <h2 className="text-4xl sm:text-5xl">Mau ditemani <em>sampai hari H?</em></h2>
-          <p className="mx-auto mb-8 mt-4 max-w-md text-lav/80">Vendor dan acaranya bisa kami bantu urus, kamu fokus menyiapkan diri.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button href={consult} external size="lg">Konsultasi via WhatsApp</Button>
-            <Button href="/paket" variant="ghost" size="lg">Lihat Paket Wedding</Button>
-          </div>
         </Container>
       </section>
     </>
