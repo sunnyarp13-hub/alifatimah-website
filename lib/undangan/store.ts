@@ -34,7 +34,7 @@ async function rest(query: string, init: RequestInit = {}, prefer = "return=mini
 interface PresentRow { slug: string; name_key: string; name: string; count: number; created_at: string; gate?: string; staff?: string; souvenir?: boolean; manual?: boolean }
 interface PhotoRow { slug: string; n: number; data: string; version: number; x?: number; y?: number }
 export interface AccessCode { code: string; client: string; slug: string | null; created_at: string }
-type Db = { undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[]; foto?: PhotoRow[] };
+type Db = { pengaturan?: Record<string, string>; undangan: Row[]; tamu: GuestRow[]; kode?: AccessCode[]; hadir?: PresentRow[]; foto?: PhotoRow[] };
 const online = () => {
   if (SUPABASE && SECRET) return true;
   // Di Vercel sistem file tidak menetap, jadi tanpa database fitur ini dimatikan.
@@ -100,6 +100,24 @@ export async function isOwner(slug: string, key: string) {
 export async function adminKey(slug: string) {
   const r = await row(slug);
   return r ? adminOf(r.key_hash) : "";
+}
+
+/** Alamat spreadsheet CRM Alifatimah. Kosong bila belum diatur atau supabase/crm.sql belum dijalankan. */
+export async function getCrm(): Promise<string> {
+  if (!online()) return (await load()).pengaturan?.crm ?? "";
+  return (await rest("pengaturan?kunci=eq.crm&select=nilai").catch(() => []))[0]?.nilai ?? "";
+}
+export async function saveCrm(url: string) {
+  if (online()) await rest("pengaturan", { method: "POST", body: JSON.stringify({ kunci: "crm", nilai: url }) }, "return=minimal,resolution=merge-duplicates");
+  else await mutate((db) => { (db.pengaturan ??= {}).crm = url; });
+}
+export async function listSlugs(): Promise<string[]> {
+  const rows: { slug: string }[] = online() ? await rest("undangan?select=slug&limit=2000") : (await load()).undangan;
+  return rows.map((r) => r.slug);
+}
+/** Nama klien pemilik undangan, dari daftar kode akses. */
+export async function clientName(slug: string): Promise<string> {
+  return (await listCodes()).find((k) => k.slug === slug)?.client ?? "";
 }
 
 export async function listCodes(): Promise<AccessCode[]> {
