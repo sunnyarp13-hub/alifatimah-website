@@ -1,0 +1,55 @@
+## Apa itu akad nikah
+
+Akad nikah adalah perjanjian yang menghalalkan hubungan laki-laki dan perempuan sebagai suami istri. Al-Qur’an menyebutnya **mitsaqan ghalizha**, perjanjian yang kuat (QS. An-Nisa: 21). Ucapannya pendek, tanggung jawabnya seumur hidup.
+
+Hukum menikah bisa berbeda menurut keadaan orangnya: bisa wajib bagi yang mampu dan khawatir jatuh ke zina, sunnah bagi yang mampu dan mampu menjaga diri, makruh atau bahkan haram bagi yang akan menzalimi pasangannya.
+
+Materi ini mengikuti penjelasan umum mazhab Syafi’i dan ketentuan pencatatan di Indonesia.
+
+## Lima rukun nikah
+
+1. **Calon suami**: muslim, jelas orangnya, tidak sedang ihram, bukan mahram calon istri, menikah tanpa dipaksa, dan tidak sedang memiliki empat istri.
+2. **Calon istri**: jelas orangnya, bukan mahram, tidak sedang menjadi istri orang, tidak dalam masa iddah, tidak sedang ihram.
+3. **Wali** dari pihak perempuan.
+4. **Dua orang saksi**.
+5. **Ijab dan kabul**.
+
+Hukum negara menambahkan syarat administratif, misalnya usia minimal 19 tahun untuk keduanya dan pencatatan di KUA. Pencatatan melindungi hak istri, suami, dan anak.
+
+## Mahram, wali, dan saksi
+
+**Mahram** adalah orang yang haram dinikahi. Daftarnya ada di QS. An-Nisa: 22–23, antara lain ibu, anak, saudara, bibi, keponakan, mertua, anak tiri dalam kondisi tertentu, dan saudara sepersusuan. Kalau kalian punya hubungan keluarga atau pernah disusui orang yang sama, periksa dulu.
+
+**Wali.** Rasulullah ﷺ bersabda, “Tidak ada nikah kecuali dengan wali.” (HR. Abu Dawud dan Tirmidzi). Urutan wali nasab secara garis besar:
+
+1. Ayah.
+2. Kakek dari pihak ayah.
+3. Saudara laki-laki kandung, lalu seayah.
+4. Anak laki-laki dari saudara laki-laki.
+5. Paman dari pihak ayah, lalu anaknya.
+
+Ayah tiri dan paman dari pihak ibu **bukan** wali. Kalau wali nasab tidak ada, tidak memenuhi syarat, atau menolak tanpa alasan yang dibenarkan, urusannya dibawa ke KUA atau pengadilan agama untuk wali hakim. Status anak yang lahir di luar nikah punya ketentuan khusus soal wali; tanyakan secara tertutup kepada penghulu.
+
+**Saksi** harus dua laki-laki muslim, baligh, berakal, adil, serta bisa melihat, mendengar, dan memahami akad.
+
+## Mahar dan ijab kabul
+
+**Mahar** adalah hak istri. Allah berfirman, “Berikanlah mahar kepada perempuan sebagai pemberian yang penuh kerelaan.” (QS. An-Nisa: 4). Mahar menjadi milik istri, bukan milik orang tuanya. Boleh tunai, boleh ditangguhkan dengan jelas. Jumlahnya tidak perlu memberatkan.
+
+**Ijab** adalah penyerahan dari wali, **kabul** adalah penerimaan dari calon suami. Contoh dalam bahasa Indonesia:
+
+> Wali: “Saya nikahkan dan kawinkan engkau dengan anak saya, Fulanah, dengan mahar (sebutkan), tunai.”
+
+> Calon suami: “Saya terima nikah dan kawinnya Fulanah binti Fulan dengan mahar tersebut, tunai.”
+
+Kabul harus bersambung dengan ijab, jelas, dan sesuai. Tidak harus satu napas, dan boleh memakai bahasa yang dipahami. Tidak boleh ada batas waktu: nikah yang dibatasi waktu tidak sah.
+
+Wali boleh mewakilkan kepada penghulu atau orang yang ia percaya.
+
+## Latihan sebelum lanjut
+
+1. Hafalkan lima rukun nikah.
+2. Perempuan: siapa wali nikahmu? Apakah ia ada, bisa hadir, dan setuju?
+3. Laki-laki: latih lafal kabul dengan nama calon istrimu.
+4. Adakah hubungan mahram atau persusuan yang perlu dicek?
+5. Siapa dua saksi yang akan kalian minta?
