@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Invitation from "@/components/undangan/Invitation";
 import { formatDate } from "@/lib/scene/renderer";
-import { isWishOnly, SLOT } from "@/lib/undangan/details";
+import { cleanName, isWishOnly, SLOT } from "@/lib/undangan/details";
 import { getInvitation, getInvitees, listGuests, listPhotos } from "@/lib/undangan/store";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ to?: string | string[] }> };
@@ -34,7 +34,8 @@ async function Guest({ params, searchParams }: Props) {
   // Tamu lain hanya melihat nama dan ucapan, bukan rincian kehadiran.
   const guests = await listGuests(slug);
   const wishes = guests.filter((g) => g.message).slice(0, 100).map(({ name, message }) => ({ name, message }));
-  const name = (typeof to === "string" ? to : "").slice(0, 60);
+  // Tautan lama yang masih memakai nomor urut tetap mengenali tamunya.
+  const name = cleanName((typeof to === "string" ? to : "").slice(0, 60));
   const found = name ? (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase()) : undefined;
   // Tamu di daftar langsung mendapat QR; disembunyikan bila jawaban terakhirnya "berhalangan".
   const reply = found && guests.find((g) => !isWishOnly(g) && g.name.toLowerCase() === found.name.toLowerCase());

@@ -30,6 +30,9 @@ export const SLOT_COUNT = 16;
 export const percent = (v: unknown) => { const n = v === null || v === "" ? NaN : Number(v); return Number.isFinite(n) ? Math.min(100, Math.max(0, Math.round(n))) : 50; };
 export const EMPTY_DETAILS: Details = { look: "", stickers: [], hidden: [], title: "", quote: "", family: "", brideFull: "", brideParents: "", brideIg: "", groomFull: "", groomParents: "", groomIg: "", stories: [], agenda: [], note: "", music: "", gifts: [], giftAddress: "", akad: "", resepsi: "", venue: "", address: "", maps: "" };
 
+/** Nama tanpa nomor urut di depannya ("1 Bapak Budi", "45. Ibu Sari"), yang sering terbawa dari Excel. */
+export const cleanName = (name: string) => name.replace(/^\s*(?:[([#]?\d+[)\]]?[\s.):,;_\-–—]*)+/, "").trim();
+
 export const ATTENDANCE = { hadir: "Insya Allah hadir", ragu: "Masih ragu", tidak: "Berhalangan" } as const;
 export type Attendance = keyof typeof ATTENDANCE;
 /** `reason`: alasan berhalangan, hanya untuk pemilik undangan. */
@@ -97,7 +100,7 @@ export function sanitizeInvitees(input: unknown): Invitee[] {
   const seen = new Set<string>();
   return (Array.isArray(input) ? input : []).slice(0, MAX_INVITEES * 2).map((v) => {
     const g = obj(v);
-    return { name: text(g.name, 60), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true, vip: g.vip === true || g.vvip === true, vvip: g.vvip === true, table: text(g.table, 10) };
+    return { name: cleanName(text(g.name, 60)), phone: text(g.phone, 30).replace(/[^\d+]/g, "").slice(0, 20), pax: Math.min(10, Math.max(0, Math.round(Number(g.pax)) || 0)), sent: g.sent === true, vip: g.vip === true || g.vvip === true, vvip: g.vvip === true, table: text(g.table, 10) };
   }).filter((g) => {
     // Satu nama satu tautan.
     const key = g.name.toLowerCase();
@@ -115,7 +118,7 @@ export const recordedBy = (p: Present | undefined) => (p?.manual === undefined ?
 
 export function sanitizeGuest(input: unknown): Omit<Guest, "createdAt"> | null {
   const g = obj(input);
-  const name = text(g.name, 60);
+  const name = cleanName(text(g.name, 60));
   if (!name) return null;
   if (g.wish === true) { const message = text(g.message, 300); return message ? { name, attendance: "ragu", count: 0, message, reason: "" } : null; }
   const attendance = typeof g.attendance === "string" && Object.hasOwn(ATTENDANCE, g.attendance) ? (g.attendance as Attendance) : "ragu";

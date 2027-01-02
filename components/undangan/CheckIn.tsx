@@ -1,6 +1,6 @@
 "use client";
 
-import { recordedBy, vipLabel } from "@/lib/undangan/details";
+import { cleanName, recordedBy, vipLabel } from "@/lib/undangan/details";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { read, write } from "./client";
 import { loadStaffKey, saveStaffKey, type StaffData as Data } from "./staff";
@@ -15,7 +15,7 @@ export default function CheckIn({ slug }: { slug: string }) {
   const [key, setKey] = useState(() => loadStaffKey(slug));
   const [gate, setGate] = useState(() => String(read(GATE) ?? ""));
   const [staff, setStaff] = useState(() => String(read(STAFF) ?? ""));
-  const [scanned, setScanned] = useState(() => (new URLSearchParams(location.search).get("t") ?? "").trim().slice(0, 60));
+  const [scanned, setScanned] = useState(() => cleanName((new URLSearchParams(location.search).get("t") ?? "").slice(0, 60)));
   const [data, setData] = useState<Data | null>(null);
   // Nama yang datang dari alamat berarti hasil pindai kamera; selain itu diketik petugas.
   const [manual, setManual] = useState(false);
@@ -85,7 +85,7 @@ export default function CheckIn({ slug }: { slug: string }) {
   const here = new Map(data.present.map((p) => [p.name.toLowerCase(), p]));
   const invited = data.invitees.find((g) => g.name.toLowerCase() === scanned.toLowerCase());
   const arrived = here.get(scanned.toLowerCase());
-  const typedName = typed.trim();
+  const typedName = cleanName(typed);
   const listed = data.invitees.find((g) => g.name.toLowerCase() === typedName.toLowerCase());
   const already = here.get(typedName.toLowerCase());
   const max = (adding ? listed?.pax : invited?.pax) || 10;
