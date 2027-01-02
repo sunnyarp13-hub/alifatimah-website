@@ -1,8 +1,8 @@
 import { after } from "next/server";
 import { cleanName } from "@/lib/undangan/details";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
-import { syncSheet } from "@/lib/undangan/sheet";
-import { addPresent, getInvitation, getInvitees, isStaff, listPresent, removePresent, setSouvenir } from "@/lib/undangan/store";
+import { isSheetUrl, syncSheet } from "@/lib/undangan/sheet";
+import { addPresent, getInvitation, getInvitees, getSheet, isStaff, listPresent, removePresent, setSouvenir } from "@/lib/undangan/store";
 
 type Context = { params: Promise<{ slug: string }> };
 
@@ -23,6 +23,8 @@ export async function GET(request: Request, { params }: Context) {
       title: `${design.bride} & ${design.groom}`,
       invitees: (await getInvitees(slug)).map(({ name, pax, vip, vvip, table }) => ({ name, pax, vip, vvip, table })),
       present: await listPresent(slug),
+      // Petugas cukup tahu tersambung atau tidak; alamat sheet tidak ikut dikirim.
+      sheet: isSheetUrl(await getSheet(slug).catch(() => "")),
     });
   } catch (e) { return storeError(e); }
 }
@@ -39,7 +41,10 @@ export async function POST(request: Request, { params }: Context) {
     const gate = typeof body?.gate === "string" ? body.gate.trim().slice(0, 30) : "";
     const staff = typeof body?.staff === "string" ? body.staff.trim().slice(0, 30) : "";
     await addPresent(slug, name, Math.min(pax, Math.max(1, Math.round(Number(body?.count)) || 1)), gate, staff, body?.manual === true);
-    after(() => syncSheet(slug, new URL(request.url).origin));
+    const origin = new URL(request.url).origin;
+    // Input manual ditunggu, agar petugas melihat sendiri datanya sudah masuk spreadsheet.
+    if (body?.manual === true) return Response.json({ sync: await syncSheet(slug, origin), present: await listPresent(slug) });
+    after(() => syncSheet(slug, origin));
     return Response.json({ present: await listPresent(slug) });
   } catch (e) { return storeError(e); }
 }

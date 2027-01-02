@@ -26,6 +26,8 @@ export default function CheckIn({ slug }: { slug: string }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [pasted, setPasted] = useState("");
+  // Hasil pengiriman ke Google Sheet untuk input manual terakhir.
+  const [synced, setSynced] = useState<{ name: string; status: "ok" | "off" | "failed" } | null>(null);
 
   const call = useCallback(async (method: string, body?: object) => {
     const res = await fetch(`/api/undangan/${slug}/hadir`, { method, cache: "no-store", headers: { "x-kunci": key, "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
@@ -49,7 +51,8 @@ export default function CheckIn({ slug }: { slug: string }) {
   async function change(method: "POST" | "DELETE" | "PATCH", name: string, extra: object = {}) {
     setBusy(true); setMessage("");
     try {
-      const { present } = await call(method, { name, ...extra });
+      const { present, sync } = await call(method, { name, ...extra });
+      if (sync) setSynced({ name, status: sync });
       setData((d) => d && { ...d, present });
       return true;
     } catch (e) { explain(e); return false; }
@@ -102,6 +105,8 @@ export default function CheckIn({ slug }: { slug: string }) {
           <p className="mt-1 text-sm">{data.present.length} dari {data.invitees.length} undangan · {data.present.reduce((n, p) => n + p.count, 0)} orang</p>
         </div>
         {message && <p role="alert" className="rounded-xl bg-amber-100 px-3 py-2 text-sm">{message}</p>}
+        {data.sheet === true && <p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">✓ Google Sheet tersambung: setiap catatan di sini masuk sendiri, tidak perlu disalin.</p>}
+        {data.sheet === false && <p className="rounded-xl bg-amber-100 px-3 py-2 text-sm">Google Sheet belum tersambung. Catatan tetap tersimpan. Agar otomatis masuk spreadsheet, pemilik undangan menyambungkannya sekali di halaman kelola (Google Sheet otomatis).</p>}
         <label className="text-sm">Nama petugas
           <input className={`${field} mt-1`} maxLength={30} autoComplete="name" placeholder="Nama Anda" value={staff} onChange={(e) => { setStaff(e.target.value); write(STAFF, e.target.value); }} />
         </label>
@@ -146,6 +151,7 @@ export default function CheckIn({ slug }: { slug: string }) {
             {!invited && <p className="text-sm font-semibold text-amber-700">Tidak ada di daftar undangan</p>}
             {arrived ? (
               <>
+                {synced?.name.toLowerCase() === scanned.toLowerCase() && synced.status !== "off" && <p role="status" className="text-sm font-semibold">{synced.status === "ok" ? "✓ Sudah masuk ke Google Sheet" : "Tersimpan, tetapi Google Sheet belum menerima. Akan ikut terkirim pada catatan berikutnya."}</p>}
                 <p role="status" className="font-semibold text-emerald-700">✓ Sudah hadir, {arrived.count} orang, pukul {time(arrived.createdAt)}{arrived.gate && `, ${arrived.gate}`}{arrived.staff && ` · oleh ${arrived.staff}`}{arrived.manual && " · input manual"}</p>
                 <label className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold">
                   <input type="checkbox" className="size-5 accent-violet" checked={arrived.souvenir} disabled={busy} onChange={(e) => change("PATCH", arrived.name, { souvenir: e.target.checked })} />Suvenir sudah diambil

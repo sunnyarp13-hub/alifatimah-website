@@ -13,4 +13,6 @@ export type StaffData = {
   title: string;
   invitees: { name: string; pax: number; vip: boolean; vvip?: boolean; table: string }[];
   present: import("@/lib/undangan/details").Present[];
+  /** Google Sheet tersambung atau belum. */
+  sheet?: boolean;
 };
