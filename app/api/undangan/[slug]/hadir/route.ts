@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { cleanName } from "@/lib/undangan/details";
 import { fail, limited, readBody, storeError } from "@/lib/undangan/http";
 import { syncSheet } from "@/lib/undangan/sheet";
 import { addPresent, getInvitation, getInvitees, isStaff, listPresent, removePresent, setSouvenir } from "@/lib/undangan/store";
@@ -32,7 +33,7 @@ export async function POST(request: Request, { params }: Context) {
     const no = await refuse(request, slug);
     if (no) return no;
     const body = await readBody(request, 1000);
-    const name = typeof body?.name === "string" ? body.name.trim().slice(0, 60) : "";
+    const name = typeof body?.name === "string" ? cleanName(body.name.slice(0, 60)) : "";
     if (!name) return fail(400, "Nama wajib diisi.");
     const pax = (await getInvitees(slug)).find((g) => g.name.toLowerCase() === name.toLowerCase())?.pax || 10;
     const gate = typeof body?.gate === "string" ? body.gate.trim().slice(0, 30) : "";
@@ -49,7 +50,7 @@ export async function PATCH(request: Request, { params }: Context) {
     const no = await refuse(request, slug);
     if (no) return no;
     const body = await readBody(request, 1000);
-    await setSouvenir(slug, typeof body?.name === "string" ? body.name.trim().slice(0, 60) : "", body?.souvenir === true);
+    await setSouvenir(slug, typeof body?.name === "string" ? cleanName(body.name.slice(0, 60)) : "", body?.souvenir === true);
     after(() => syncSheet(slug, new URL(request.url).origin));
     return Response.json({ present: await listPresent(slug) });
   } catch (e) { return storeError(e); }
@@ -61,7 +62,7 @@ export async function DELETE(request: Request, { params }: Context) {
     const no = await refuse(request, slug);
     if (no) return no;
     const body = await readBody(request, 1000);
-    const name = typeof body?.name === "string" ? body.name.trim().slice(0, 60) : "";
+    const name = typeof body?.name === "string" ? cleanName(body.name.slice(0, 60)) : "";
     await removePresent(slug, name);
     after(() => syncSheet(slug, new URL(request.url).origin));
     return Response.json({ present: await listPresent(slug) });

@@ -8,7 +8,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { adminReady } from "./codes";
 import { sanitize, type SceneConfig } from "@/lib/scene/config";
-import { sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invitee, type Present } from "./details";
+import { cleanName, sanitizeDetails, sanitizeInvitees, type Details, type Guest, type Invitee, type Present } from "./details";
 
 export interface Invitation { slug: string; design: SceneConfig; details: Details }
 interface Row { slug: string; key_hash: string; design: unknown; details: unknown; invitees?: unknown; sheet?: string; song?: string }
@@ -203,17 +203,32 @@ export async function isStaff(slug: string, key: string) {
   return same(key, staffOf(r.key_hash)) || canManage(r, key);
 }
 
+/** Nama tersimpan tanpa nomor urut; bila isinya hanya angka, dibiarkan apa adanya. */
+const shown = (name: string) => cleanName(name) || name;
+
+/** Kunci baris absensi milik satu tamu, termasuk yang tersimpan dengan nomor urut. */
+async function presentKeys(slug: string, name: string) {
+  const rows: PresentRow[] = online()
+    ? await rest(`hadir?slug=eq.${slug}&select=name_key&limit=2000`)
+    : ((await load()).hadir ?? []).filter((h) => h.slug === slug);
+  const wanted = shown(name).toLowerCase();
+  return rows.map((h) => h.name_key).filter((key) => shown(key).toLowerCase() === wanted);
+}
+
 export async function listPresent(slug: string): Promise<Present[]> {
   if (!validSlug(slug)) return [];
   const rows: PresentRow[] = online()
     ? await rest(`hadir?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
     : ((await load()).hadir ?? []).filter((h) => h.slug === slug).reverse();
-  return rows.map((h) => ({ name: h.name, count: h.count, createdAt: h.created_at, gate: h.gate ?? "", staff: h.staff ?? "", souvenir: h.souvenir === true, manual: h.manual }));
+  // Catatan lama yang bernomor dan yang tidak, untuk nama sama, dihitung sekali: kedatangan pertama.
+  const first = new Map(rows.map((h) => [shown(h.name).toLowerCase(), h]));
+  return rows.filter((h) => first.get(shown(h.name).toLowerCase()) === h).map((h) => ({ name: shown(h.name), count: h.count, createdAt: h.created_at, gate: h.gate ?? "", staff: h.staff ?? "", souvenir: h.souvenir === true, manual: h.manual }));
 }
 
 /** Nama yang sama tidak dicatat dua kali: waktu kedatangan pertama yang dipakai. */
 export async function addPresent(slug: string, name: string, count: number, gate: string, staff: string, manual: boolean) {
   const next: PresentRow = { slug, name_key: name.toLowerCase(), name, count, gate, staff, manual, souvenir: false, created_at: new Date().toISOString() };
+  if ((await presentKeys(slug, name)).length) return;
   if (online()) {
     const base: PresentRow = { ...next };
     delete base.manual;
@@ -225,9 +240,9 @@ export async function addPresent(slug: string, name: string, count: number, gate
 }
 
 export async function setSouvenir(slug: string, name: string, souvenir: boolean) {
-  const nameKey = name.toLowerCase();
-  if (online()) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(nameKey)}`, { method: "PATCH", body: JSON.stringify({ souvenir }) });
-  else await mutate((db) => { Object.assign(db.hadir?.find((h) => h.slug === slug && h.name_key === nameKey) ?? {}, { souvenir }); });
+  const keys = await presentKeys(slug, name);
+  if (online()) for (const key of keys) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(key)}`, { method: "PATCH", body: JSON.stringify({ souvenir }) });
+  else await mutate((db) => { for (const h of db.hadir ?? []) if (h.slug === slug && keys.includes(h.name_key)) h.souvenir = souvenir; });
 }
 
 export async function listPhotos(slug: string): Promise<{ n: number; version: number; x: number; y: number }[]> {
@@ -255,9 +270,9 @@ export async function removePhoto(slug: string, n: number) {
 }
 
 export async function removePresent(slug: string, name: string) {
-  const nameKey = name.toLowerCase();
-  if (online()) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(nameKey)}`, { method: "DELETE" });
-  else await mutate((db) => { db.hadir = db.hadir?.filter((h) => h.slug !== slug || h.name_key !== nameKey); });
+  const keys = await presentKeys(slug, name);
+  if (online()) for (const key of keys) await rest(`hadir?slug=eq.${slug}&name_key=eq.${encodeURIComponent(key)}`, { method: "DELETE" });
+  else await mutate((db) => { db.hadir = db.hadir?.filter((h) => h.slug !== slug || !keys.includes(h.name_key)); });
 }
 
 export async function addGuest(slug: string, guest: Omit<Guest, "createdAt">) {
@@ -276,5 +291,5 @@ export async function listGuests(slug: string): Promise<Guest[]> {
   const rows: GuestRow[] = online()
     ? await rest(`tamu?slug=eq.${slug}&select=*&order=created_at.desc&limit=2000`)
     : (await load()).tamu.filter((t) => t.slug === slug).reverse();
-  return rows.map((t) => ({ name: t.name, attendance: t.attendance, count: t.count, message: t.message, reason: t.reason ?? "", createdAt: t.created_at }));
+  return rows.map((t) => ({ name: shown(t.name), attendance: t.attendance, count: t.count, message: t.message, reason: t.reason ?? "", createdAt: t.created_at }));
 }
