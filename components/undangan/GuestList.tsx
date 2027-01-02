@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ATTENDANCE, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present, vipLabel, recordedBy } from "@/lib/undangan/details";
+import { ATTENDANCE, cleanName, MAX_INVITEES, sanitizeInvitees, type Guest, type Invitee, isWishOnly, type Present, vipLabel, recordedBy } from "@/lib/undangan/details";
 import { type Extras, parseText, readGuestFile, toInvitees } from "@/lib/undangan/import";
 import { copy, guestLink, inviteText, whatsapp } from "./client";
 import CopyButton from "./CopyButton";
@@ -21,6 +21,11 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
   const [qr, setQr] = useState("");
   const [editing, setEditing] = useState("");
   const [sheet, setSheet] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newPhone, setNewPhone] = useState("");
+  // Tamu yang baru ditambahkan manual: tautannya langsung ditampilkan.
+  const [added, setAdded] = useState("");
   // Pihak, kategori, dan alamat dari file yang diimpor, supaya tidak hilang di Excel berisi link.
   const extras = useRef(new Map<string, Extras>());
 
@@ -84,6 +89,18 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
     }
     catch (e) { setMessage((e as Error).message); }
   }
+  async function addOne(e: React.FormEvent) {
+    e.preventDefault();
+    const [guest] = sanitizeInvitees([{ name: newName, phone: newPhone }]);
+    if (!guest) return setMessage("Isi nama tamunya dulu.");
+    const old = list.find((g) => g.name.toLowerCase() === guest.name.toLowerCase());
+    if (old) {
+      setAdded(old.name);
+      return setMessage(`${old.name} sudah ada di daftar. Kalau orangnya berbeda, beri pembeda pada namanya.`);
+    }
+    if (list.length >= MAX_INVITEES) return setMessage(`Daftar sudah penuh (${MAX_INVITEES} tamu).`);
+    if (await save([...list, guest], `${guest.name} sudah ditambahkan.`)) { setAdded(guest.name); setNewName(""); setNewPhone(""); }
+  }
   const change = (name: string, patch: Partial<Invitee>) => save(list.map((g) => (g.name === name ? { ...g, ...patch } : g)));
   /** Dipisah tab, jadi saat ditempel di spreadsheet langsung terbagi ke kolom. */
   async function copyAll() {
@@ -113,6 +130,8 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
   }
   const mark = (name: string) => save(list.map((g) => (g.name === name ? { ...g, sent: true } : g)));
 
+  const fresh = list.find((g) => g.name === added);
+
   return (
     <div id="buku-tamu" className="grid scroll-mt-20 gap-3 rounded-2xl border-2 border-gold bg-white p-4">
       <div>
@@ -127,8 +146,30 @@ export default function GuestList({ slug, ownerKey, title, guestUrl, initial, gu
         </label>
         <a className={`${secondary} inline-flex items-center justify-center text-center`} href="/undangan/template-daftar-tamu.xlsx" download="template-daftar-tamu.xlsx">Unduh template Excel</a>
       </div>
+      <button type="button" aria-expanded={adding} className={`${primary} border-2 border-deep !bg-gold text-base !font-bold !text-ink shadow-md`} onClick={() => { setAdding((v) => !v); setAdded(""); }}>+ Tambah tamu</button>
+      {adding && (
+        <form className="grid gap-3 rounded-2xl bg-[#f7f1f9] p-3" onSubmit={addOne}>
+          <label className="text-sm font-medium">Nama tamu
+            <input required autoFocus maxLength={60} autoComplete="off" placeholder="Bapak Budi & Keluarga" className={`${field} mt-1`} value={newName} onChange={(e) => setNewName(e.target.value)} />
+          </label>
+          <label className="text-sm font-medium">Nomor WA (boleh dikosongkan)
+            <input type="tel" maxLength={30} autoComplete="off" placeholder="08…" className={`${field} mt-1`} value={newPhone} onChange={(e) => setNewPhone(e.target.value)} />
+          </label>
+          <button type="submit" className={primary} disabled={busy || !cleanName(newName)}>{busy ? "Menyimpan…" : "Simpan dan buat link"}</button>
+          {fresh && (
+            <div className="grid gap-2 rounded-xl bg-white p-3">
+              <p className="break-words text-sm font-semibold">{fresh.name}</p>
+              <a className="break-all text-sm text-violet underline" href={link(fresh)} target="_blank" rel="noopener noreferrer">{link(fresh)}</a>
+              <div className="flex flex-wrap gap-2">
+                <CopyButton text={link(fresh)} label="Salin tautan" className="min-h-11 px-2 text-sm underline" />
+                <a className={secondary} href={whatsapp(invite(fresh), fresh.phone)} target="_blank" rel="noopener noreferrer" onClick={() => mark(fresh.name)}>Kirim WA</a>
+              </div>
+            </div>
+          )}
+        </form>
+      )}
       <details>
-        <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel dari spreadsheet / ketik manual</summary>
+        <summary className="min-h-11 cursor-pointer py-2 text-sm underline">Atau tempel banyak nama sekaligus dari spreadsheet</summary>
         <textarea rows={4} aria-label="Daftar nama tamu" className={`${field} py-2`} placeholder={"Cukup nama, satu per baris:\nBapak Budi & Keluarga\nIbu Sari"} value={paste} onChange={(e) => setPaste(e.target.value)} />
         <button type="button" className={`${secondary} mt-2`} disabled={busy || !paste.trim()} onClick={async () => { if (await add(toInvitees(parseText(paste)))) setPaste(""); }}>Tambahkan</button>
       </details>
