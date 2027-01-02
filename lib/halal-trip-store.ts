@@ -72,27 +72,32 @@ export async function addBooking(booking: Omit<Booking, "id" | "createdAt">) {
   await writeRow(randomInt(1000, 2_000_000_000), { jenis: "daftar", createdAt: new Date().toISOString(), ...booking });
 }
 
-/** Terbaru di atas. Berisi data pribadi: hanya untuk admin. */
-export async function listBookings(): Promise<Booking[]> {
-  let rows: [number, Record<string, unknown>][];
+/** Semua baris dengan penanda `jenis` tertentu (pendaftaran, kode Wedding Kit). */
+export async function listRows(jenis: string): Promise<[number, Record<string, unknown>][]> {
   if (!local()) {
-    const found = (await rest("kalkulator?vendors->>jenis=eq.daftar&select=id,vendors&order=updated_at.desc&limit=500")) as { id: number; vendors: Record<string, unknown> }[];
-    rows = found.map((r) => [r.id, r.vendors]);
-  } else {
-    let all: Record<string, Record<string, unknown>> = {};
-    try { all = JSON.parse(await readFile(FILE, "utf8")); }
-    catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
-    rows = Object.entries(all).filter(([, v]) => v.jenis === "daftar").map(([id, v]) => [Number(id), v]);
+    const found = (await rest(`kalkulator?vendors->>jenis=eq.${jenis}&select=id,vendors&order=updated_at.desc&limit=500`)) as { id: number; vendors: Record<string, unknown> }[];
+    return found.map((r) => [r.id, r.vendors]);
   }
-  return rows.map(([id, v]) => ({ ...(v as unknown as Booking), id })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  let all: Record<string, Record<string, unknown>> = {};
+  try { all = JSON.parse(await readFile(FILE, "utf8")); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
+  return Object.entries(all).filter(([, v]) => v.jenis === jenis).map(([id, v]) => [Number(id), v]);
 }
 
-export async function removeBooking(id: number) {
+export async function removeRow(id: number, jenis: string) {
   if (!local()) {
-    await rest(`kalkulator?id=eq.${id}&vendors->>jenis=eq.daftar`, { method: "DELETE" });
+    await rest(`kalkulator?id=eq.${id}&vendors->>jenis=eq.${jenis}`, { method: "DELETE" });
     return;
   }
   const all = JSON.parse(await readFile(FILE, "utf8"));
-  if (all[id]?.jenis === "daftar") delete all[id];
+  if (all[id]?.jenis === jenis) delete all[id];
   await writeFile(FILE, JSON.stringify(all));
 }
+
+/** Terbaru di atas. Berisi data pribadi: hanya untuk admin. */
+export async function listBookings(): Promise<Booking[]> {
+  const rows = await listRows("daftar");
+  return rows.map(([id, v]) => ({ ...(v as unknown as Booking), id })).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export const removeBooking = (id: number) => removeRow(id, "daftar");

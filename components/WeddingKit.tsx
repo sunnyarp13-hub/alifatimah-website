@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { Check, Plus, Trash2, MessageCircle } from "lucide-react";
-import { WEDDING_KIT, BUDGET_POSTS, SECTIONS } from "@/lib/wedding-kit";
+import { BookOpen, Check, Lock, Plus, Trash2, MessageCircle } from "lucide-react";
+import { BUDGET_POSTS, isUnlocked, lessonHref, LESSONS, SECTIONS, WEDDING_KIT } from "@/lib/wedding-kit";
 
 /* ---------- Simpanan di HP pengunjung (tanpa akun, tidak dikirim ke server) ---------- */
 
@@ -35,7 +36,7 @@ function read(): State {
   return cache!;
 }
 
-function write(next: (s: State) => State) {
+export function write(next: (s: State) => State) {
   cache = next(read());
   try {
     localStorage.setItem(KEY, JSON.stringify(cache));
@@ -54,7 +55,7 @@ function subscribe(f: () => void) {
   return () => { listeners.delete(f); window.removeEventListener("storage", onStorage); };
 }
 
-const useKit = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+export const useKit = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
 const rupiah = (n: number) => `Rp${Math.round(n).toLocaleString("id-ID")}`;
 const digits = (v: string) => Number(v.replace(/\D/g, "").slice(0, 12)) || 0;
@@ -160,6 +161,9 @@ export function Checklist() {
             <ul className="overflow-hidden rounded-2xl border border-deep/10 bg-white">
               {items.map((i) => {
                 const checked = done.has(i.id);
+                if (LESSONS.some((l) => l.id === i.id)) {
+                  return <LessonRow key={i.id} id={i.id} text={i.text} done={done} />;
+                }
                 return (
                   <li key={i.id} className="flex items-start border-b border-deep/10 last:border-0">
                     <label className="flex flex-1 cursor-pointer items-start gap-3 px-4 py-3">
@@ -202,6 +206,34 @@ export function Checklist() {
         <MessageCircle className="h-4 w-4" /> Kirim yang belum siap ke WhatsApp
       </button>
     </div>
+  );
+}
+
+/** Baris checklist yang punya materi: centangnya hanya bisa dari halaman materi. */
+function LessonRow({ id, text, done }: { id: string; text: string; done: Set<string> }) {
+  const checked = done.has(id);
+  const open = isUnlocked(id, done);
+  const body = (
+    <>
+      <span aria-hidden="true" className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg border-2 ${checked ? "border-violet bg-violet text-white" : open ? "border-violet text-violet" : "border-deep/15 text-deep/30"}`}>
+        {checked ? <Check className="h-4 w-4" /> : open ? <BookOpen className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+      </span>
+      <span className="min-w-0">
+        <span className={checked ? "text-muted line-through" : open ? "text-deep" : "text-deep/40"}>{text}</span>
+        <small className="mt-0.5 block text-muted">
+          {checked ? "Selesai · baca lagi" : open ? "Baca materinya →" : "Terkunci, selesaikan materi sebelumnya"}
+        </small>
+      </span>
+    </>
+  );
+  return (
+    <li className="border-b border-deep/10 last:border-0">
+      {open ? (
+        <Link href={lessonHref(id)} className="flex items-start gap-3 px-4 py-3 hover:bg-[#faf6fc]">{body}</Link>
+      ) : (
+        <div className="flex items-start gap-3 px-4 py-3">{body}</div>
+      )}
+    </li>
   );
 }
 

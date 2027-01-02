@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
       { source: "/undangan/:slug([a-z0-9-]+)/tamu", destination: "/undangan/u/:slug/tamu" },
     ];
   },
+  // Materi Wedding Kit dibaca dari file saat halaman diminta, jadi harus ikut ke server.
+  outputFileTracingIncludes: { "/wedding-kit/materi/*": ["./content/wedding-kit/*.md"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

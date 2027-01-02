@@ -8,6 +8,8 @@
 export const WEDDING_KIT = {
   name: "Wedding Kit",
   href: "/wedding-kit",
+  /** Pesan WhatsApp saat calon klien meminta kode. */
+  askCode: "Assalamu’alaikum Alifatimah, saya ingin minta kode akses Wedding Kit. Nama saya: ",
   tagline: "Otw halal? Cek dulu persiapanmu.",
   description:
     "Checklist persiapan nikah dari A sampai Z: persiapan diri, keluarga, KUA, mahar, seserahan, vendor, budget, hitung undangan, sampai setelah akad.",
@@ -22,7 +24,7 @@ export const SECTIONS: Section[] = [
     id: "diri",
     label: "Diri",
     title: "Persiapan pribadi",
-    intro: "Diisi masing-masing, calon suami maupun calon istri.",
+    intro: "Diisi masing-masing, calon suami maupun calon istri. Baca materinya berurutan; satu selesai, berikutnya terbuka.",
     groups: [
       {
         title: "Spiritual",
@@ -313,3 +315,14 @@ export const REFERENCES = [
   { type: "Buku", title: "Bahagianya Merayakan Cinta — Salim A. Fillah", note: "Bahasa ringan, cocok untuk bacaan awal." },
   { type: "Skrining", title: "Elsimil (BKKBN) dan puskesmas", note: "Skrining siap nikah dan cek kesehatan." },
 ] as const;
+
+/** Checklist yang punya materi (content/wedding-kit/<id>.md). Harus dibuka berurutan. */
+export const LESSONS: Item[] = SECTIONS[0].groups.flatMap((g) => g.items);
+
+export const lessonHref = (id: string) => `${WEDDING_KIT.href}/materi/${id}`;
+
+/** Terbuka bila sudah selesai, atau semua materi sebelumnya sudah selesai. */
+export function isUnlocked(id: string, done: Set<string>) {
+  const i = LESSONS.findIndex((l) => l.id === id);
+  return done.has(id) || LESSONS.slice(0, i).every((l) => done.has(l.id));
+}
