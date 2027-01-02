@@ -37,6 +37,52 @@ Jenis pemeriksaan dan biayanya berbeda di tiap fasilitas. Tanyakan lebih dulu.
 
 Menyembunyikan penyakit yang berdampak pada pasangan merusak kepercayaan dan bisa berdampak hukum. Di sisi lain, hasil pemeriksaan adalah data pribadi; jangan disebarkan.
 
+## Memahami beberapa hasil
+
+Baca hasil bersama tenaga kesehatan. Gambaran umumnya:
+
+- **Hemoglobin rendah:** kemungkinan anemia. Penyebabnya perlu dicari, sering karena kurang zat besi.
+- **Lingkar lengan atas di bawah 23,5 cm** pada perempuan: berisiko kurang energi kronis, perlu perbaikan gizi sebelum hamil.
+- **Indeks massa tubuh** terlalu rendah atau tinggi: berpengaruh pada kesuburan dan kehamilan.
+- **Tekanan darah atau gula tinggi:** perlu pemantauan dan pengobatan.
+- **Rhesus negatif** pada calon ibu: beri tahu dokter, karena ada hal yang harus diperhatikan saat hamil.
+- **Hasil reaktif** pada skrining penyakit menular: perlu pemeriksaan lanjutan untuk memastikan.
+
+Jangan mendiagnosis diri dari angka saja.
+
+## Tanya jawab cek kesehatan
+
+**Apakah hasilnya wajib sama-sama ditunjukkan?**
+Sepakati untuk saling terbuka pada hal yang memengaruhi pasangan dan calon anak.
+
+**Bagaimana bila calonku tidak mau diperiksa?**
+Jelaskan bahwa ini untuk melindungi berdua. Penolakan yang keras layak dibicarakan lebih dalam dengan keluarga.
+
+**Apakah dicek keperawanan?**
+Cek kesehatan pranikah bukan tes keperawanan. Tes semacam itu tidak punya dasar medis yang sah. Kamu berhak menolak.
+
+**Kalau aku sehat, perlu periksa?**
+Banyak kondisi tidak bergejala, seperti anemia ringan, hepatitis B, atau sifat talasemia.
+
+**Apakah ditanggung BPJS?**
+Sebagian layanan bisa, sebagian tidak. Tanyakan di fasilitasmu.
+
+## Rencana tiga bulan
+
+- **Bulan pertama:** periksa, pahami hasil, mulai pengobatan bila perlu.
+- **Bulan kedua:** perbaiki makan, tidur, dan olahraga. Ikuti kontrol.
+- **Bulan ketiga:** periksa ulang bagian yang bermasalah, lengkapi imunisasi, dan bicarakan rencana kehamilan.
+
+Siapkan daftar pertanyaan sebelum bertemu dokter:
+
+1. Apa arti hasil ini untuk kehidupan sehari-hari?
+2. Apakah ada risiko untuk pasangan atau anak?
+3. Apa yang bisa diperbaiki sebelum menikah?
+4. Kapan harus kontrol lagi?
+5. Apakah perlu menunda kehamilan, dan berapa lama?
+
+Simpan hasil di satu map, difoto sebagai cadangan. Riwayat ini akan berguna saat periksa kehamilan. Bila mendapat kabar yang berat, jangan memutuskan apa pun di hari yang sama. Cari penjelasan kedua bila perlu, berdoa, dan libatkan orang yang bisa dipercaya.
+
 ## Latihan sebelum lanjut
 
 1. Cari fasilitas yang melayani cek calon pengantin.

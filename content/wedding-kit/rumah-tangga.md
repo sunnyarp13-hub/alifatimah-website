@@ -39,6 +39,49 @@ Jangan mencampur cairan pembersih.
 
 Allah memuji orang yang tidak berlebihan dan tidak pula kikir (QS. Al-Furqan: 67).
 
+## Resep dasar yang wajib bisa
+
+**Tumis sayur.** Iris bawang merah dan putih, tumis sampai harum, masukkan sayur keras lebih dulu, beri sedikit air, garam, dan sedikit gula. Angkat saat sayur masih segar.
+
+**Telur dadar.** Kocok telur, bawang, garam. Masak dengan api kecil sampai matang merata.
+
+**Ayam ungkep.** Rebus ayam dengan bawang, kunyit, ketumbar, serai, daun salam, dan garam sampai air menyusut. Simpan di kulkas, goreng saat perlu.
+
+**Sup.** Tumis bawang putih, tambah air, masukkan wortel dan kentang, lalu sayur lunak, bumbui.
+
+Tiga atau empat menu ini cukup untuk bertahan di awal.
+
+## Tanya jawab urusan rumah
+
+**Aku tidak pernah diajari.**
+Belajar dari orang tua, video resep, atau teman. Gagal beberapa kali itu normal.
+
+**Boleh beli makan saja?**
+Boleh bila anggaran memadai. Tetap punya kemampuan dasar untuk saat sakit atau uang menipis.
+
+**Pakai jasa ART atau laundry?**
+Boleh sesuai kemampuan. Hitung biayanya di anggaran.
+
+**Standar bersih kami berbeda.**
+Sepakati standar minimum bersama. Yang ingin lebih rapi boleh mengerjakan lebih, tanpa merendahkan.
+
+**Siapa yang mengerjakan saat keduanya bekerja?**
+Bagi menurut waktu dan tenaga, tinjau berkala.
+
+## Papan tugas mingguan
+
+Contoh pembagian:
+
+- **Setiap hari:** yang memasak tidak mencuci piring.
+- **Senin dan Kamis:** cuci pakaian.
+- **Rabu:** buang sampah besar dan cek stok.
+- **Sabtu:** bersih kamar mandi dan pel, dikerjakan berdua.
+- **Ahad:** susun menu dan belanja.
+
+Tempel di dinding atau simpan di catatan bersama. Setelah sebulan, tanyakan: mana yang terasa berat sebelah?
+
+Ucapkan terima kasih untuk pekerjaan yang rutin sekalipun. Pekerjaan rumah sering tidak terlihat sampai tidak dikerjakan. Rumah yang hangat dibangun oleh orang yang melihat usaha pasangannya.
+
 ## Latihan sebelum lanjut
 
 1. Masak tiga menu berbeda minggu ini.

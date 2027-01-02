@@ -36,6 +36,51 @@ Waspadai kelas yang menjanjikan “pasti dapat jodoh”, menyuruh taat tanpa bat
 
 Pertanyaan yang layak ditanyakan di kelas: bagaimana menyikapi campur tangan keluarga, bagaimana mengatur uang bila penghasilan tidak tetap, dan apa yang dilakukan saat komunikasi buntu.
 
+## Contoh jadwal belajar tiga bulan
+
+Kalau di daerahmu kelasnya hanya satu atau dua hari, lengkapi sendiri dengan jadwal seperti ini.
+
+**Bulan 1: fondasi.** Niat, tujuan pernikahan, fikih akad, hak dan kewajiban. Satu kajian per pekan dan catatan satu halaman.
+
+**Bulan 2: keterampilan hubungan.** Mengenal diri, komunikasi, konflik, keluarga besar. Praktikkan dengan keluarga sendiri dulu.
+
+**Bulan 3: urusan nyata.** Keuangan, kesehatan reproduksi, parenting, administrasi. Buat anggaran dan lakukan cek kesehatan.
+
+Tidak perlu semuanya dari satu lembaga. Yang penting pengajarnya sesuai bidang: fikih ke ahli fikih, kesehatan ke tenaga kesehatan, kejiwaan ke psikolog.
+
+## Tanya jawab kelas pranikah
+
+**Aku belum punya calon. Apa tidak terlalu cepat?**
+Justru paling enak. Kamu belajar tanpa dikejar tanggal dan bisa memakai ilmunya untuk memilih pasangan.
+
+**Calonku tidak mau ikut kelas.**
+Tanyakan alasannya: malu, waktu, biaya, atau merasa sudah tahu. Tawarkan pilihan daring atau jadwal lain. Perhatikan juga kemauannya belajar, karena itu akan terbawa ke rumah tangga.
+
+**Apakah sertifikat kelas penting?**
+Sertifikat berguna sebagai bukti ikut. Yang menentukan adalah perubahan perilaku.
+
+**Bimwin tidak ada jadwalnya sebelum akad.**
+Tanyakan ke KUA soal jadwal berikutnya, bimbingan mandiri, atau daring. Kementerian Agama menyediakan beberapa bentuk bimbingan.
+
+**Materinya terasa hanya menuntut perempuan.**
+Bandingkan dengan sumber lain. Ajaran yang utuh membebankan tanggung jawab kepada keduanya.
+
+## Lembar catatan kelas
+
+Salin format ini untuk tiap pertemuan:
+
+- **Judul dan pengajar:**
+- **Satu kalimat inti:**
+- **Dalil atau dasar ilmiah yang disebut:**
+- **Yang mengubah pandanganku:**
+- **Yang aku tidak setuju atau belum paham:**
+- **Satu tindakan dalam tujuh hari:**
+- **Pertanyaan untuk calon pasangan:**
+
+Setelah tiga pertemuan, baca ulang. Biasanya akan terlihat satu tema yang berulang, dan itu sering kali adalah bagian yang paling perlu kamu kerjakan.
+
+Jangan lupa mengevaluasi praktikmu. Kalau di kelas kamu belajar mendengarkan tanpa memotong, coba malam itu juga dengan orang tuamu. Perhatikan apa yang terjadi. Rumah orang tua adalah tempat latihan yang paling jujur sebelum kamu punya rumah sendiri.
+
 ## Latihan sebelum lanjut
 
 1. Cari dua pilihan kelas pranikah.

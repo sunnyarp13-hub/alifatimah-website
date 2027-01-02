@@ -35,6 +35,53 @@ Kalau buntu, libatkan penengah yang adil dari kedua pihak (QS. An-Nisa: 35), ust
 
 Bedakan **konflik** dengan **kekerasan**. Kekerasan tidak diselesaikan dengan “komunikasi yang lebih lembut” dari korban. Utamakan keselamatan dan cari bantuan (SAPA 129).
 
+## Studi kasus: ribut soal mudik
+
+Lebaran pertama, Hana ingin ke rumah orang tuanya, Yoga ke rumah orang tuanya. Percakapan berubah menjadi, “Kamu nggak pernah mikirin keluargaku!”
+
+Pakai langkah ini:
+
+1. Jeda dulu.
+2. Bergantian bicara. Hana: ibunya sendirian tahun ini. Yoga: ia anak pertama dan diharapkan hadir.
+3. Temukan kebutuhan: keduanya ingin orang tuanya merasa dihargai.
+4. Kumpulkan pilihan: bergantian tiap tahun; hari pertama di satu rumah lalu pindah; mengundang orang tua berkumpul; berkunjung sebelum lebaran.
+5. Pilih, sepakati, dan catat untuk tahun depan.
+6. Masing-masing menyampaikan keputusan kepada orang tuanya sendiri.
+
+Perhatikan: tidak ada yang “menang”, tetapi keduanya didengar.
+
+## Tanya jawab konflik
+
+**Bolehkah tidur sebelum masalah selesai?**
+Boleh, bila sudah terlalu lelah. Sepakati kapan dilanjutkan, dan tutup dengan sikap baik.
+
+**Pasanganku selalu diam.**
+Beri ruang, tawarkan waktu yang jelas, dan buat suasana aman supaya ia tidak takut diserang. Boleh menulis dulu bila sulit bicara.
+
+**Apakah harus selalu mengalah?**
+Tidak. Mengalah terus tanpa bicara menumpuk kesal. Cari giliran yang adil.
+
+**Masalah yang sama berulang.**
+Beberapa perbedaan tidak hilang. Kelola: buat aturan, sistem, atau toleransi yang disepakati.
+
+**Kapan perlu konselor?**
+Saat obrolan selalu berujung menyakiti, saat ada pihak ketiga, atau saat salah satu sudah putus asa. Datang lebih awal lebih baik.
+
+## Buat protokol konflik
+
+Sepakati sebelum ada masalah:
+
+- **Kata jeda:** …
+- **Lama jeda:** maksimal …
+- **Waktu tidak boleh bahas masalah berat:** misalnya lewat pukul 22.00 atau saat berkendara.
+- **Dilarang:** membentak, menghina, mengancam pergi, mengungkit aib.
+- **Cara berbaikan:** misalnya duduk bersama dan menyebut satu kesalahan sendiri.
+- **Penengah bila buntu:** …
+
+Setelah tiap konflik, tanyakan tiga hal dengan tenang: Apa pemicunya? Apa yang kulakukan yang memperburuk? Apa yang akan kita coba lain kali?
+
+Meminta maaf yang baik menyebut perbuatannya: “Maaf aku membentak tadi,” bukan “Maaf kalau kamu tersinggung.” Lalu buktikan dengan perubahan. Memaafkan juga bagian dari penyelesaian: setelah sepakat selesai, jangan dijadikan senjata di pertengkaran berikutnya.
+
 ## Latihan sebelum lanjut
 
 1. Dari empat perusak, mana yang paling sering kamu lakukan?

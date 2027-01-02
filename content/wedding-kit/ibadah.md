@@ -51,6 +51,52 @@ Rasulullah ﷺ mendoakan rahmat bagi suami yang bangun malam lalu membangunkan i
 
 Hati-hati dengan satu jebakan: ibadah dipakai untuk menghakimi pasangan. Mengajak itu dengan contoh dan kelembutan.
 
+## Studi kasus: Subuh selalu kesiangan
+
+Fajar sering begadang, lalu Subuhnya terlewat. Ia berjanji “besok bangun”, tetapi mengulang pola yang sama. Masalahnya bukan hanya niat, melainkan sistem.
+
+Yang ia ubah:
+
+- Jam tidur ditetapkan, HP diisi daya di luar kamar.
+- Alarm diletakkan jauh sehingga harus berdiri.
+- Kopi sore dihentikan.
+- Ia minta ibunya membangunkan.
+- Ia mencatat hasilnya di kalender.
+
+Dua minggu pertama masih ada bolong. Ia tidak berhenti, hanya memperbaiki penyebabnya satu per satu. Itu yang disebut istiqamah: kembali lagi setiap kali jatuh.
+
+## Tanya jawab ibadah
+
+**Calonku jarang shalat, tapi baik sekali. Bagaimana?**
+Kebaikan kepada manusia penting, tetapi shalat adalah kewajiban pokok. Lihat apakah ia mau berubah **sekarang**, dengan usaha yang nyata, bukan janji setelah menikah. Bicarakan dengan wali dan guru sebelum memutuskan.
+
+**Aku merasa belum pantas karena ibadahku masih kurang.**
+Tidak ada yang sempurna. Yang dinilai adalah kesungguhan memperbaiki. Perbaiki yang wajib dulu, baru tambah yang sunnah.
+
+**Apakah pasangan harus punya amalan yang sama banyak?**
+Tidak. Tiap orang punya kekuatan berbeda. Sepakati yang wajib dijaga, lalu saling menyemangati untuk yang sunnah.
+
+**Saat haid aku merasa jauh dari Allah.**
+Masih banyak ibadah yang bisa dilakukan: dzikir, doa, mendengarkan bacaan Al-Qur’an, sedekah, belajar, dan berbuat baik. Meninggalkan shalat saat haid adalah ketaatan.
+
+## Rencana 30 hari
+
+**Minggu 1: jaga yang wajib.** Shalat lima waktu, catat tiap hari. Fokus pada waktu yang paling sulit.
+
+**Minggu 2: perbaiki kualitas.** Pelajari arti Al-Fatihah dan bacaan ruku serta sujud. Pelan-pelan saat shalat.
+
+**Minggu 3: tambah Al-Qur’an.** Satu halaman atau 10 menit tahsin setiap hari.
+
+**Minggu 4: ajak satu orang.** Ingatkan keluarga atau teman shalat dengan lembut. Ini latihan untuk peranmu di rumah nanti.
+
+Di akhir bulan, jawab:
+
+- Apa yang paling membantu konsistensiku?
+- Apa yang paling sering menggagalkan?
+- Kebiasaan mana yang akan kubawa ke rumah tanggaku?
+
+Kalau gagal di tengah jalan, jangan ulang dari nol dengan rasa bersalah. Lanjutkan saja dari shalat berikutnya.
+
 ## Latihan sebelum lanjut
 
 1. Catat shalatmu tujuh hari berturut-turut: tepat waktu, terlambat, atau terlewat.

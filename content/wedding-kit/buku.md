@@ -35,6 +35,48 @@ Setelah tiap bab, tanyakan:
 
 Tidak semua pengalaman penulis berlaku untuk semua orang. Kalau ada pendapat yang terasa janggal atau berat sebelah, tanyakan kepada guru.
 
+## Contoh cara mencatat satu bab
+
+Misalnya kamu membaca bab tentang komunikasi. Catatanmu bisa seperti ini:
+
+- **Ide utama:** banyak konflik berasal dari asumsi.
+- **Contoh di hidupku:** aku sering menyangka teman marah padahal ia sibuk.
+- **Tindakan:** bertanya dulu sebelum menyimpulkan.
+- **Pertanyaan:** bagaimana kalau yang ditanya tidak mau menjawab?
+
+Empat baris ini lebih berguna daripada menggarisbawahi satu halaman penuh.
+
+## Tanya jawab membaca
+
+**Aku tidak suka membaca.**
+Mulai dari 5 halaman sehari. Boleh dibantu versi audio atau kajian yang membahas buku yang sama, asal kamu tetap menyelesaikan bukunya.
+
+**Buku mana yang paling dulu?**
+Satu yang umum dan lengkap, seperti buku dari Kementerian Agama. Setelah itu baru yang mendalam sesuai kebutuhan.
+
+**Bolehkah membaca buku psikologi dari penulis non-muslim?**
+Boleh untuk keterampilan seperti komunikasi dan pengasuhan, dengan menyaring hal yang bertentangan dengan syariat.
+
+**Isi dua buku berbeda.**
+Periksa apakah perbedaannya soal pendapat fikih, budaya, atau pengalaman pribadi. Untuk fikih, tanyakan kepada guru.
+
+**Buku elektronik bajakan banyak beredar.**
+Hindari. Pakai perpustakaan, aplikasi perpustakaan digital resmi seperti iPusnas, atau beli bekas.
+
+## Klub baca berdua atau bertiga
+
+Membaca bersama membuatmu lebih konsisten.
+
+1. Ajak satu atau dua teman sesama jenis, atau saudara.
+2. Pilih satu buku dan bagi per minggu.
+3. Bertemu 30 menit: tiap orang membawa satu hal yang berkesan dan satu pertanyaan.
+4. Jangan jadikan ajang menceritakan aib orang.
+5. Tutup dengan satu tindakan masing-masing.
+
+Dengan calon pasangan, cukup bertukar ringkasan dan jawaban atas pertanyaan, dengan pendamping atau di grup yang ada keluarganya. Perbedaan pendapat saat membahas buku adalah latihan yang bagus: kamu bisa melihat cara ia berargumen, mendengar, dan mengakui bila belum tahu.
+
+Setelah satu buku tamat, jangan buru-buru membeli lima lagi. Praktikkan dulu tiga hal dari buku pertama selama sebulan. Ilmu yang dijalankan sedikit lebih bernilai daripada ilmu yang hanya ditumpuk.
+
 ## Latihan sebelum lanjut
 
 1. Pilih satu buku hari ini.

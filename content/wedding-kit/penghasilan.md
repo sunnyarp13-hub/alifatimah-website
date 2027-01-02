@@ -41,6 +41,51 @@ Istri boleh bekerja dengan menjaga adab dan kesepakatan. Hartanya tetap miliknya
 
 Jangan tertipu janji cepat kaya: judi online, pinjaman ilegal, dan investasi bodong menghancurkan banyak rumah tangga.
 
+## Contoh hitungan
+
+Contoh saja, angka tiap kota berbeda.
+
+- Penghasilan bersih: Rp5.500.000.
+- Kontrakan: Rp1.200.000.
+- Makan dan dapur: Rp1.800.000.
+- Listrik, air, internet: Rp450.000.
+- Transportasi: Rp500.000.
+- Kesehatan dan BPJS: Rp200.000.
+- Bantuan orang tua: Rp400.000.
+- Sosial dan sedekah: Rp250.000.
+- Tabungan: Rp500.000.
+
+Total Rp5.300.000, sisa Rp200.000. Terlihat bahwa ruang geraknya sempit: satu kejadian tak terduga bisa membuat minus. Pilihannya menambah penghasilan atau menekan kontrakan dan makan.
+
+Sekarang isi dengan angkamu.
+
+## Tanya jawab penghasilan
+
+**Berapa gaji minimal untuk menikah?**
+Tidak ada angka dari syariat. Ukur dari kebutuhan pokok di kotamu dan gaya hidup yang disepakati.
+
+**Bolehkah menikah saat masih kuliah?**
+Boleh bila mampu memenuhi tanggung jawab dan ada rencana yang jelas. Dukungan keluarga perlu disepakati terbuka, bukan diasumsikan.
+
+**Keluarga calon istri menuntut pesta mahal.**
+Bicarakan dengan angka. Tawarkan bentuk acara yang sesuai kemampuan. Jangan berutang demi memenuhi gengsi.
+
+**Apakah usaha sampingan perlu?**
+Bila ada waktu dan tenaga. Mulai dari keterampilan yang sudah ada, tanpa modal pinjaman berbunga.
+
+**Gaji pasangan lebih besar.**
+Bukan masalah bila ada saling menghargai dan kewajiban tetap dipahami.
+
+## Rencana 90 hari menambah kemampuan
+
+- **Hari 1–30:** catat semua pengeluaran. Pilih satu keterampilan yang bisa dijual atau menaikkan posisimu.
+- **Hari 31–60:** latih 5 jam per minggu, buat contoh karya, perbarui CV.
+- **Hari 61–90:** kirim lamaran atau tawarkan jasa ke 20 calon pelanggan, evaluasi hasilnya.
+
+Jaga sumber utama sambil mencoba yang baru. Periksa juga kehalalan pekerjaanmu: rezeki yang halal meski sedikit membawa ketenangan.
+
+Di akhir 90 hari, tulis tiga angka: penghasilan rata-rata, pengeluaran rata-rata, dan tabungan. Tiga angka itu jauh lebih meyakinkan di hadapan calon mertua daripada kalimat “insya Allah ada saja rezekinya.”
+
 ## Latihan sebelum lanjut
 
 1. Tulis penghasilan bersihmu tiga bulan terakhir.

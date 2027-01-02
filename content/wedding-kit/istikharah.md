@@ -54,6 +54,52 @@ Cara ngobrol supaya tidak jadi debat:
 
 Bedakan keberatan soal **agama, akhlak, dan keselamatan** (perlu ditimbang serius) dengan keberatan soal gengsi atau suku (bisa didiskusikan pelan-pelan).
 
+## Studi kasus: restu belum turun
+
+Dimas sudah istikharah dan merasa mantap. Ibu calonnya keberatan karena pekerjaan Dimas masih kontrak. Dimas kecewa dan berpikir, “Kalau sudah istikharah, harusnya lancar.”
+
+Hambatan belum tentu berarti “jangan”. Bisa jadi itu bagian yang perlu disiapkan. Yang bisa dilakukan:
+
+1. Cari tahu kekhawatiran persisnya: penghasilan, tempat tinggal, atau masa depan anaknya.
+2. Jawab dengan rencana, bukan dengan marah. Tunjukkan penghasilan, tabungan, dan rencana bila kontrak tidak diperpanjang.
+3. Beri waktu dan tetap santun.
+4. Minta bantuan orang yang dihormati keluarga.
+5. Tetap terbuka pada kemungkinan bahwa jawabannya tidak, dan minta hati yang ridha.
+
+Yang tidak boleh: menikah diam-diam tanpa wali yang sah, atau menekan dengan ancaman.
+
+## Tanya jawab istikharah dan musyawarah
+
+**Setelah istikharah hatiku tetap biasa saja. Bagaimana?**
+Tidak harus ada rasa istimewa. Timbang data dan nasihat, ambil keputusan yang paling baik menurut agama dan akal, lalu bertawakal.
+
+**Bolehkah minta orang lain istikharah untukku?**
+Orang lain boleh mendoakanmu, tetapi shalat istikharah diajarkan untuk orang yang punya urusan.
+
+**Orang tua menolak karena beda suku. Bagaimana?**
+Islam menilai kemuliaan dari takwa (QS. Al-Hujurat: 13). Sampaikan dengan lembut, beri kesempatan mereka mengenal calonmu, dan libatkan penengah. Proses ini bisa butuh waktu.
+
+**Wali menolak tanpa alasan yang dibenarkan, apa yang bisa dilakukan?**
+Jangan mengambil jalan sendiri. Konsultasikan ke KUA atau Pengadilan Agama, yang berwenang menilai dan menetapkan wali hakim bila syaratnya terpenuhi.
+
+**Terlalu banyak yang memberi pendapat, jadi bingung.**
+Batasi. Musyawarah bukan survei. Pilih orang yang paham, sayang kepadamu, dan bisa menjaga rahasia.
+
+## Lembar keputusan
+
+Setelah shalat dan musyawarah, isi lembar sederhana ini.
+
+- **Agama dan akhlak:** apa bukti nyata yang kamu lihat, bukan hanya yang ia katakan?
+- **Tanggung jawab:** bagaimana ia memegang janji, uang, dan pekerjaan?
+- **Cara marah:** apa yang ia lakukan saat kecewa?
+- **Keluarga:** adakah hal yang harus diantisipasi?
+- **Kesepakatan besar:** tempat tinggal, kerja, anak, dan bantuan orang tua.
+- **Nasihat yang diterima:** apa yang berulang disebut oleh orang yang berbeda?
+
+Beri tiap bagian tanda: **aman**, **perlu dibahas**, atau **tanda bahaya**. Kalau ada tanda bahaya, jangan ditutup dengan kalimat “nanti juga berubah”.
+
+Keputusan yang baik tidak menjamin hidup tanpa ujian. Ia membuatmu bisa berkata, “Aku sudah berikhtiar dengan benar,” lalu menjalani sisanya dengan tawakal.
+
 ## Latihan sebelum lanjut
 
 1. Hafalkan atau cetak doa istikharah, lalu kerjakan shalatnya.

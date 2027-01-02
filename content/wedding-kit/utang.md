@@ -31,6 +31,53 @@ Sampaikan saat hubungan sudah serius dan sebelum tanggal ditetapkan:
 
 Suami istri tidak otomatis menanggung utang pribadi pasangannya secara syar’i, tetapi dampaknya terasa di dapur. Soal tanggungan hukum dan harta bersama, konsultasikan bila jumlahnya besar.
 
+## Studi kasus: paylater yang menumpuk
+
+Vino punya empat tagihan paylater dan satu cicilan motor. Total cicilannya setengah gaji. Ia belum bercerita kepada calonnya.
+
+Langkahnya:
+
+1. Buat tabel semua tagihan dengan angka asli.
+2. Tutup fitur paylater setelah lunas, dan jangan menambah.
+3. Susun anggaran ketat untuk beberapa bulan.
+4. Lunasi yang terkecil dulu untuk membebaskan arus uang, lalu alihkan ke yang berikutnya.
+5. Ceritakan kepada calon, lengkap dengan rencana.
+6. Kecilkan pesta, atau geser tanggal bila perlu.
+
+Calonnya berhak tahu dan berhak memberi pendapat sebelum terikat.
+
+## Tanya jawab utang
+
+**Apakah boleh menikah saat masih punya utang?**
+Boleh, selama kewajiban nafkah bisa dipenuhi, utang dibayar, dan pasangan tahu.
+
+**KPR atau cicilan syariah termasuk?**
+Tetap kewajiban yang harus dicatat dan disampaikan, apa pun akadnya.
+
+**Utang orang tua yang harus kubantu?**
+Sampaikan juga, karena memengaruhi anggaran.
+
+**Temanku berutang kepadaku.**
+Catat. Allah memerintahkan memberi tenggang kepada yang kesulitan (QS. Al-Baqarah: 280).
+
+**Data pinjolku disebar dan diancam.**
+Simpan bukti, laporkan ke OJK dan polisi, dan beri tahu orang terdekat supaya tidak tertipu.
+
+## Cara membuka obrolan
+
+Pilih waktu tenang, dengan pendamping bila sesuai. Contoh:
+
+> “Sebelum tanggalnya kita pastikan, aku perlu jujur soal keuanganku. Aku punya tanggungan segini, cicilan per bulan segini, dan targetku lunas di bulan ini. Aku mau kamu tahu dan kasih pendapat.”
+
+Bila kamu yang mendengar:
+
+- Ucapkan terima kasih sudah jujur.
+- Tanyakan asal utangnya dan apa yang sudah berubah.
+- Lihat rencananya, jangan hanya penyesalannya.
+- Minta waktu untuk berpikir dan bermusyawarah.
+
+Waspadai bila utang berasal dari judi atau kebohongan berulang. Itu membutuhkan pemulihan nyata lebih dulu, bukan sekadar janji. Bantuan profesional dan pengawasan keluarga sangat dianjurkan sebelum melangkah.
+
 ## Latihan sebelum lanjut
 
 1. Buat tabel utang. Kalau tidak punya, tulis juga “tidak punya” beserta janji yang belum ditunaikan.

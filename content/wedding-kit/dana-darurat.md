@@ -32,6 +32,46 @@ Lindungi juga dengan BPJS Kesehatan yang aktif.
 
 Jangan menguras seluruh tabungan untuk pesta. Lebih baik acara sederhana dan memulai rumah tangga dengan cadangan.
 
+## Contoh pemakaian
+
+**Termasuk darurat:** rawat inap yang tidak ditanggung penuh, kehilangan pekerjaan, atap bocor parah, kendaraan untuk bekerja rusak.
+
+**Bukan darurat:** promo besar, HP model baru padahal yang lama masih baik, kondangan yang sudah diketahui jauh hari, liburan.
+
+Pengeluaran tahunan seperti pajak kendaraan, mudik, atau kurban sebaiknya punya **pos tabungan sendiri**, supaya tidak menggerus dana darurat.
+
+Tiga pertanyaan sebelum mengambil: Apakah mendesak? Apakah penting? Apakah tidak bisa diperkirakan? Bila ada jawaban tidak, cari pos lain.
+
+## Tanya jawab dana darurat
+
+**Lebih dulu lunasi utang atau menabung?**
+Siapkan cadangan kecil dulu, misalnya setengah sampai satu bulan pengeluaran, sambil tetap membayar cicilan. Setelah itu fokus melunasi utang yang mahal.
+
+**Bolehkah disimpan dalam emas?**
+Sebagian boleh, tetapi harga bisa naik turun dan ada selisih jual beli. Simpan porsi utama dalam bentuk yang cepat cair.
+
+**Apakah perlu zakat?**
+Tabungan yang mencapai nisab dan haul terkena zakat. Hitung atau tanyakan ke lembaga zakat.
+
+**Punya suami istri digabung?**
+Boleh satu dana bersama dengan kesepakatan jelas, sambil tiap orang tetap punya harta pribadinya.
+
+**Penghasilanku pas-pasan.**
+Mulai dari Rp10.000 atau Rp20.000 secara rutin. Yang dibangun adalah kebiasaan.
+
+## Peta jalan
+
+1. **Tahap 1:** Rp500.000 pertama.
+2. **Tahap 2:** satu bulan pengeluaran.
+3. **Tahap 3:** tiga bulan.
+4. **Tahap 4:** enam bulan atau sesuai tanggungan.
+
+Rayakan tiap tahap dengan sederhana, tanpa memakai dananya.
+
+Buat catatan satu lembar: nama bank, atas nama siapa, jumlah target, dan aturan pakai. Beri tahu pasangan setelah menikah.
+
+Bayangkan dua rumah tangga yang sama-sama kehilangan pekerjaan. Yang satu habis-habisan untuk pesta, yang satu sederhana dan menyimpan cadangan enam bulan. Keduanya diuji, tetapi yang kedua punya ruang untuk berpikir jernih dan tidak saling menyalahkan.
+
 ## Latihan sebelum lanjut
 
 1. Hitung pengeluaran bulananmu.

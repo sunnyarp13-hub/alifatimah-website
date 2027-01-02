@@ -49,6 +49,48 @@ Kebiasaan baik: catat tanggal dan jam mulai serta selesai haid, di kalender atau
 
 Darah yang tidak biasa, sangat banyak, disertai nyeri hebat, atau muncul terus-menerus juga perlu **diperiksakan ke dokter**. Hukum fikih dan kesehatan berjalan bersama.
 
+## Contoh kasus yang sering terjadi
+
+**Darah berhenti di waktu Ashar.** Bila haid berhenti dan masih ada waktu shalat, perempuan mandi wajib lalu shalat. Dalam mazhab Syafi’i, ada ketentuan tentang mengganti shalat sebelumnya yang bisa dijamak, misalnya Zhuhur bila suci pada waktu Ashar. Pelajari detailnya dengan ustadzah.
+
+**Darah keluar lagi setelah berhenti.** Bila masih dalam rentang 15 hari, hitungannya bisa tetap haid. Karena itu catatan tanggal dan jam sangat membantu saat bertanya.
+
+**Flek sebelum atau sesudah haid.** Hukumnya tergantung waktu dan lamanya. Jangan menebak; catat lalu tanyakan.
+
+**Bangun tidur dan mendapati bekas mani.** Wajib mandi, walaupun tidak ingat mimpi. Kalau ragu apakah itu mani atau cairan lain, tanyakan ciri-cirinya kepada guru.
+
+## Tanya jawab thaharah
+
+**Apakah sabun dan sampo termasuk syarat mandi wajib?**
+Tidak. Syaratnya air suci yang merata. Sabun dipakai untuk kebersihan. Pastikan air yang dipakai membilas tidak berubah menjadi bukan air mutlak.
+
+**Apakah rambut harus dibuka ikatannya?**
+Air harus sampai ke seluruh rambut dan kulit kepala. Kalau ikatan menghalangi, harus dibuka.
+
+**Bolehkah menunda mandi junub?**
+Boleh selama tidak melewatkan waktu shalat. Disunnahkan berwudhu bila ingin tidur dalam keadaan junub.
+
+**Apakah softlens atau behel membatalkan mandi?**
+Yang diwajibkan adalah bagian luar tubuh. Bagian dalam mata dan mulut tidak wajib dibasuh dalam mandi wajib menurut mazhab Syafi’i.
+
+**Aku malu bertanya soal ini.**
+Wajar, tetapi ini menyangkut sah tidaknya shalatmu. Cari guru sesama jenis atau kelas fikih perempuan.
+
+## Siapkan catatan thaharahmu
+
+Buat satu halaman ringkasan di HP:
+
+- Rukun wudhu dan hal yang membatalkannya.
+- Hal yang mewajibkan mandi.
+- Rukun dan sunnah mandi wajib.
+- Perempuan: tanggal dan jam haid tiga bulan terakhir, serta kebiasaan siklus.
+- Daftar pertanyaan yang belum terjawab.
+- Nama guru atau kajian tempat bertanya.
+
+Praktikkan sekali mandi wajib dengan urutan lengkap sambil memperhatikan bagian yang sering terlewat. Lalu periksa wudhumu di depan orang yang paham, siapa tahu ada bagian yang selama ini kurang.
+
+Setelah menikah, suami dan istri bisa saling mengingatkan dengan sopan, misalnya soal waktu shalat setelah suci. Ilmu yang disiapkan sejak sekarang membuat obrolan itu tidak canggung dan tidak membingungkan.
+
 ## Latihan sebelum lanjut
 
 1. Sebutkan dua rukun mandi wajib tanpa melihat materi.

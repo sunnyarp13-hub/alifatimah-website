@@ -37,6 +37,52 @@ Puskesmas di banyak daerah punya layanan kesehatan jiwa dan bisa menerima BPJS. 
 
 Apa yang perlu diceritakan ke calon? Hal yang memengaruhi kehidupan bersama, disampaikan saat sudah serius, dengan porsi yang kamu mampu. Konselor bisa membantu mengatur caranya.
 
+## Studi kasus: trauma melihat orang tua bertengkar
+
+Reza tumbuh melihat piring dilempar. Kini setiap pasangannya menaikkan suara sedikit saja, ia langsung membeku dan pergi. Pasangannya merasa diabaikan.
+
+Reaksi itu dulu melindunginya. Sekarang ia perlu cara baru:
+
+1. Mengenali bahwa tubuhnya sedang merasa terancam.
+2. Mengatakan, “Aku butuh jeda, aku tidak pergi meninggalkanmu. Setengah jam lagi aku kembali.”
+3. Benar-benar kembali sesuai janji.
+4. Menceritakan latar belakangnya saat suasana tenang.
+5. Berkonsultasi dengan psikolog bila reaksinya sulit dikendalikan.
+
+Pasangan boleh memahami dan menyesuaikan nada, tetapi pemulihan tetap tanggung jawab yang punya luka.
+
+## Tanya jawab luka lama
+
+**Apakah aku harus sembuh total sebelum menikah?**
+Tidak ada orang yang sepenuhnya bebas bekas luka. Yang penting kamu sadar, bisa mengelola, dan mau dibantu. Bila kondisinya berat, pulihkan dulu dengan pendampingan.
+
+**Bukankah cukup didekatkan ke Allah?**
+Ibadah dan doa sangat menguatkan. Berobat dan konseling adalah ikhtiar yang juga diperintahkan. Keduanya berjalan bersama.
+
+**Aku masih berhubungan dengan mantan sebagai teman.**
+Pertimbangkan dengan jujur. Bila masih ada rasa atau kamu akan menyembunyikannya, akhiri.
+
+**Harga psikolog mahal.**
+Tanyakan puskesmas, rumah sakit dengan BPJS, biro psikologi universitas, atau layanan bertarif terjangkau.
+
+**Pelakunya anggota keluarga yang akan hadir di pernikahan.**
+Keselamatanmu lebih utama. Bicarakan dengan orang tepercaya dan batasi akses.
+
+## Latihan menenangkan diri saat teringat
+
+Latihan ini membantu, tetapi bukan pengganti terapi.
+
+1. Sadari: “Ini ingatan, bukan kejadian sekarang.”
+2. Sebutkan lima benda yang kamu lihat, empat yang bisa disentuh, tiga suara yang terdengar.
+3. Tarik napas, lalu embuskan lebih lama daripada tarikannya.
+4. Pijakkan telapak kaki ke lantai.
+5. Baca dzikir yang menenangkanmu. Allah berfirman bahwa dengan mengingat Allah hati menjadi tenteram (QS. Ar-Ra’d: 28).
+6. Hubungi orang aman bila belum reda.
+
+Catat kapan ingatan itu muncul dan apa yang membantu. Catatan ini sangat berguna bila kamu nanti berkonsultasi.
+
+Beri dirimu waktu. Pemulihan jarang lurus: ada hari baik, ada hari mundur. Yang dihitung adalah arahnya.
+
 ## Latihan sebelum lanjut
 
 1. Adakah kejadian yang masih membuatmu bereaksi kuat? Tulis singkat.

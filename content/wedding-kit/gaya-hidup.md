@@ -38,6 +38,49 @@ Kambuh bukan akhir. Mulai lagi.
 
 Narkoba dan alkohol haram dan berbahaya; cari bantuan medis untuk berhenti.
 
+## Contoh menu dan kebiasaan sehari
+
+Tidak harus mahal. Contohnya:
+
+- **Pagi:** nasi, telur, tumis bayam, air putih.
+- **Siang:** nasi, ikan, sayur asem, tempe, pepaya.
+- **Camilan:** pisang atau kacang rebus.
+- **Malam:** porsi secukupnya, ayam atau tahu dan sayur.
+
+Gerak harian: naik tangga, jalan kaki ke warung, berdiri tiap satu jam, dan jalan cepat 30 menit di pagi atau sore.
+
+Rutinitas tidur: pasang waktu berhenti kerja, redupkan lampu, jauhkan HP, dan bangun di jam yang sama walau akhir pekan.
+
+## Tanya jawab gaya hidup
+
+**Aku sibuk, kapan olahraga?**
+Pecah menjadi tiga kali 10 menit.
+
+**Perlu suplemen supaya glowing di hari akad?**
+Utamakan makan, tidur, dan air. Hati-hati produk pelangsing atau pemutih tanpa izin BPOM.
+
+**Calonku perokok dan bilang akan berhenti setelah nikah.**
+Minta rencana yang dimulai sekarang: tanggal, cara, dan dukungan. Sepakati minimal tidak merokok di dalam rumah, sambil menuju berhenti total.
+
+**Apakah vape lebih aman?**
+Tidak aman. Tetap mengandung nikotin dan zat berbahaya.
+
+**Stres persiapan membuat makan berantakan.**
+Bagi tugas, kurangi acara yang tidak perlu, dan jaga jam makan.
+
+## Tantangan 30 hari berdua (masing-masing)
+
+Jalankan di rumah masing-masing, lalu saling lapor seperlunya.
+
+- **Minggu 1:** tidur sebelum pukul 23.00.
+- **Minggu 2:** tambahkan sayur di dua waktu makan.
+- **Minggu 3:** olahraga empat kali.
+- **Minggu 4:** kurangi minuman manis menjadi maksimal sekali sepekan.
+
+Beri tanda di kalender. Bila gagal sehari, lanjut besok.
+
+Yang dicari bukan badan sempurna untuk foto, tetapi tenaga untuk bertahun-tahun: begadang mengurus bayi, bekerja, merawat orang tua, dan tetap punya sabar di sore hari. Orang yang cukup tidur dan makan dengan baik biasanya juga lebih mudah diajak bicara.
+
 ## Latihan sebelum lanjut
 
 1. Catat makan, tidur, dan gerakmu tiga hari.

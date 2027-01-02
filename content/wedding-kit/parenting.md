@@ -43,6 +43,50 @@ Masa sejak kehamilan sampai anak berusia dua tahun sangat menentukan. Yang perlu
 
 Siapkan juga dukungan untuk ibu setelah melahirkan. Sedih berkepanjangan, cemas berat, atau sulit tidur perlu dibantu tenaga kesehatan, bukan dicap kurang iman.
 
+## Studi kasus: beda cara mengasuh
+
+Bagi Tono, dicubit saat kecil itu biasa dan “buktinya aku jadi orang.” Calon istrinya, Mira, tidak mau anaknya dipukul sama sekali. Mereka belum punya anak, tetapi perbedaan ini sudah penting.
+
+Langkah yang bisa mereka ambil:
+
+1. Masing-masing menceritakan pengalaman dan perasaannya saat dihukum dulu.
+2. Sepakati tujuan: anak paham dan bertanggung jawab, bukan sekadar takut.
+3. Pelajari alternatif: aturan jelas, konsekuensi yang masuk akal, jeda, dan pujian saat perilaku baik.
+4. Sepakati bahwa tidak ada kekerasan.
+5. Ikut kelas parenting bersama saat sudah menikah.
+
+Membahasnya sekarang jauh lebih mudah daripada saat anak sedang menangis di tengah malam.
+
+## Tanya jawab parenting
+
+**Apakah anak harus segera setelah menikah?**
+Tidak ada kewajiban soal waktu. Putuskan berdua dengan mempertimbangkan kesehatan dan kesiapan, sambil tetap bertawakal.
+
+**Siapa yang bertanggung jawab mendidik agama?**
+Keduanya. Ayah tidak boleh menyerahkan semua ke ibu atau ke sekolah.
+
+**Kakek dan nenek punya cara berbeda.**
+Hargai mereka, sepakati hal prinsip seperti keamanan dan kesehatan, dan biarkan perbedaan kecil.
+
+**Bagaimana bila aku mudah membentak?**
+Itu tanda untuk melatih pengelolaan emosi sejak sekarang. Lihat materi mengenali diri.
+
+**Bagaimana bila anak lahir dengan kebutuhan khusus?**
+Itu tetap amanah yang mulia. Cari tenaga ahli lebih awal dan dukung satu sama lain.
+
+## Bekal yang bisa disiapkan sekarang
+
+- **Ilmu:** satu buku atau kelas pengasuhan dasar.
+- **Keterampilan:** belajar menggendong dan mengganti popok dari saudara yang punya bayi, dengan izin dan pengawasan.
+- **Uang:** perkirakan biaya periksa kehamilan, persalinan, dan kebutuhan bayi. Pastikan BPJS aktif.
+- **Waktu:** bayangkan pembagian jaga malam dan cuti.
+- **Lingkungan:** siapa yang bisa dimintai tolong?
+- **Diri:** kebiasaan apa yang tidak ingin ditiru anakmu?
+
+Coba isi kalimat ini: “Aku ingin anakku mengingat rumah kami sebagai tempat yang …” Jawabanmu menunjukkan arah. Lalu tanyakan, “Apa yang harus aku latih sekarang supaya rumah seperti itu mungkin?”
+
+Orang tua yang baik bukan yang tidak pernah salah, tetapi yang mau minta maaf kepada anaknya dan terus belajar.
+
 ## Latihan sebelum lanjut
 
 1. Tulis tiga hal dari cara orang tuamu mengasuh yang ingin kamu teruskan, dan satu yang tidak.

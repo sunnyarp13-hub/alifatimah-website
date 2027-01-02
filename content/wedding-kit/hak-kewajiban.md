@@ -44,6 +44,53 @@ Soal pekerjaan rumah tangga, ulama berbeda pendapat tentang batas kewajibannya. 
 
 **Garis tegas soal kekerasan.** Memukul, mengancam, memaksa, mengurung, menahan uang untuk kebutuhan dasar, atau menghina terus-menerus bukan “ujian rumah tangga” yang harus didiamkan. Di Indonesia ada UU Penghapusan KDRT (UU 23/2004). Cari bantuan keluarga, ustadz, layanan perlindungan (SAPA 129), atau polisi.
 
+## Studi kasus: “gajiku, gajimu”
+
+Nadia bekerja dan gajinya lebih besar. Suaminya, Arif, merasa Nadia seharusnya menanggung separuh semua kebutuhan. Nadia merasa Arif tidak bertanggung jawab.
+
+Prinsipnya: nafkah adalah kewajiban suami sesuai kemampuannya, dan harta istri tetap miliknya. Nadia boleh membantu, dan bantuan yang rela itu bernilai sedekah.
+
+Solusi yang bisa dicoba:
+
+1. Daftar kebutuhan pokok, lalu pastikan itu diutamakan dari penghasilan Arif.
+2. Nadia menentukan dengan sukarela apa yang ingin ia bantu.
+3. Sepakati tabungan bersama beserta aturan pemakaiannya.
+4. Bila penghasilan Arif belum cukup, bicarakan gaya hidup dan rencana menambah penghasilan.
+5. Pembagian pekerjaan rumah disesuaikan dengan jam kerja keduanya.
+
+Yang merusak bukan selisih gaji, tetapi diam-diam merasa dimanfaatkan.
+
+## Tanya jawab hak dan kewajiban
+
+**Apakah istri wajib izin untuk keluar rumah?**
+Dalam fikih, istri keluar rumah dengan izin atau keridhaan suami. Dalam praktik, sepakati izin umum untuk kegiatan rutin, dan suami tidak boleh mempersulit hak istri seperti berobat atau silaturahmi yang wajar.
+
+**Suami tidak memberi nafkah berbulan-bulan, padahal mampu.**
+Itu kelalaian serius. Nasihati, libatkan keluarga atau penengah, dan istri punya hak menempuh jalur Pengadilan Agama.
+
+**Apakah istri wajib melayani mertua?**
+Berbuat baik kepada mertua adalah akhlak mulia dan menyenangkan suami, tetapi berbeda dengan kewajiban pokok. Anak kandunglah yang memikul kewajiban bakti.
+
+**Apakah suami boleh membaca semua chat istri?**
+Saling percaya dan menjaga privasi. Keterbukaan sebaiknya sukarela dan dua arah.
+
+**Bolehkah membuat kesepakatan sebelum nikah?**
+Boleh, selama tidak menghalalkan yang haram atau menghilangkan tujuan nikah. Untuk kekuatan hukum, buat perjanjian perkawinan secara resmi.
+
+## Buat piagam rumah tangga
+
+Tulis satu halaman bersama (saat sudah ada calon, dengan adab):
+
+- **Ibadah:** apa yang kita jaga bersama?
+- **Nafkah:** dari mana, untuk apa, dan bagaimana bila kurang?
+- **Pekerjaan rumah:** siapa memegang apa, kapan ditinjau?
+- **Keluarga:** bagaimana membantu orang tua kedua pihak?
+- **Waktu:** kapan waktu berdua dan waktu sendiri?
+- **Keputusan:** hal apa yang wajib dimusyawarahkan?
+- **Batas tegas:** tidak ada kekerasan, tidak ada ancaman cerai.
+
+Tinjau setiap beberapa bulan. Keadaan berubah ketika ada anak, pindah kerja, atau sakit. Piagam ini bukan kontrak untuk menghukum, melainkan pengingat saat salah satu lupa.
+
 ## Latihan sebelum lanjut
 
 1. Tulis tiga kewajibanmu yang menurutmu paling berat dan cara menyiapkannya.

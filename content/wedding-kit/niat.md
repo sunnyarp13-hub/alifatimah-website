@@ -73,6 +73,51 @@ Artinya: Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan sebaga
 
 **5. Cek ulang di momen ramai.** Saat sibuk memilih dekor, tanya lagi: ini untuk ibadah atau untuk dipuji?
 
+## Studi kasus: nikah karena dikejar umur
+
+Rani, 27 tahun, hampir tiap pekan ditanya “kapan nyusul?”. Ketika ada laki-laki yang serius, ia ingin segera mengiyakan. Saat ditanya apa yang ia sukai dari orang itu, jawabannya cuma, “Dia mau nikah tahun ini.”
+
+Apakah Rani salah karena ingin segera menikah? Tidak. Yang perlu diperiksa adalah apakah rasa buru-buru membuatnya melewati hal penting: agamanya bagaimana, cara dia memperlakukan orang, tanggungannya apa, dan apakah mereka sepakat soal hal besar.
+
+Yang bisa Rani lakukan:
+
+1. Pisahkan dua pertanyaan: “apakah aku ingin menikah?” dan “apakah aku ingin menikah **dengan orang ini**?”
+2. Beri waktu yang jelas untuk mengenal, misalnya dua atau tiga bulan, dengan pendamping.
+3. Siapkan satu kalimat untuk penanya: “Doakan ya, lagi diikhtiarkan.” Tidak perlu penjelasan panjang.
+4. Minta orang tua ikut menilai tanpa tekanan tanggal.
+
+Umur boleh jadi pengingat, tetapi jangan jadi sopir yang mengambil alih keputusan.
+
+## Tanya jawab seputar niat
+
+**Aku menikah karena cinta. Salah tidak?**
+Tidak. Rasa suka adalah hal yang wajar. Pastikan cinta itu diarahkan: disalurkan lewat akad, dijaga batasnya sebelum akad, dan tidak membuatmu menutup mata pada masalah agama atau akhlak.
+
+**Niatku campur-campur. Bolehkah tetap menikah?**
+Hampir semua orang niatnya campur. Yang penting niat utamanya benar dan kamu terus meluruskannya. Jangan menunggu hati sempurna.
+
+**Aku takut menikah. Apakah berarti niatku lemah?**
+Belum tentu. Takut bisa datang dari pengalaman melihat rumah tangga yang rusak, dari rasa belum mampu, atau dari luka pribadi. Cari sumber takutnya. Materi tentang luka masa lalu, konflik, dan keuangan di Wedding Kit ini bisa membantu.
+
+**Bagaimana kalau niat calonku tidak jelas?**
+Tanyakan dengan santai: “Menurut kamu, nikah itu buat apa?” Dengarkan isinya, lalu perhatikan apakah perbuatannya sejalan.
+
+## Praktik 7 hari meluruskan niat
+
+Coba satu minggu, cukup 10 menit per hari.
+
+- **Hari 1:** tulis semua alasan ingin menikah.
+- **Hari 2:** baca QS. Ar-Rum: 21 beserta terjemahnya, lalu tulis arti sakinah, mawaddah, dan rahmah versimu.
+- **Hari 3:** tulis tiga ketakutan dan mana yang bisa disiapkan.
+- **Hari 4:** tanyakan kepada orang yang sudah lama menikah, “Apa yang membuat Anda bertahan?”
+- **Hari 5:** tulis lima hal yang ingin kamu berikan kepada pasangan.
+- **Hari 6:** kurangi konten pernikahan yang hanya memancing iri atau gengsi.
+- **Hari 7:** tulis satu kalimat niatmu, simpan di tempat yang sering kamu lihat.
+
+Contoh kalimat niat: “Aku menikah untuk beribadah kepada Allah, menjaga diri, dan membangun rumah yang saling mengingatkan kepada kebaikan.”
+
+Buat dengan bahasamu sendiri. Kalimat yang jujur lebih kuat daripada kalimat yang terdengar keren.
+
 ## Latihan sebelum lanjut
 
 Jawab dengan jujur, idealnya ditulis:

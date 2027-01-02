@@ -50,6 +50,54 @@ Kalau pernah terucap kata cerai atau ada keraguan, **jangan memutuskan sendiri**
 
 Perjanjian perkawinan dan sighat taklik yang ditandatangani saat akad juga perlu dibaca, bukan asal tanda tangan.
 
+## Studi kasus: kata cerai saat emosi
+
+Setelah pertengkaran soal uang, Bimo berteriak, “Ya sudah, kita cerai!” Lima menit kemudian ia menyesal. Istrinya bingung: apakah sudah jatuh talak?
+
+Jawabannya tidak bisa ditentukan dari cerita singkat atau komentar internet. Yang harus dilakukan:
+
+1. Tenangkan diri, jangan memperparah dengan ucapan lain.
+2. Catat kalimat persisnya, waktunya, kondisi istri (haid atau suci), dan keadaan suami saat itu.
+3. Datangi ustadz yang paham fikih, KUA, atau Pengadilan Agama bersama-sama.
+4. Jangan mengambil kesimpulan sendiri.
+5. Setelah itu, benahi akar masalah dan belajar mengelola marah.
+
+Pelajaran utamanya: sebagian kata tidak bisa ditarik kembali.
+
+## Tanya jawab talak
+
+**Apakah talak lewat chat berlaku?**
+Tulisan bisa diperhitungkan dalam fikih sebagai kiasan yang bergantung pada niat, dan secara negara perceraian tetap harus lewat Pengadilan Agama. Konsultasikan bila terjadi.
+
+**Apakah bercanda soal cerai aman?**
+Tidak. Lafal tegas diperhitungkan walaupun bercanda. Jangan dijadikan bahan lelucon atau konten.
+
+**Apakah mengajukan gugatan cerai berdosa bagi istri?**
+Meminta cerai tanpa alasan yang benar dilarang. Bila ada alasan seperti kekerasan atau penelantaran, ia berhak mencari keadilan.
+
+**Bagaimana hak anak setelah cerai?**
+Anak tetap anak kedua orang tuanya. Nafkah anak tetap tanggung jawab ayah, dan pengasuhan diputuskan demi kepentingan anak.
+
+**Harta dibagi bagaimana?**
+Ada pembedaan harta bawaan dan harta bersama menurut hukum di Indonesia. Dokumentasikan sejak awal dan tanyakan ke ahli hukum bila perlu.
+
+## Rencana mencegah sejak sekarang
+
+Perceraian sering bukan dari satu kejadian besar, melainkan tumpukan kecil yang tidak diurus. Siapkan kebiasaan ini:
+
+- Bicarakan masalah saat masih kecil.
+- Punya jadwal evaluasi rumah tangga.
+- Sepakati cara jeda saat marah.
+- Jangan mengumbar masalah ke banyak orang.
+- Tahu kapan perlu konselor, dan jangan malu datang.
+- Jaga ibadah dan waktu berdua.
+
+Tulis juga kalimat pengganti saat emosi:
+
+> “Aku lagi sangat marah. Aku tidak mau mengucapkan hal yang kusesali. Beri aku waktu, nanti kita bicara.”
+
+Latih kalimat itu sekarang, dengan keluarga atau teman. Saat emosi memuncak, yang keluar biasanya adalah kebiasaan yang sudah dilatih.
+
 ## Latihan sebelum lanjut
 
 1. Apa beda lafal sharih dan kinayah?

@@ -35,6 +35,46 @@ Bicarakan: kapan ingin punya anak, berapa jarak yang diharapkan, dan bagaimana b
 
 Belum punya anak bukan aib dan bukan hanya “salah istri”. Periksa berdua.
 
+## Mitos yang perlu diluruskan
+
+- **Mitos:** malam pertama harus selalu berdarah. **Fakta:** tidak semua perempuan mengalami perdarahan; itu bukan ukuran keperawanan.
+- **Mitos:** susah punya anak pasti karena istri. **Fakta:** faktor laki-laki juga sering berperan.
+- **Mitos:** nyeri haid hebat itu biasa dan harus ditahan. **Fakta:** perlu diperiksa.
+- **Mitos:** yang terlihat di pornografi adalah hal normal. **Fakta:** itu rekayasa dan sering merusak harapan.
+- **Mitos:** ibu menyusui pasti tidak bisa hamil. **Fakta:** masih mungkin hamil.
+
+Bila kamu kecanduan pornografi, akui, bertaubat, batasi akses, dan cari bantuan. Jangan berharap hilang sendiri setelah menikah.
+
+## Tanya jawab kesehatan reproduksi
+
+**Apakah wajar cemas soal malam pertama?**
+Sangat wajar. Tidak ada kewajiban harus terjadi malam itu. Saling menenangkan dan pelan-pelan.
+
+**Berapa lama menunggu sebelum periksa bila belum hamil?**
+Umumnya setelah setahun mencoba secara teratur, atau enam bulan bila istri berusia 35 tahun ke atas, atau lebih cepat bila ada keluhan.
+
+**Apakah KB membuat mandul?**
+Sebagian besar metode bersifat sementara, tetapi waktu kembali subur bisa berbeda. Konsultasikan.
+
+**Apakah suami boleh memaksa?**
+Tidak. Menyakiti dan memaksa bertentangan dengan perintah mempergauli istri dengan baik, dan kekerasan seksual dalam rumah tangga dilarang hukum.
+
+**Kapan ke dokter?**
+Nyeri, perdarahan di luar haid, luka, cairan berbau, atau kesulitan yang menetap.
+
+## Obrolan yang perlu disiapkan
+
+Sebelum akad, cukup bahas yang umum dan sopan, idealnya lewat konseling:
+
+- Kapan ingin punya anak dan berapa.
+- Pendapat tentang mengatur jarak kelahiran.
+- Riwayat kesehatan reproduksi yang perlu diketahui pasangan.
+- Kesediaan periksa berdua bila ada kendala.
+
+Detail keintiman dibicarakan setelah akad.
+
+Setelah menikah, biasakan berkata jujur dan lembut: apa yang nyaman, apa yang tidak, dan kapan butuh istirahat. Jangan menjadikan keintiman sebagai hadiah atau hukuman. Ia bagian dari kasih sayang, dan di situ pun ada ibadah.
+
 ## Latihan sebelum lanjut
 
 1. Perempuan: kenali siklusmu tiga bulan terakhir.

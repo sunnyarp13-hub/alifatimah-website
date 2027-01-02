@@ -28,6 +28,52 @@ Bicarakan dengan dokter soal hepatitis B, MR atau MMR (rubella berbahaya bagi ja
 
 Ada pertanyaan soal kehalalan atau keamanan? Tanyakan kepada tenaga kesehatan dan rujuk fatwa MUI, jangan hanya dari pesan berantai.
 
+## Menelusuri riwayatmu
+
+Banyak orang tidak ingat pernah disuntik apa. Coba:
+
+1. Tanyakan orang tua apakah masih menyimpan buku KIA atau kartu imunisasi.
+2. Ingat imunisasi sekolah saat SD.
+3. Cek catatan di puskesmas atau klinik lama.
+4. Bila pernah hamil, lihat catatan imunisasi kehamilan.
+
+Bila tidak ada catatan sama sekali, sampaikan apa adanya. Petugas akan menentukan jadwal yang aman.
+
+Secara umum, jarak antar dosis bertahap: dosis awal, lalu beberapa minggu, beberapa bulan, dan setahun atau lebih untuk dosis lanjutan. Ikuti jadwal yang diberikan petugasmu, dan jangan berhenti hanya karena akad sudah lewat.
+
+## Tanya jawab imunisasi
+
+**Apakah suntik TT membuat susah hamil?**
+Tidak ada bukti ilmiah bahwa imunisasi tetanus menyebabkan mandul. Itu kabar yang keliru.
+
+**Aku sedang haid, boleh disuntik?**
+Umumnya haid bukan penghalang. Tetap beri tahu petugas.
+
+**Aku takut jarum.**
+Sampaikan kepada petugas, tarik napas pelan, dan minta ditemani.
+
+**Apakah wajib untuk daftar nikah?**
+Kebijakan bisa berbeda antar daerah. Tanyakan ke KUA. Manfaat kesehatannya tetap ada walaupun tidak diminta.
+
+**Apakah membatalkan puasa?**
+Banyak fatwa menyatakan suntikan yang bukan pengganti makanan tidak membatalkan puasa. Bila ragu, jadwalkan setelah berbuka atau tanyakan ke ustadz.
+
+## Catatan imunisasi keluarga
+
+Mulai arsip kesehatan rumah tanggamu dari sekarang:
+
+- Nama, golongan darah, alergi.
+- Daftar imunisasi dan tanggalnya.
+- Obat rutin.
+- Riwayat operasi atau rawat inap.
+- Foto kartu BPJS.
+
+Simpan di map dan salinan digital yang aman. Kelak ditambah catatan kehamilan dan imunisasi anak.
+
+Buat pengingat di kalender untuk dosis berikutnya, lengkap dengan nama fasilitasnya. Banyak orang berhenti di dosis pertama karena lupa, padahal perlindungan panjang baru didapat bila seri dilengkapi.
+
+Calon suami dapat mencatat jadwal calon istrinya setelah menikah dan mengantar. Perhatian kecil seperti itu adalah bagian dari menjaga keluarga.
+
 ## Latihan sebelum lanjut
 
 1. Cari catatan imunisasimu.

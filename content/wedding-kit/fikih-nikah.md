@@ -46,6 +46,59 @@ Kabul harus bersambung dengan ijab, jelas, dan sesuai. Tidak harus satu napas, d
 
 Wali boleh mewakilkan kepada penghulu atau orang yang ia percaya.
 
+## Alur dari daftar sampai akad
+
+1. Lamaran dan musyawarah keluarga.
+2. Mengumpulkan berkas dari kelurahan dan mendaftar ke KUA.
+3. Pemeriksaan data calon pengantin dan wali oleh petugas.
+4. Bimbingan perkawinan.
+5. Pelaksanaan akad: wali atau wakilnya, dua saksi, mahar disebut, ijab lalu kabul.
+6. Penandatanganan berkas, penyerahan buku nikah, dan doa.
+
+Doa yang diajarkan untuk pengantin:
+
+> “Barakallahu laka, wa baraka ‘alaika, wa jama’a bainakuma fi khair.” (HR. Abu Dawud dan Tirmidzi)
+
+Artinya: semoga Allah memberkahimu, melimpahkan berkah atasmu, dan mengumpulkan kalian berdua dalam kebaikan.
+
+Khutbah nikah, pembacaan ayat, dan sighat taklik adalah pelengkap. Bedakan dari rukun, supaya kamu tidak panik bila ada yang terlewat.
+
+## Tanya jawab fikih nikah
+
+**Ayah jauh di luar kota atau luar negeri. Bagaimana?**
+Ayah bisa mewakilkan perwaliannya. Ada tata cara dan surat yang perlu disiapkan, jadi tanyakan ke KUA jauh-jauh hari.
+
+**Ayah sudah wafat, siapa wali?**
+Pindah ke urutan berikutnya: kakek dari pihak ayah, lalu saudara laki-laki, dan seterusnya. Siapkan surat kematian.
+
+**Apakah nikah siri cukup?**
+Akad yang memenuhi rukun dibahas dalam fikih, tetapi tanpa pencatatan negara istri dan anak sangat sulit dilindungi haknya. Menikahlah dengan dicatatkan.
+
+**Apakah kabul harus bahasa Arab?**
+Tidak harus. Boleh bahasa yang dipahami oleh yang berakad dan saksi.
+
+**Mahar seperangkat alat shalat boleh?**
+Boleh selama disepakati dan diridhai istri. Pilih yang bermanfaat baginya, dan pahami bahwa itu menjadi miliknya.
+
+**Kabul salah ucap, apakah batal nikahnya?**
+Diulang saja. Latihan membantu, tetapi mengulang bukan aib.
+
+## Simulasi akad
+
+Lakukan latihan bersama keluarga, tanpa wali mengucapkan ijab yang sungguhan dengan maksud menikahkan. Sebutkan bahwa ini **latihan**, atau cukup latih bagian kabul.
+
+Daftar cek menjelang akad:
+
+- Wali atau wakilnya sudah pasti hadir.
+- Dua saksi dan cadangannya sudah dihubungi.
+- Mahar sudah siap, bentuk dan jumlahnya sesuai berkas.
+- Ejaan nama, nama ayah, dan tanggal lahir sudah dicek.
+- Penghulu sudah dikonfirmasi jam dan lokasinya.
+- Calon pengantin cukup tidur dan sudah makan.
+- Pengeras suara berfungsi supaya saksi mendengar.
+
+Saat akad, minta hadirin tenang. Itu momen paling penting sepanjang hari, lebih penting daripada dekorasi dan foto.
+
 ## Latihan sebelum lanjut
 
 1. Hafalkan lima rukun nikah.
