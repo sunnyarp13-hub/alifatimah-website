@@ -81,6 +81,36 @@ Setelah tiga pertemuan, baca ulang. Biasanya akan terlihat satu tema yang berula
 
 Jangan lupa mengevaluasi praktikmu. Kalau di kelas kamu belajar mendengarkan tanpa memotong, coba malam itu juga dengan orang tuamu. Perhatikan apa yang terjadi. Rumah orang tua adalah tempat latihan yang paling jujur sebelum kamu punya rumah sendiri.
 
+## Belajar dari pasangan yang sudah menjalani
+
+Kelas memberi kerangka. Pengalaman orang memberi warna. Cari satu atau dua pasangan yang kamu hormati, lalu minta waktu satu jam.
+
+Pertanyaan yang biasanya membuka cerita jujur:
+
+1. Apa yang paling berat di tahun pertama?
+2. Apa yang kalian harap sudah dibicarakan sebelum menikah?
+3. Bagaimana kalian berbaikan setelah bertengkar hebat?
+4. Bagaimana mengatur uang saat sedang sulit?
+5. Apa kebiasaan kecil yang paling menjaga hubungan?
+
+Dengarkan lebih banyak daripada berkomentar. Jaga ceritanya. Ingat bahwa satu pengalaman bukan hukum umum: yang berhasil bagi mereka belum tentu cocok untukmu.
+
+Pilih juga narasumber yang beragam: yang menikah muda, yang menikah di usia matang, yang merantau, dan yang tinggal bersama orang tua. Kalau orang tuamu bersedia, tanyakan hal yang sama. Sering kali kamu akan memahami mereka dengan cara baru.
+
+## Mengubah ilmu menjadi kesiapan
+
+Setelah kelas, ujilah dirimu dengan situasi. Jawab tertulis, lalu diskusikan.
+
+- Gaji telat dua bulan, cicilan jalan. Apa langkah pertama?
+- Orang tuamu meminta kalian pindah ke rumah mereka. Bagaimana memutuskannya?
+- Pasanganmu pulang dengan wajah masam dan tidak mau bicara. Apa yang kamu lakukan?
+- Kalian belum punya anak setelah dua tahun dan keluarga terus bertanya. Bagaimana menjawab?
+- Kamu menemukan pasanganmu berbohong soal utang. Siapa yang diajak bicara?
+
+Tidak ada jawaban yang sempurna. Yang dilatih adalah cara berpikir: menenangkan diri, mencari fakta, menimbang hukum dan dampak, bermusyawarah, lalu bertindak.
+
+Terakhir, jadwalkan pengulangan. Buka lagi catatan kelas sebulan sebelum akad, tiga bulan setelah menikah, dan setahun kemudian. Di tiap waktu itu, bagian yang terasa relevan akan berbeda. Rencanakan juga kelas pasca nikah. Belajar tidak selesai ketika buku nikah diterima, justru ujian praktiknya baru dimulai.
+
 ## Latihan sebelum lanjut
 
 1. Cari dua pilihan kelas pranikah.

@@ -86,6 +86,37 @@ Jaga sumber utama sambil mencoba yang baru. Periksa juga kehalalan pekerjaanmu: 
 
 Di akhir 90 hari, tulis tiga angka: penghasilan rata-rata, pengeluaran rata-rata, dan tabungan. Tiga angka itu jauh lebih meyakinkan di hadapan calon mertua daripada kalimat “insya Allah ada saja rezekinya.”
 
+## Menghitung biaya pindah dan tahun pertama
+
+Selain biaya bulanan, ada biaya awal yang sering terlupa:
+
+- Uang sewa di muka dan jaminan.
+- Kasur, lemari, kompor, tabung gas, peralatan masak.
+- Kipas, ember, jemuran.
+- Ongkos pindahan.
+- Mengurus dokumen.
+
+Buat daftar, beri prioritas “wajib hari pertama”, “bulan pertama”, dan “nanti”. Perabot bekas yang masih baik sangat membantu.
+
+Siapkan juga pengeluaran tahun pertama: periksa kehamilan atau persalinan bila langsung hamil, mudik, undangan, dan perpanjangan sewa.
+
+## Etos kerja dan keberkahan
+
+Rasulullah ﷺ bersabda bahwa tidak ada makanan yang lebih baik daripada hasil kerja tangan sendiri (HR. Bukhari). Beliau juga memuji orang yang mencari kayu bakar daripada meminta-minta (HR. Bukhari). Pekerjaan halal apa pun terhormat.
+
+Jaga beberapa hal:
+
+- Jujur dalam timbangan, waktu, dan laporan.
+- Tidak mengambil yang bukan hak.
+- Terus menambah keterampilan.
+- Tidak membiarkan kerja menghabiskan seluruh waktu keluarga.
+
+Rezeki juga dibukakan lewat takwa (QS. At-Talaq: 2–3), istighfar (QS. Nuh: 10–12), dan silaturahmi (HR. Bukhari dan Muslim). Allah berjanji mencukupkan orang yang menikah untuk menjaga diri (QS. An-Nur: 32). Janji itu berjalan bersama ikhtiar, bukan menggantikannya.
+
+Siapkan rencana bila penghasilan hilang: dana darurat, daftar pengeluaran yang bisa dipotong dalam sehari, keterampilan cadangan, dan jaringan orang yang bisa memberi informasi kerja. Bicarakan bersama pasangan sebelum terjadi, supaya saat krisis kalian tidak sibuk mencari siapa yang salah.
+
+Terakhir, hargai pencari nafkah, seberapa pun jumlahnya, dan hargai juga yang mengurus rumah. Keduanya sedang bekerja untuk keluarga yang sama. Kalimat sederhana “terima kasih sudah capek buat kita” sering lebih menguatkan daripada bonus.
+
 ## Latihan sebelum lanjut
 
 1. Tulis penghasilan bersihmu tiga bulan terakhir.

@@ -78,6 +78,35 @@ Tetap punya hak sebagai tetangga: diperlakukan baik, dibantu, dan tidak diganggu
 
 Latihlah sekarang di rumah orang tua: ikut kerja bakti, bantu tetangga yang hajatan, jenguk yang sakit. Kamu akan belajar sopan santun setempat yang tidak ada di buku, dan tetangga akan mengenalmu sebagai orang yang bisa diandalkan.
 
+## Adab menerima dan berkunjung
+
+Setelah punya rumah, kamu akan menjadi tuan rumah. Rasulullah ﷺ bersabda, “Siapa beriman kepada Allah dan hari akhir, hendaklah memuliakan tamunya.” (HR. Bukhari dan Muslim)
+
+- Sambut dengan wajah ramah.
+- Hidangkan yang ada, tidak perlu memaksakan diri.
+- Jaga aurat dan batas bila tamu lawan jenis datang saat pasangan tidak ada. Temui di luar atau minta datang lain waktu.
+- Rapikan ruang tamu, simpan urusan pribadi.
+
+Saat bertamu: beri kabar, ucapkan salam, izin maksimal tiga kali lalu pulang bila tidak dijawab (HR. Bukhari dan Muslim; lihat juga QS. An-Nur: 27–28), dan jangan berlama-lama.
+
+## Ikut memberi manfaat
+
+Rasulullah ﷺ bersabda bahwa sebaik-baik manusia adalah yang paling bermanfaat bagi manusia (HR. Thabrani). Sebagai keluarga baru, pilih satu peran sesuai kemampuan:
+
+- Membantu administrasi atau desain pengumuman warga.
+- Mengajar mengaji atau pelajaran anak, dengan adab.
+- Ikut posyandu atau kegiatan kesehatan.
+- Menyumbang tenaga saat hajatan atau duka.
+- Menjenguk yang sakit dan takziah.
+
+Lakukan secukupnya. Kegiatan sosial tidak boleh menghabiskan seluruh waktu keluarga. Sepakati berapa kegiatan per bulan, dan saling memberi tahu sebelum menyanggupi.
+
+Bila ada perselisihan dengan tetangga, misalnya soal parkir, suara, atau air: bicara langsung dengan santun, dengarkan, cari jalan tengah, dan minta bantuan RT bila buntu. Hindari menyindir di grup warga. Satu pesan panas bisa merusak hubungan bertahun-tahun.
+
+Jaga juga privasi tetangga. Jangan memotret atau menyebarkan kejadian di rumah orang. Bila mendengar tanda kekerasan atau bahaya, jangan diam: hubungi RT atau polisi.
+
+Rumah tanggamu akan lebih kuat bila punya lingkungan yang mengenal dan mendoakan. Dan anak-anakmu kelak belajar bermasyarakat dari cara kalian menyapa orang di depan pintu.
+
 ## Latihan sebelum lanjut
 
 1. Siapa saja tetanggamu sekarang? Sapa yang belum kamu kenal.

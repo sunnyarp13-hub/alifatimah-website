@@ -76,6 +76,37 @@ Buat juga aturan adil untuk dua keluarga: frekuensi kunjungan, hadiah atau bantu
 
 Doakan mertuamu. Lebih mudah bersikap lembut kepada orang yang namanya kamu sebut dalam doa.
 
+## Mengenal adat dan keluarga besar
+
+Tiap keluarga punya aturan tak tertulis. Tanyakan kepada calonmu:
+
+- Siapa yang biasanya memutuskan di keluarga?
+- Topik apa yang sensitif?
+- Bagaimana cara menolak dengan sopan?
+- Apa kebiasaan saat lebaran, kelahiran, dan duka?
+- Siapa yang sedang ditanggung atau dirawat?
+
+Catat nama anggota keluarga dan hubungannya. Menyebut nama dengan benar sudah membuat kesan baik.
+
+Bila adat keluarga bertentangan dengan syariat, hadapi bertahap. Sepakati berdua dulu, sampaikan oleh anak kandungnya, jelaskan alasan dengan lembut, dan tawarkan pengganti. Adat yang tidak bertentangan sebaiknya dihormati.
+
+## Orang tua yang menua
+
+Banyak pasangan muda menjadi tumpuan dua pasang orang tua. Bicarakan sejak awal:
+
+- Siapa yang butuh bantuan rutin, berapa, dan dari penghasilan siapa.
+- Apa yang terjadi bila salah satunya sakit lama.
+- Apakah mungkin tinggal bersama.
+- Bagaimana membagi dengan saudara yang lain.
+
+Allah memerintahkan berbuat baik kepada kedua orang tua, terutama ketika mereka lanjut usia, dan melarang berkata “ah” kepada mereka (QS. Al-Isra: 23). Menikah tidak memutus bakti. Seorang istri atau suami yang baik membantu pasangannya berbakti.
+
+Tetap adil kepada rumah sendiri. Bantuan yang baik adalah yang disepakati dan terukur, bukan yang membuat dapur kosong lalu melahirkan dendam.
+
+Bila ada konflik antara orang tua dan pasangan, hindari dua kesalahan: selalu membela orang tua tanpa mendengar pasangan, atau memusuhi orang tua demi pasangan. Dengarkan keduanya, cari yang benar, lindungi yang dizalimi, dan jaga silaturahmi.
+
+Hubungan dengan mertua biasanya membaik seiring bukti: anaknya terlihat bahagia, kamu hadir saat sulit, dan kamu tidak membalas setiap komentar. Beri waktu satu atau dua tahun sebelum menyimpulkan. Banyak mertua yang awalnya dingin akhirnya menjadi pembela paling setia menantunya.
+
 ## Latihan sebelum lanjut
 
 1. Apa yang kamu tahu tentang keluarga calonmu? Apa yang belum?

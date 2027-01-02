@@ -87,6 +87,35 @@ Coba isi kalimat ini: “Aku ingin anakku mengingat rumah kami sebagai tempat ya
 
 Orang tua yang baik bukan yang tidak pernah salah, tetapi yang mau minta maaf kepada anaknya dan terus belajar.
 
+## Tahapan anak secara garis besar
+
+Mengetahui tahapan membuat harapan kita masuk akal.
+
+- **0–1 tahun:** membangun rasa aman. Tangisan adalah cara bicara.
+- **1–3 tahun:** ingin mandiri, sering berkata tidak, mudah tantrum. Itu perkembangan, bukan kurang ajar.
+- **3–6 tahun:** banyak bertanya dan meniru. Saat yang baik mengenalkan Allah dengan kasih sayang.
+- **7–12 tahun:** belajar aturan dan tanggung jawab. Rasulullah ﷺ mengajarkan agar anak diperintahkan shalat sejak usia tujuh tahun (HR. Abu Dawud), setelah sebelumnya dikenalkan.
+- **Remaja:** butuh didengar dan dipercaya, dengan batas yang jelas.
+
+Rasulullah ﷺ mencium cucunya, memendekkan bacaan shalat saat mendengar bayi menangis (HR. Bukhari), dan membiarkan cucunya naik ke punggung saat sujud. Kasih sayang bagian dari pendidikan.
+
+## Keamanan anak dan batas tubuh
+
+Bekal yang jarang dibahas, padahal penting.
+
+- Ajarkan nama bagian tubuh dengan benar dan sopan.
+- Ajarkan bahwa bagian pribadi tidak boleh disentuh orang lain, dengan pengecualian perawatan yang didampingi.
+- Anak boleh menolak dipeluk atau dicium, termasuk oleh keluarga.
+- Tidak ada rahasia yang harus disembunyikan dari orang tua.
+- Percayai anak saat ia bercerita, dan jangan memarahinya.
+- Pisahkan tempat tidur pada usia yang diajarkan, dan biasakan mengetuk pintu (QS. An-Nur: 58–59).
+
+Keamanan rumah juga perlu: obat dan cairan pembersih dijauhkan, colokan dan air dalam ember diawasi, serta tidak meninggalkan bayi sendirian di tempat tinggi. Posisi tidur bayi telentang dianjurkan tenaga kesehatan. Jangan mengguncang bayi, walaupun sangat lelah; letakkan di tempat aman dan menjauh sebentar.
+
+Pikirkan juga jejak digital. Sepakati apakah foto anak akan diunggah, mana yang tidak boleh sama sekali, dan siapa yang boleh menyebarkannya.
+
+Semua ini tidak harus dikuasai sekarang. Yang penting kamu dan pasangan punya kebiasaan belajar bersama. Saat anak lahir nanti, kalian sudah punya bahasa yang sama untuk memutuskan, dan tidak hanya mengikuti kebiasaan lama tanpa berpikir.
+
 ## Latihan sebelum lanjut
 
 1. Tulis tiga hal dari cara orang tuamu mengasuh yang ingin kamu teruskan, dan satu yang tidak.

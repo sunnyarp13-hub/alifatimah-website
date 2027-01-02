@@ -74,6 +74,30 @@ Buat pengingat di kalender untuk dosis berikutnya, lengkap dengan nama fasilitas
 
 Calon suami dapat mencatat jadwal calon istrinya setelah menikah dan mengantar. Perhatian kecil seperti itu adalah bagian dari menjaga keluarga.
 
+## Memahami cara kerja vaksin
+
+Vaksin mengenalkan tubuh pada bagian yang aman dari penyebab penyakit, atau racunnya yang sudah dilemahkan, sehingga tubuh menyiapkan pertahanan. Untuk tetanus, yang dikenalkan adalah toksoid, yaitu racun yang sudah dinonaktifkan. Ia tidak bisa menimbulkan tetanus.
+
+Perlindungan ibu diteruskan kepada bayi lewat plasenta. Karena itu, tenaga kesehatan memantau status imunisasi lagi saat hamil.
+
+Imunisasi tidak menggantikan kebersihan. Persalinan harus ditolong tenaga kesehatan, tali pusat dirawat bersih tanpa ramuan, dan luka kotor segera dibersihkan serta diperiksakan.
+
+## Vaksin dan rencana hamil
+
+Bicarakan jadwalnya bersama dokter:
+
+- **MR atau MMR:** diberikan sebelum hamil, lalu menunda kehamilan sesuai anjuran, umumnya sekitar satu bulan atau lebih.
+- **Varisela (cacar air):** serupa, tidak diberikan saat hamil.
+- **Hepatitis B:** periksa dulu status antibodi dan antigen, lalu vaksin bila perlu.
+- **HPV:** mencegah sebagian besar kanker serviks. Tanyakan jadwal dan biayanya.
+- **Influenza:** dapat dipertimbangkan, termasuk saat hamil atas anjuran dokter.
+
+Biaya berbeda-beda. Sebagian gratis lewat program pemerintah, sebagian berbayar. Masukkan ke anggaran persiapan, sejajar dengan busana dan dokumentasi. Perlindungan kesehatan layak mendapat tempat di daftar belanja pernikahan.
+
+Hadapi informasi simpang siur dengan tiga pertanyaan: siapa sumbernya, apa buktinya, dan apa kata tenaga kesehatan serta lembaga resmi? Jangan meneruskan pesan yang menakutkan sebelum dicek.
+
+Islam menganjurkan pencegahan. Rasulullah ﷺ mengajarkan untuk menjauhi tempat wabah (HR. Bukhari dan Muslim), dan menjaga jiwa termasuk tujuan syariat. Mengambil perlindungan adalah ikhtiar, sedangkan kesehatan tetap di tangan Allah.
+
 ## Latihan sebelum lanjut
 
 1. Cari catatan imunisasimu.

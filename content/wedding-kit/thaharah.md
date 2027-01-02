@@ -91,6 +91,46 @@ Praktikkan sekali mandi wajib dengan urutan lengkap sambil memperhatikan bagian 
 
 Setelah menikah, suami dan istri bisa saling mengingatkan dengan sopan, misalnya soal waktu shalat setelah suci. Ilmu yang disiapkan sejak sekarang membuat obrolan itu tidak canggung dan tidak membingungkan.
 
+## Wudhu yang benar sebagai dasar
+
+Sebelum detail yang lain, pastikan wudhumu sah, karena dipakai berkali-kali sehari.
+
+Rukun wudhu menurut mazhab Syafi’i:
+
+1. Niat, bersamaan dengan membasuh wajah.
+2. Membasuh seluruh wajah.
+3. Membasuh kedua tangan sampai siku.
+4. Mengusap sebagian kepala.
+5. Membasuh kedua kaki sampai mata kaki.
+6. Tertib.
+
+Dasarnya QS. Al-Maidah: 6.
+
+Yang membatalkan antara lain: sesuatu yang keluar dari dua jalan (kecuali mani, yang mewajibkan mandi), hilang akal atau tidur yang tidak mantap duduknya, bersentuhan kulit laki-laki dan perempuan dewasa yang bukan mahram tanpa penghalang, dan menyentuh kemaluan dengan telapak tangan.
+
+Catatan penting untuk pengantin: dalam mazhab Syafi’i, sentuhan kulit **suami istri** membatalkan wudhu, karena pasangan bukan mahram. Mazhab lain berbeda pendapat. Ikuti pendapat yang kamu pelajari dengan konsisten.
+
+Bila tidak ada air atau sakit yang membuat air membahayakan, ada **tayamum**. Pelajari caranya, berguna saat sakit setelah melahirkan atau dalam perjalanan.
+
+## Najis di rumah tangga
+
+Setelah punya rumah, apalagi bayi, urusan najis hadir tiap hari. Kenali pembagiannya:
+
+- **Ringan:** kencing bayi laki-laki yang belum makan selain ASI dan belum dua tahun. Cukup dipercikkan air sampai merata.
+- **Sedang:** kencing, kotoran, darah, muntah. Hilangkan wujudnya, lalu alirkan air sampai hilang warna, bau, dan rasa.
+- **Berat:** najis anjing dan babi. Dibasuh tujuh kali, salah satunya dicampur tanah.
+
+Kebiasaan praktis:
+
+- Saat mencuci dengan mesin, bersihkan wujud najis lebih dulu, lalu bilas dengan air mengalir.
+- Pisahkan pakaian yang terkena najis dari yang suci.
+- Lantai: angkat najisnya, lap, lalu siram atau pel dengan air suci yang mengalir pada bagian itu.
+- Siapkan kain atau alas khusus saat haid, nifas, dan mengasuh bayi.
+
+Hati-hati juga dengan waswas. Keyakinan tidak hilang karena keraguan. Bila kamu yakin sudah berwudhu lalu ragu apakah batal, anggap masih berwudhu. Bila waswas sampai mengulang-ulang dan mengganggu hidup, minta bimbingan guru dan, bila perlu, tenaga kesehatan jiwa.
+
+Rasulullah ﷺ bersabda bahwa bersuci adalah separuh dari iman (HR. Muslim). Rumah yang bersih dan suci juga membuat ibadah bersama jauh lebih mudah.
+
 ## Latihan sebelum lanjut
 
 1. Sebutkan dua rukun mandi wajib tanpa melihat materi.

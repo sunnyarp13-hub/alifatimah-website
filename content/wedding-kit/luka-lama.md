@@ -83,6 +83,42 @@ Catat kapan ingatan itu muncul dan apa yang membantu. Catatan ini sangat berguna
 
 Beri dirimu waktu. Pemulihan jarang lurus: ada hari baik, ada hari mundur. Yang dihitung adalah arahnya.
 
+## Dari mana luka sering datang
+
+Mengenali sumber membantu memilih cara memulihkan.
+
+- **Keluarga asal:** pertengkaran, perceraian, ayah atau ibu yang tidak hadir, dibanding-bandingkan.
+- **Hubungan sebelumnya:** dikhianati, dikontrol, ditinggalkan mendadak.
+- **Kekerasan dan pelecehan:** fisik, verbal, seksual, termasuk di dunia digital.
+- **Kehilangan:** kematian orang terdekat, keguguran.
+- **Tekanan sosial:** perundungan, dihina soal fisik atau ekonomi.
+
+Bila kamu korban, itu bukan salahmu. Kamu tidak wajib menceritakan detail kepada siapa pun yang tidak kamu percaya.
+
+## Membangun rasa percaya secara bertahap
+
+Percaya tumbuh dari bukti kecil yang berulang. Perhatikan apakah calonmu:
+
+- Menepati janji.
+- Jujur walau tidak enak.
+- Menghormati kata “tidak”.
+- Tidak memakai ceritamu untuk menyerang.
+- Bersedia meminta maaf.
+
+Buka diri sedikit demi sedikit sesuai dengan kepercayaan yang terbukti. Tidak perlu menumpahkan semuanya di awal.
+
+Bila kamu yang mendampingi pasangan yang terluka:
+
+- Dengarkan tanpa memotong dan tanpa meminta rincian.
+- Jangan berkata, “Sudahlah, itu kan dulu.”
+- Tanyakan, “Apa yang membuatmu merasa aman?”
+- Dukung ia ke tenaga ahli, tanpa memaksa.
+- Jaga dirimu juga. Kamu pendamping, bukan terapisnya.
+
+Luka juga bisa muncul di malam pertama atau saat hamil dan melahirkan. Bagi penyintas pelecehan, konsultasi sebelum menikah sangat dianjurkan, dan pasangan yang baik akan memberi waktu.
+
+Akhirnya, lihat kisah Nabi Yusuf ‘alaihis salam: dibuang saudaranya, difitnah, dan dipenjara, lalu kelak mampu berkata bahwa tidak ada celaan bagi mereka pada hari itu (QS. Yusuf: 92). Jaraknya bertahun-tahun. Pulih itu butuh waktu, dan boleh dibantu. Tujuannya bukan melupakan, tetapi masa lalu tidak lagi memegang kemudi saat kamu mencintai seseorang hari ini.
+
 ## Latihan sebelum lanjut
 
 1. Adakah kejadian yang masih membuatmu bereaksi kuat? Tulis singkat.

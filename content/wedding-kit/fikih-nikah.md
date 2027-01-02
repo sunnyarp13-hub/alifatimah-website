@@ -99,6 +99,38 @@ Daftar cek menjelang akad:
 
 Saat akad, minta hadirin tenang. Itu momen paling penting sepanjang hari, lebih penting daripada dekorasi dan foto.
 
+## Khitbah dan adabnya
+
+Khitbah adalah permintaan menikah. Ia pengantar, belum akad.
+
+Hal yang perlu diketahui:
+
+- Tidak boleh melamar perempuan yang sedang dalam lamaran orang lain sampai orang itu membatalkan atau mengizinkan (HR. Bukhari dan Muslim).
+- Perempuan yang dalam iddah talak raj’i tidak boleh dilamar.
+- Persetujuan perempuan wajib diperhatikan. Rasulullah ﷺ bersabda bahwa gadis dimintai izinnya (HR. Bukhari dan Muslim).
+- Boleh saling melihat dan mengenal sebatas yang dibenarkan, dengan pendamping.
+- Cincin dan hantaran adalah adat, bukan syarat.
+
+Pemaksaan pernikahan, termasuk perkawinan anak, dilarang hukum di Indonesia. Bila kamu dipaksa, cari bantuan keluarga lain, KUA, atau layanan SAPA 129.
+
+Saat lamaran, sepakati hal pokok dan tuliskan: perkiraan tanggal, tempat, mahar, dan pembagian biaya. Ini mencegah salah paham.
+
+## Pernikahan yang dilarang
+
+Supaya waspada, kenali bentuk yang tidak dibenarkan:
+
+- **Nikah mut’ah:** dibatasi waktu.
+- **Nikah tahlil:** direkayasa hanya untuk menghalalkan mantan suami setelah talak tiga.
+- **Nikah syighar:** dua wali saling menikahkan anak tanpa mahar sebagai pertukaran.
+- **Nikah tanpa wali atau saksi** yang sah.
+- **Menikahi mahram** atau perempuan yang masih bersuami atau beriddah.
+
+Waspadai juga “jasa nikah siri” kilat di internet. Sering kali walinya tidak sah, saksinya asal, dan tidak ada perlindungan sama sekali bagi istri dan anak.
+
+Walimah dianjurkan. Rasulullah ﷺ berkata kepada Abdurrahman bin ‘Auf, “Adakanlah walimah walaupun dengan seekor kambing.” (HR. Bukhari dan Muslim). Tujuannya mengumumkan dan berbagi kebahagiaan, bukan berlomba. Adab yang dijaga: mengundang juga orang yang kurang mampu, menyediakan tempat shalat, menjaga waktu shalat, menghindari kemubaziran, dan menata tamu dengan sopan.
+
+Ingat urutan prioritasnya: **sahnya akad**, lalu **tercatatnya akad**, baru **meriahnya acara**. Kalau anggaran atau tenaga terbatas, korbankan yang ketiga lebih dulu.
+
 ## Latihan sebelum lanjut
 
 1. Hafalkan lima rukun nikah.

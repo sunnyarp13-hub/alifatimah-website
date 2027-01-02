@@ -97,6 +97,36 @@ Di akhir bulan, jawab:
 
 Kalau gagal di tengah jalan, jangan ulang dari nol dengan rasa bersalah. Lanjutkan saja dari shalat berikutnya.
 
+## Memahami bacaan supaya shalat terasa hidup
+
+Banyak orang shalat belasan tahun tanpa tahu arti yang diucapkan. Mempelajarinya sedikit demi sedikit membantu hati hadir.
+
+Mulai dari Al-Fatihah. Kamu memuji Allah, mengakui hanya kepada-Nya menyembah dan meminta pertolongan, lalu memohon jalan yang lurus. Dalam hadits qudsi disebutkan bahwa Allah menjawab setiap ayat yang dibaca hamba-Nya (HR. Muslim).
+
+Lanjutkan dengan:
+
+- Bacaan ruku: menyucikan Allah Yang Maha Agung.
+- I’tidal: Allah mendengar orang yang memuji-Nya.
+- Sujud: menyucikan Allah Yang Maha Tinggi. Ini posisi terdekat seorang hamba, dianjurkan memperbanyak doa (HR. Muslim).
+- Duduk di antara dua sujud: memohon ampun, rahmat, rezeki, dan kesehatan.
+- Tahiyat: salam hormat, shalawat, dan perlindungan.
+
+Pilih satu bagian per pekan. Tulis artinya di kertas kecil, baca sebelum shalat.
+
+Dzikir pagi dan petang, serta doa sehari-hari seperti keluar rumah dan sebelum makan, juga mudah dibiasakan. Rumah yang diisi dzikir digambarkan Nabi ﷺ seperti orang hidup dibanding orang mati (HR. Muslim).
+
+## Ibadah sosial dan harta
+
+Ibadah tidak hanya di atas sajadah. Dua hal yang akan menyentuh rumah tanggamu adalah **zakat** dan **sedekah**.
+
+Pelajari apakah kamu sudah wajib zakat: zakat fitrah setiap Ramadhan, dan zakat harta bila mencapai nisab serta syaratnya. Tanyakan ke lembaga zakat resmi bila bingung. Setelah menikah, sepakati siapa yang mengingatkan dan dari pos mana.
+
+Sedekah tidak harus besar. Biasakan jumlah kecil yang rutin. Ajak pasangan menentukan bersama, sehingga terasa sebagai amal keluarga.
+
+Puasa juga melatih pengendalian diri. Bagi yang belum menikah, puasa sunnah dianjurkan Nabi ﷺ sebagai penjaga. Periksa pula apakah masih ada **utang puasa Ramadhan** yang perlu diganti.
+
+Terakhir, akhlak adalah cermin ibadah. Rasulullah ﷺ ditanya tentang perempuan yang rajin shalat malam dan puasa tetapi menyakiti tetangganya dengan lisan, lalu beliau menyatakan itu buruk (HR. Ahmad). Maka ukur kemajuan ibadahmu juga dari pertanyaan ini: apakah orang rumahku sekarang merasa lebih aman dan nyaman berada di dekatku? Kalau jawabannya belum, mulai dari satu hal: kurangi nada tinggi, tepati janji kecil, atau bantu satu pekerjaan tanpa diminta.
+
 ## Latihan sebelum lanjut
 
 1. Catat shalatmu tujuh hari berturut-turut: tepat waktu, terlambat, atau terlewat.

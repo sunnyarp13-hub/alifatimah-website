@@ -91,6 +91,37 @@ Tulis satu halaman bersama (saat sudah ada calon, dengan adab):
 
 Tinjau setiap beberapa bulan. Keadaan berubah ketika ada anak, pindah kerja, atau sakit. Piagam ini bukan kontrak untuk menghukum, melainkan pengingat saat salah satu lupa.
 
+## Bagaimana Rasulullah ﷺ di rumah
+
+Teladan praktisnya ada pada beliau.
+
+- Beliau membantu pekerjaan keluarga (HR. Bukhari).
+- Beliau mengajak ‘Aisyah berlomba lari (HR. Abu Dawud).
+- Beliau mendengarkan cerita panjang ‘Aisyah tentang sebelas perempuan dan menanggapinya dengan hangat (HR. Bukhari dan Muslim).
+- Beliau tidak pernah memukul istri maupun pelayan (HR. Muslim).
+- Saat gelisah setelah wahyu pertama, beliau pulang kepada Khadijah, dan Khadijah menenangkannya dengan mengingatkan kebaikan-kebaikannya (HR. Bukhari).
+- Di Hudaibiyah, beliau menerima saran Ummu Salamah dan saran itu menyelesaikan masalah (HR. Bukhari).
+
+Dari sini terlihat: memimpin tidak berarti enggan mendengar, dan menaati tidak berarti tidak punya pendapat.
+
+Beliau juga berpesan agar berbuat baik kepada perempuan, termasuk dalam khutbah di haji wada’ (HR. Muslim).
+
+## Bila kewajiban tidak berjalan
+
+Tidak ada pasangan yang sempurna menunaikan semuanya. Bedakan tiga tingkat.
+
+**Kekurangan biasa:** lupa, lalai, belum terampil. Ingatkan dengan baik, ajari, beri waktu.
+
+**Masalah berulang:** tidak mau mencari nafkah padahal mampu, mengabaikan keluarga, utang rahasia, meninggalkan shalat. Bicarakan serius, libatkan penengah, sepakati perubahan dengan tenggat.
+
+**Bahaya:** kekerasan, ancaman, pelecehan, kecanduan yang membahayakan, atau paksaan berbuat haram. Utamakan keselamatan. Cari tempat aman, simpan bukti dan dokumen penting, hubungi keluarga, SAPA 129, atau polisi.
+
+QS. An-Nisa: 34 sering dikutip sepotong untuk membenarkan pemukulan. Rasulullah ﷺ mencela suami yang memukul istrinya (HR. Abu Dawud), dan hukum negara melarang kekerasan dalam rumah tangga. Jangan terima penafsiran yang dipakai untuk menyakiti.
+
+Sebelum menikah, lakukan dua hal. Pertama, amati bagaimana calonmu memperlakukan orang yang lebih lemah darinya. Kedua, pastikan kamu punya orang yang bisa dihubungi kapan saja, yang akan percaya dan menolongmu. Suami maupun istri sama-sama bisa menjadi korban, dan sama-sama berhak dibantu.
+
+Semoga kamu tidak pernah memerlukan bagian ini. Justru karena tahu batasnya, kamu bisa mengisi rumahmu dengan tenang.
+
 ## Latihan sebelum lanjut
 
 1. Tulis tiga kewajibanmu yang menurutmu paling berat dan cara menyiapkannya.

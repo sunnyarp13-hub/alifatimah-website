@@ -72,6 +72,35 @@ Buat catatan satu lembar: nama bank, atas nama siapa, jumlah target, dan aturan 
 
 Bayangkan dua rumah tangga yang sama-sama kehilangan pekerjaan. Yang satu habis-habisan untuk pesta, yang satu sederhana dan menyimpan cadangan enam bulan. Keduanya diuji, tetapi yang kedua punya ruang untuk berpikir jernih dan tidak saling menyalahkan.
 
+## Menjaga dana dari diri sendiri
+
+Musuh terbesar dana darurat biasanya bukan musibah, tetapi godaan kecil. Beberapa pagar:
+
+- Simpan di bank yang berbeda dari rekening harian.
+- Jangan pasang di aplikasi belanja atau dompet digital.
+- Beri nama rekeningnya, misalnya “Payung Keluarga”.
+- Sepakati: pengambilan harus diketahui berdua.
+- Catat tiap pemakaian beserta alasannya.
+
+Waspadai penipuan: pesan yang meminta OTP, tautan palsu, atau tawaran “lipat gandakan tabungan”. Tidak ada keuntungan besar tanpa risiko.
+
+## Perlindungan lain di samping tabungan
+
+Dana darurat bekerja lebih baik bila ditemani:
+
+- **BPJS Kesehatan** yang iurannya lancar. Setelah menikah, perbarui data keluarga.
+- **BPJS Ketenagakerjaan**, termasuk untuk pekerja mandiri.
+- **Asuransi syariah** tambahan bila mampu dan dipahami akadnya.
+- **Keterampilan cadangan** sebagai sumber penghasilan lain.
+- **Dokumen rapi** supaya klaim mudah.
+- **Wasiat dan catatan aset serta utang**, agar keluarga tidak kebingungan bila terjadi sesuatu.
+
+Sesuaikan target saat hidup berubah: punya anak, mulai usaha, menanggung orang tua, atau pindah kota. Tinjau tiap enam bulan.
+
+Bila dana habis karena musibah besar, jangan merasa gagal. Itu memang fungsinya. Susun ulang dari tahap pertama, potong pengeluaran sementara, dan saling menguatkan.
+
+Rasulullah ﷺ mengajarkan untuk mengikat unta lalu bertawakal (HR. Tirmidzi). Menabung adalah mengikat unta. Setelah itu hati tidak perlu terus cemas, karena yang mencukupkan adalah Allah. Dan jangan lupa sedekah walaupun sedang menabung; Nabi ﷺ bersabda bahwa sedekah tidak mengurangi harta (HR. Muslim).
+
 ## Latihan sebelum lanjut
 
 1. Hitung pengeluaran bulananmu.

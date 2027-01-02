@@ -100,6 +100,43 @@ Beri tiap bagian tanda: **aman**, **perlu dibahas**, atau **tanda bahaya**. Kala
 
 Keputusan yang baik tidak menjamin hidup tanpa ujian. Ia membuatmu bisa berkata, “Aku sudah berikhtiar dengan benar,” lalu menjalani sisanya dengan tawakal.
 
+## Menimbang kriteria dengan kepala dingin
+
+Istikharah tidak menggantikan kerja mencari informasi. Rasulullah ﷺ menganjurkan laki-laki yang akan melamar untuk melihat perempuan yang dilamarnya, karena itu lebih mendorong kelanggengan (HR. Tirmidzi). Proses mengenal memang bagian dari ikhtiar.
+
+Hal yang layak dicari tahu:
+
+- Bagaimana ia menjaga shalat dan kewajibannya.
+- Bagaimana ia memperlakukan orang tua dan saudaranya.
+- Bagaimana ia bekerja dan mengatur uang.
+- Bagaimana ia saat marah, kecewa, atau ditolak.
+- Siapa teman dekatnya.
+- Status pernikahan, tanggungan, utang, dan kesehatan yang relevan.
+
+Cara mencarinya: bertanya langsung dengan pendamping, meminta keluarga berkunjung, dan bertanya kepada orang yang pernah bekerja, bertetangga, atau belajar bersamanya. Bertanya untuk kebutuhan pernikahan dibolehkan sebatas yang perlu, dan yang ditanya sebaiknya menjawab jujur tanpa menambah-nambah.
+
+Kafaah atau kesepadanan juga dibahas para ulama. Praktisnya: makin jauh perbedaan cara pandang soal agama, uang, dan peran, makin banyak yang harus disepakati. Perbedaan tidak selalu menjadi masalah, tetapi perbedaan yang tidak dibicarakan hampir selalu menjadi masalah.
+
+## Bila jawabannya harus “tidak”
+
+Kadang hasil dari doa, informasi, dan musyawarah adalah berhenti. Itu berat, apalagi kalau sudah berharap.
+
+Berhenti sebelum akad jauh lebih ringan daripada bertahan dalam pernikahan yang sejak awal penuh tanda bahaya. Khitbah adalah janji untuk menikah, bukan akad, sehingga masih bisa dibatalkan bila ada alasan.
+
+Cara berhenti yang beradab:
+
+1. Sampaikan lewat keluarga atau pendamping, jangan menghilang.
+2. Jelaskan secukupnya tanpa membuka aibnya.
+3. Selesaikan urusan pemberian dan uang yang sudah keluar dengan musyawarah.
+4. Hentikan komunikasi pribadi supaya tidak menggantung.
+5. Jangan menjelekkan di media sosial.
+
+Kalau kamu yang ditolak, tidak perlu mengejar dengan ancaman atau menyebarkan foto dan percakapan. Itu zalim dan bisa berhadapan dengan hukum.
+
+Rawat dirimu. Boleh sedih. Dekati orang yang menguatkan, jaga makan dan tidur, dan beri jeda sebelum membuka perkenalan baru. Ingat doa yang diajarkan Nabi ﷺ saat musibah: “Inna lillahi wa inna ilaihi raji’un. Allahumma’jurni fi mushibati wa akhlif li khairan minha.” (HR. Muslim). Ummu Salamah membacanya setelah suaminya wafat, lalu Allah memberinya ganti yang tidak ia sangka.
+
+Istikharah yang berakhir dengan batal bukan istikharah yang gagal. Bisa jadi itu bentuk penjagaan yang kamu minta sendiri dalam doa: “jauhkan aku darinya, dan jauhkan ia dariku”.
+
 ## Latihan sebelum lanjut
 
 1. Hafalkan atau cetak doa istikharah, lalu kerjakan shalatnya.

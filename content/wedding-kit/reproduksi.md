@@ -75,6 +75,38 @@ Detail keintiman dibicarakan setelah akad.
 
 Setelah menikah, biasakan berkata jujur dan lembut: apa yang nyaman, apa yang tidak, dan kapan butuh istirahat. Jangan menjadikan keintiman sebagai hadiah atau hukuman. Ia bagian dari kasih sayang, dan di situ pun ada ibadah.
 
+## Gangguan yang perlu dikenali
+
+Pada perempuan:
+
+- Siklus sangat tidak teratur, disertai jerawat berat atau bulu berlebih, bisa berkaitan dengan PCOS.
+- Nyeri haid yang makin berat atau nyeri saat berhubungan bisa berkaitan dengan endometriosis.
+- Keputihan berbau, gatal, atau berubah warna bisa tanda infeksi.
+- Benjolan di payudara perlu diperiksa. Biasakan periksa sendiri beberapa hari setelah haid.
+
+Pada laki-laki:
+
+- Nyeri, bengkak, atau benjolan pada testis.
+- Nyeri saat kencing atau keluar cairan tidak biasa.
+- Varikokel, pembuluh melebar yang bisa memengaruhi kesuburan.
+- Gangguan ereksi yang menetap, yang bisa berkaitan dengan gula darah, jantung, atau stres.
+
+Semua ini punya penanganan. Makin cepat diperiksa, makin baik.
+
+## Keguguran, menunggu anak, dan sesudah melahirkan
+
+Bagian ini jarang dibicarakan sebelum menikah.
+
+**Keguguran** cukup sering terjadi, terutama di awal kehamilan, dan biasanya bukan karena salah ibu. Perdarahan saat hamil perlu segera diperiksa. Pasangan yang kehilangan butuh ditemani, bukan disalahkan.
+
+**Menunggu anak** bisa menguras hati. Allah yang menentukan memberi anak perempuan, laki-laki, keduanya, atau tidak sama sekali (QS. Asy-Syura: 49–50). Sepakati cara menjawab pertanyaan keluarga, dan jangan saling menyalahkan. Bila mempertimbangkan program medis, tanyakan juga batasan syariatnya.
+
+**Sesudah melahirkan**, ibu mengalami nifas, pemulihan fisik, dan perubahan hormon. Keintiman menunggu sampai suci dan siap. Perdarahan hebat, demam, atau pikiran menyakiti diri atau bayi adalah keadaan darurat.
+
+Suami bisa menyiapkan diri sejak sekarang: belajar tanda bahaya kehamilan, tahu rumah sakit terdekat, dan siap begadang.
+
+Ilmu reproduksi yang benar membuat keduanya tidak mudah percaya mitos, tidak gampang menyalahkan, dan tahu kapan meminta pertolongan. Itulah bentuk penjagaan terhadap amanah keturunan.
+
 ## Latihan sebelum lanjut
 
 1. Perempuan: kenali siklusmu tiga bulan terakhir.

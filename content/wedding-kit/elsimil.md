@@ -71,6 +71,38 @@ Calon suami bisa membantu dengan cara konkret: menyiapkan anggaran makanan bergi
 
 Catat angka awal dan angka sesudahnya. Melihat kemajuan membuat kebiasaan baik lebih mudah dipertahankan, dan manfaatnya sampai ke anak yang bahkan belum ada.
 
+## Apa yang bisa dilakukan calon suami
+
+Skrining siap hamil sering dianggap urusan perempuan. Padahal calon ayah punya bagian besar.
+
+- Berhenti merokok. Asap rokok berdampak pada kehamilan dan anak.
+- Menjaga berat badan dan tidur.
+- Menyediakan anggaran pangan bergizi.
+- Mengantar periksa kehamilan dan ikut mendengar penjelasan.
+- Mengambil alih pekerjaan berat saat istri hamil.
+- Mendukung menyusui: mengurus rumah, membawakan minum, menggendong setelah menyusu.
+- Menepis tekanan keluarga atau mitos pantangan makanan yang merugikan.
+
+## Merencanakan waktu kehamilan
+
+Bidan sering menyebut “4 Terlalu” yang berisiko: terlalu muda (di bawah 20), terlalu tua (di atas 35), terlalu dekat jaraknya, dan terlalu banyak. Ini bahan pertimbangan, bukan vonis. Bila usiamu di luar rentang itu, konsultasikan dan periksa lebih teratur.
+
+Sebelum hamil, pastikan:
+
+1. Status gizi membaik.
+2. Anemia teratasi.
+3. Imunisasi yang disarankan lengkap.
+4. Penyakit menahun terkendali.
+5. Asam folat mulai diminum sesuai anjuran.
+6. BPJS aktif dan tahu fasilitas rujukan.
+7. Ada tabungan untuk periksa dan persalinan.
+
+Bila ternyata hamil lebih cepat dari rencana, terima dengan syukur, segera periksa, dan perbaiki yang masih bisa.
+
+Manfaatkan layanan di sekitar: posyandu, puskesmas, kelas ibu hamil, dan Tim Pendamping Keluarga. Kader sering tahu jadwal dan program bantuan gizi yang tidak diumumkan di internet.
+
+Skrining seperti Elsimil hanya bermanfaat bila ditindaklanjuti. Sertifikat tidak mencegah stunting; piring yang bergizi, lingkungan bersih, dan orang tua yang memperhatikanlah yang melakukannya. Jadi setelah mengisi, pilih satu tindakan paling penting dari hasilmu, tentukan kapan dimulai, dan minta pasanganmu mengingatkan.
+
 ## Latihan sebelum lanjut
 
 1. Siapkan data pengukuranmu.

@@ -79,6 +79,38 @@ Bahas poin berikut:
 
 Lengkapi dengan kebiasaan yang menguatkan: pasang foto atau sebut status pernikahan dengan wajar, ceritakan hari masing-masing, dan beri perhatian di rumah. Batas yang baik bekerja lebih kuat bila di dalam rumah ada kehangatan.
 
+## Bagaimana godaan biasanya masuk
+
+Jarang ada orang yang berniat berkhianat sejak awal. Urutannya sering begini: perhatian kecil, obrolan makin pribadi, mulai menunggu pesan, menyembunyikan, membandingkan dengan pasangan, lalu melewati batas.
+
+Kenali tanda di dirimu:
+
+- Berdandan khusus untuk bertemu orang tertentu.
+- Mencari alasan untuk menghubungi.
+- Merasa lebih dimengerti olehnya.
+- Menghapus riwayat.
+- Marah bila pasangan bertanya.
+
+Bila dua atau lebih muncul, berhenti sekarang.
+
+Rasulullah ﷺ mengajarkan bahwa bila seseorang tertarik kepada lawan jenis yang dilihatnya, hendaklah ia pulang kepada pasangannya (HR. Muslim). Perhatian diarahkan kembali ke rumah.
+
+## Merawat kedekatan dan memulihkan kepercayaan
+
+Batas melindungi, kedekatan mengisi. Lakukan secara sengaja:
+
+- Waktu berdua tiap pekan, walaupun hanya jalan kaki.
+- Saling memuji penampilan dan usaha.
+- Berhias untuk pasangan.
+- Punya proyek bersama: belajar, menabung, menanam.
+- Tetap penasaran dengan dunia pasangan.
+
+Bila batas pernah dilanggar, pemulihan mungkin dilakukan, tetapi butuh kerja nyata dari yang melanggar: berhenti total, jujur, bersedia transparan untuk sementara, sabar menghadapi pertanyaan, bertaubat, dan mengikuti konseling. Yang terluka berhak marah dan butuh waktu, serta berhak menentukan langkahnya. Jangan memaksanya “cepat memaafkan”.
+
+Untuk masa sekarang, sebelum menikah: rapikan daftar kontak, berhenti memberi harapan kepada orang yang tidak akan kamu nikahi, dan keluar dari grup atau aplikasi yang tujuannya mencari perhatian.
+
+Setia adalah keputusan yang diulang. Bukan karena tidak pernah ada orang lain yang menarik, tetapi karena kamu sudah tahu apa yang ingin kamu jaga, dan kamu tidak berjalan mendekati tepinya.
+
 ## Latihan sebelum lanjut
 
 1. Daftar kebiasaan pergaulanmu yang perlu diubah.

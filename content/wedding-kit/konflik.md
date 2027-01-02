@@ -82,6 +82,34 @@ Setelah tiap konflik, tanyakan tiga hal dengan tenang: Apa pemicunya? Apa yang k
 
 Meminta maaf yang baik menyebut perbuatannya: “Maaf aku membentak tadi,” bukan “Maaf kalau kamu tersinggung.” Lalu buktikan dengan perubahan. Memaafkan juga bagian dari penyelesaian: setelah sepakat selesai, jangan dijadikan senjata di pertengkaran berikutnya.
 
+## Mengelola amarah dengan cara Nabi ﷺ
+
+Beberapa tuntunan yang praktis:
+
+- Membaca ta’awudz saat marah (HR. Bukhari dan Muslim).
+- Diam (HR. Ahmad).
+- Bila berdiri, duduk; bila belum reda, berbaring (HR. Abu Dawud).
+
+Allah memuji orang yang menahan amarah dan memaafkan (QS. Ali ‘Imran: 134). Menahan bukan memendam selamanya. Masalahnya tetap dibahas, setelah kepala dingin.
+
+Jeda yang sehat punya tiga unsur: diberi tahu, ada batas waktu, dan benar-benar kembali. Pergi tanpa kabar bukan jeda.
+
+## Masalah yang bisa selesai dan yang perlu dikelola
+
+Tidak semua perselisihan sejenis.
+
+**Bisa diselesaikan:** jadwal antar jemput, siapa bayar listrik, tempat menaruh barang. Cari solusi, coba, evaluasi.
+
+**Perlu dikelola terus:** beda gaya mengatur uang, beda kebutuhan bersosialisasi, rapi lawan santai. Akarnya watak atau nilai. Tujuannya bukan mengubah pasangan, tetapi menemukan cara hidup bersama yang tidak menyakiti.
+
+**Tidak bisa ditoleransi:** kekerasan, perselingkuhan yang terus berlangsung, kecanduan yang menolak dibantu, paksaan berbuat haram. Ini bukan urusan kompromi.
+
+Untuk jenis kedua, gali mimpi atau takut di baliknya. Orang yang sangat hemat mungkin pernah melihat keluarganya bangkrut. Orang yang suka mentraktir mungkin ingin dihargai. Setelah tahu, kalian bisa membuat aturan: pos hemat yang tidak disentuh dan pos bebas yang tidak dikomentari.
+
+Perhatikan cara **memulai** obrolan. Obrolan yang dibuka dengan serangan hampir selalu berakhir buruk. Bandingkan: “Kita perlu ngomong, kamu keterlaluan” dengan “Ada yang mengganjal soal pengeluaran bulan ini, kapan enaknya kita bahas?”
+
+Hargai upaya berbaikan sekecil apa pun: candaan lembut, segelas teh, kalimat “aku masih di pihakmu”. Terima tawaran itu. Rumah tangga kuat bukan karena tidak pernah retak, tetapi karena keduanya cepat memperbaiki.
+
 ## Latihan sebelum lanjut
 
 1. Dari empat perusak, mana yang paling sering kamu lakukan?

@@ -82,6 +82,38 @@ Tempel di dinding atau simpan di catatan bersama. Setelah sebulan, tanyakan: man
 
 Ucapkan terima kasih untuk pekerjaan yang rutin sekalipun. Pekerjaan rumah sering tidak terlihat sampai tidak dikerjakan. Rumah yang hangat dibangun oleh orang yang melihat usaha pasangannya.
 
+## Belanja dapur yang hemat
+
+- Belanja bahan segar di pasar untuk dua atau tiga hari.
+- Beli beras, minyak, dan bumbu kering untuk sebulan.
+- Manfaatkan bahan musiman.
+- Olah sisa dengan aman: nasi menjadi nasi goreng, sayur mentah layu untuk sup.
+- Cek tanggal kedaluwarsa; yang lama dipakai dulu.
+- Siapkan bumbu dasar di akhir pekan.
+
+Contoh menu sepekan: tumis kangkung dan tempe, sayur asem dan ikan, sop ayam, telur balado dan sayur bening, pepes tahu, capcay, dan lauk ungkep untuk hari sibuk.
+
+## Keterampilan lain yang sering terlupa
+
+Selain masak dan bersih-bersih, latih juga:
+
+- Mengganti gas dan memeriksa kebocoran.
+- Mematikan listrik di meteran dan mengganti lampu.
+- Menemukan keran utama air.
+- Membersihkan saluran tersumbat.
+- Menjahit kancing.
+- Pertolongan pertama: luka, luka bakar (aliri air, jangan diberi pasta gigi), dan tersedak.
+- Membayar tagihan dan menyimpan bukti.
+- Memakai alat pemadam atau kain basah. Jangan menyiram minyak yang terbakar dengan air.
+
+Buat satu map atau folder “rumah”: nomor darurat, kontak tukang, garansi, dan jadwal tagihan.
+
+Tentang adil: yang dihitung bukan hanya tenaga, tetapi juga beban pikiran, seperti mengingat stok, jadwal, dan tagihan. Bagi juga beban itu. Siapa yang memegang belanja, ia yang mengingat; bukan menunggu diperintah.
+
+Rasulullah ﷺ menasihati Fathimah dan Ali radhiyallahu ‘anhuma yang kelelahan mengurus rumah untuk berdzikir sebelum tidur: tasbih, tahmid, dan takbir (HR. Bukhari dan Muslim). Pekerjaan rumah itu berat, dan menguatkan diri dengan dzikir serta saling membantu adalah bagian dari jalan mereka.
+
+Rumah tidak harus seperti di katalog. Cukup bersih, aman, ada makanan, dan orang di dalamnya merasa diurus.
+
 ## Latihan sebelum lanjut
 
 1. Masak tiga menu berbeda minggu ini.

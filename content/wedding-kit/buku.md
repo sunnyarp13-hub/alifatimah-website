@@ -77,6 +77,38 @@ Dengan calon pasangan, cukup bertukar ringkasan dan jawaban atas pertanyaan, den
 
 Setelah satu buku tamat, jangan buru-buru membeli lima lagi. Praktikkan dulu tiga hal dari buku pertama selama sebulan. Ilmu yang dijalankan sedikit lebih bernilai daripada ilmu yang hanya ditumpuk.
 
+## Menyusun rak bacaan kecilmu
+
+Setelah buku pertama, tambah berdasarkan kebutuhan, bukan tren. Kerangka sederhana:
+
+- **Satu buku fondasi:** gambaran utuh keluarga sakinah.
+- **Satu buku fikih:** untuk dirujuk saat ada pertanyaan hukum.
+- **Satu buku komunikasi atau psikologi hubungan.**
+- **Satu buku keuangan keluarga.**
+- **Satu buku pengasuhan** ketika sudah dekat.
+
+Lima buku yang benar-benar dipakai sudah lebih dari cukup.
+
+Tambahkan satu kebiasaan: membaca tafsir ayat-ayat keluarga, misalnya dari tafsir ringkas Kementerian Agama. Baca QS. An-Nisa: 19–35, Al-Baqarah: 228–237, Ar-Rum: 21, At-Tahrim: 1–6, dan Luqman: 13–19.
+
+## Menguji isi bacaan dalam hidup nyata
+
+Buat eksperimen kecil dari bukumu. Contohnya, buku menyarankan memberi apresiasi setiap hari. Lakukan dua minggu kepada orang rumah.
+
+Catat:
+
+- Apa yang kulakukan?
+- Bagaimana reaksinya?
+- Apa yang terasa canggung?
+- Apa yang berubah pada diriku?
+- Dilanjutkan, diubah, atau dihentikan?
+
+Dengan cara ini kamu tidak hanya mengumpulkan kutipan.
+
+Hati-hati dengan dua ekstrem. Yang pertama, menelan semua isi buku lalu memakainya untuk menuntut pasangan: “Kata buku, suami harus begini.” Yang kedua, menolak semua nasihat dengan alasan “tiap rumah tangga beda”. Sikap yang sehat: ambil yang sesuai dalil dan akal, sesuaikan dengan kondisi berdua, dan terapkan pada diri sendiri lebih dulu.
+
+Buat juga satu dokumen berjudul **“Catatan untuk tahun pertama”**. Isinya kalimat pendek dari bacaanmu, misalnya cara berbaikan, hal yang dihindari saat marah, dan prinsip keuangan. Baca bersama pasangan di bulan pertama, sambil bertanya, “Menurutmu yang mana cocok untuk kita?” Dengan begitu, bacaanmu menjadi bahan membangun rumah bersama, bukan senjata untuk menang debat.
+
 ## Latihan sebelum lanjut
 
 1. Pilih satu buku hari ini.

@@ -81,6 +81,37 @@ Beri tanda di kalender. Bila gagal sehari, lanjut besok.
 
 Yang dicari bukan badan sempurna untuk foto, tetapi tenaga untuk bertahun-tahun: begadang mengurus bayi, bekerja, merawat orang tua, dan tetap punya sabar di sore hari. Orang yang cukup tidur dan makan dengan baik biasanya juga lebih mudah diajak bicara.
 
+## Mengelola stres menjelang akad
+
+Persiapan pernikahan sering membuat tidur berantakan, makan tidak teratur, dan mudah tersinggung.
+
+- Tulis semua tugas, lalu bagi dan beri tenggat.
+- Tentukan satu hari per pekan tanpa urusan pernikahan.
+- Bergerak: olahraga membantu menurunkan tegang.
+- Kurangi kafein sore hari.
+- Berani berkata tidak pada tambahan acara.
+- Jaga shalat dan dzikir; di situ ada jeda.
+
+Bila cemas sampai sulit tidur berhari-hari, jantung berdebar, atau menangis tanpa henti, cari bantuan.
+
+## Sunnah kebersihan dan perawatan diri
+
+Rasulullah ﷺ menyebut beberapa perkara fitrah, di antaranya memotong kuku, merapikan kumis, mencabut bulu ketiak, dan mencukur bulu kemaluan (HR. Bukhari dan Muslim). Beliau juga sangat menjaga kebersihan mulut dengan siwak.
+
+Kebiasaan yang membuat hidup bersama nyaman:
+
+- Mandi teratur dan memakai pakaian bersih.
+- Sikat gigi dua kali sehari dan periksa gigi berkala.
+- Merawat kulit secukupnya; tabir surya lebih berguna daripada produk mahal yang tidak jelas.
+- Ganti pakaian dalam dan handuk teratur.
+- Perhatikan bau mulut dan badan, serta obati penyebabnya.
+
+Berhias untuk pasangan setelah menikah itu baik. Ibnu ‘Abbas radhiyallahu ‘anhuma dikenal mengatakan bahwa ia suka berdandan untuk istrinya sebagaimana ia suka istrinya berdandan untuknya.
+
+Untuk perawatan menjelang akad: jangan mencoba produk atau tindakan baru di minggu terakhir, cek izin BPOM, dan hindari suntik pemutih atau pelangsing tanpa pengawasan medis.
+
+Akhirnya, lihat kesehatan sebagai proyek bersama setelah menikah. Masak lebih sering, jalan sore berdua, dan saling mengingatkan jadwal tidur. Pakai kalimat “ayo” alih-alih “kamu harus”. Komentar soal berat badan yang bernada mengejek hanya melukai. Dukungan yang paling ampuh adalah ikut melakukan.
+
 ## Latihan sebelum lanjut
 
 1. Catat makan, tidur, dan gerakmu tiga hari.

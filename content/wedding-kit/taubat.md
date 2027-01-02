@@ -99,6 +99,46 @@ Isi juga waktu tunggumu dengan hal yang baik: kelas pranikah, olahraga, menabung
 
 Terakhir, doakan masa depanmu tanpa membawa beban kemarin. Yang Allah minta adalah langkahmu hari ini.
 
+## Doa-doa untuk perjalanan menuju akad
+
+Selain bahasa sendiri, ada doa dari Al-Qur’an yang bisa dihafal.
+
+Doa Nabi Musa saat sendirian dan membutuhkan, sebelum Allah memberinya pekerjaan dan pernikahan:
+
+> “Rabbi inni lima anzalta ilayya min khairin faqir.” (QS. Al-Qashash: 24)
+
+Artinya: Ya Tuhanku, sesungguhnya aku sangat memerlukan kebaikan yang Engkau turunkan kepadaku.
+
+Doa Nabi Zakaria memohon agar tidak dibiarkan sendiri:
+
+> “Rabbi la tadzarni fardan wa anta khairul waritsin.” (QS. Al-Anbiya: 89)
+
+Doa memohon kebaikan dunia dan akhirat:
+
+> “Rabbana atina fid dunya hasanah wa fil akhirati hasanah wa qina ‘adzaban nar.” (QS. Al-Baqarah: 201)
+
+Dan sayyidul istighfar yang diajarkan Nabi ﷺ (HR. Bukhari), baik dibaca pagi dan petang.
+
+Perhatikan kisah Musa. Sebelum berdoa, ia lebih dulu **menolong** dua perempuan memberi minum ternaknya. Berbuat baik membuka jalan.
+
+## Bila yang ditunggu tidak kunjung datang
+
+Sebagian orang sudah memperbaiki diri, berdoa, dan berusaha, tetapi jodoh belum datang atau rencana gagal berulang. Wajar merasa lelah.
+
+Yang perlu diingat: belum menikah bukan tanda Allah tidak sayang, dan menikah bukan satu-satunya ukuran hidup yang baik. Rasulullah ﷺ mengajarkan bahwa doa seorang muslim tidak sia-sia: dikabulkan, disimpan untuk akhirat, atau dihindarkan darinya keburukan yang sepadan (HR. Ahmad).
+
+Yang bisa dilakukan:
+
+- Perluas jalan yang halal: minta bantuan keluarga, guru, atau program ta’aruf yang bertanggung jawab.
+- Tetap hidup penuh: bekerja, belajar, berteman, berkontribusi.
+- Waspadai penipu yang memanfaatkan kesepian: meminta uang, foto pribadi, atau mengajak rahasia.
+- Batasi percakapan dan konten yang membuatmu merasa tertinggal.
+- Bila sedih berkepanjangan, cari bantuan.
+
+Menjaga diri di masa menunggu adalah ibadah yang berat. Allah memerintahkan orang yang belum mampu menikah untuk menjaga kesucian dirinya sampai Allah memberi kemampuan (QS. An-Nur: 33).
+
+Tulis surat untuk dirimu yang akan datang: apa yang sudah kamu perbaiki, apa yang kamu harapkan, dan apa yang ingin kamu ingat saat rumah tangga terasa biasa saja. Simpan. Kelak kamu akan membaca bahwa hal yang sekarang terasa biasa pernah kamu minta dengan sungguh-sungguh.
+
 ## Latihan sebelum lanjut
 
 1. Tentukan satu kebiasaan yang ingin kamu tinggalkan dan apa pemicunya.

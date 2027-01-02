@@ -83,6 +83,32 @@ Siapkan daftar pertanyaan sebelum bertemu dokter:
 
 Simpan hasil di satu map, difoto sebagai cadangan. Riwayat ini akan berguna saat periksa kehamilan. Bila mendapat kabar yang berat, jangan memutuskan apa pun di hari yang sama. Cari penjelasan kedua bila perlu, berdoa, dan libatkan orang yang bisa dipercaya.
 
+## Mengenal beberapa kondisi lebih jauh
+
+**Anemia.** Gejalanya bisa lemas, pucat, mudah pusing, atau tidak ada sama sekali. Pada kehamilan, anemia meningkatkan risiko bagi ibu dan bayi. Penanganannya sesuai penyebab.
+
+**Talasemia.** Kelainan darah yang diturunkan. Pembawa sifat biasanya sehat dan tidak tahu. Bila kedua orang tua pembawa, setiap kehamilan berpeluang 25% menghasilkan anak dengan talasemia berat. Konseling genetik membantu memahami pilihan.
+
+**Hepatitis B.** Bisa menular lewat darah dan hubungan suami istri, serta dari ibu ke bayi. Ada vaksinnya. Bayi dari ibu yang positif perlu penanganan segera setelah lahir.
+
+**HIV dan sifilis.** Dapat diobati atau dikendalikan. Pengobatan yang teratur sangat menurunkan risiko penularan. Status positif bukan akhir hidup, dan penderitanya tidak boleh dihina.
+
+**Penyakit menahun** seperti diabetes, asma, jantung, epilepsi, atau gangguan tiroid: rencanakan kehamilan bersama dokter, terutama soal obat.
+
+## Menyampaikan hasil kepada pasangan
+
+Pilih waktu tenang, bawa hasil tertulis, dan bila bisa didampingi tenaga kesehatan.
+
+> “Ada hasil pemeriksaanku yang perlu kamu tahu. Ini penjelasan dokternya, ini rencana pengobatannya. Kamu boleh tanya dan butuh waktu.”
+
+Bila kamu yang menerima kabar: jangan menghakimi, tanyakan faktanya, ikut konsultasi, dan jaga rahasianya, apa pun keputusanmu.
+
+Kesehatan jiwa juga bagian dari kesehatan. Bila ada riwayat depresi, gangguan bipolar, cemas berat, atau pengobatan psikiatri, itu layak disampaikan dan direncanakan, tanpa rasa malu.
+
+Lengkapi dengan pemeriksaan gigi dan mata. Gigi dan gusi yang bermasalah sebaiknya dirawat sebelum hamil.
+
+Terakhir, jadikan periksa rutin sebagai kebiasaan keluarga, bukan acara sekali seumur hidup. Tetapkan satu bulan tiap tahun untuk cek tekanan darah, berat badan, dan hal lain yang disarankan dokter. Suami juga ikut, bukan hanya mengantar.
+
 ## Latihan sebelum lanjut
 
 1. Cari fasilitas yang melayani cek calon pengantin.

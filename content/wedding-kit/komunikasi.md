@@ -75,6 +75,46 @@ Catat apa yang paling sulit. Biasanya hari ke-5 dan ke-7, karena di situ ego diu
 
 Saat sudah punya calon, siapkan daftar topik bertahap: yang ringan dulu seperti kebiasaan harian, lalu keluarga, uang, dan masa depan. Beri jeda antartopik. Perhatikan apakah ia mau mendengar jawaban yang berbeda dari harapannya. Itu tanda penting.
 
+## Obrolan berat: uang, keluarga, dan keintiman
+
+Topik sensitif perlu persiapan.
+
+1. Tentukan tujuan: ingin didengar, memutuskan, atau mencari informasi.
+2. Pilih waktu saat keduanya segar, dan beri tahu sebelumnya.
+3. Bawa fakta, misalnya catatan pengeluaran.
+4. Mulai dengan hal yang kalian sepakati.
+5. Bahas satu hal.
+6. Tutup dengan kesimpulan dan jadwal lanjutan.
+
+Contoh pembukaan: “Aku mau kita tenang soal uang. Boleh kita lihat bareng pengeluaran bulan ini, tanpa saling menyalahkan?”
+
+Untuk keintiman, gunakan kalimat lembut dan pilih waktu di luar momen itu sendiri.
+
+## Komunikasi tanpa kata dan lewat layar
+
+Nada, wajah, dan posisi tubuh menyampaikan banyak hal. Kalimat “iya, boleh” dengan mata tetap ke HP terdengar seperti “terserah, aku tidak peduli”.
+
+Yang membantu:
+
+- Hadapkan badan.
+- Turunkan volume.
+- Sentuhan lembut setelah halal.
+- Senyum saat menyambut. Rasulullah ﷺ bersabda bahwa senyum kepada saudaramu adalah sedekah (HR. Tirmidzi).
+
+Untuk pesan teks:
+
+- Gunakan untuk informasi dan perhatian ringan.
+- Jangan berdebat lewat chat.
+- Bila pesannya terasa dingin, tanyakan dulu sebelum menyimpulkan.
+- Sepakati harapan soal membalas saat kerja.
+- Jangan tangkap layar percakapan untuk dikirim ke orang lain demi mencari pembela.
+
+Kenali juga pola yang merusak: mendiamkan berhari-hari untuk menghukum, memutarbalikkan fakta sampai pasangan meragukan ingatannya, dan mempermalukan dengan dalih bercanda. Itu bukan gaya komunikasi, itu menyakiti. Bila terjadi, cari bantuan.
+
+Terakhir, jaga rahasia. Curhat boleh kepada orang yang bisa memberi jalan, tetapi pilih satu atau dua orang yang adil, sesama jenis, dan bisa diam. Ceritakan untuk mencari solusi, bukan mengumpulkan dukungan.
+
+Komunikasi yang baik bukan berarti selalu lancar. Sering kali kalian akan salah paham. Yang membedakan adalah kesediaan berkata, “Boleh aku ulang? Maksudku tadi bukan begitu.”
+
 ## Latihan sebelum lanjut
 
 1. Ubah tiga keluhanmu ke rumus “aku”.

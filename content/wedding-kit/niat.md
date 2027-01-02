@@ -118,6 +118,45 @@ Contoh kalimat niat: “Aku menikah untuk beribadah kepada Allah, menjaga diri, 
 
 Buat dengan bahasamu sendiri. Kalimat yang jujur lebih kuat daripada kalimat yang terdengar keren.
 
+## Niat dalam hari-hari biasa
+
+Niat yang benar tidak berhenti di akad. Ia diuji justru ketika tidak ada yang melihat dan tidak ada yang memuji.
+
+Bayangkan beberapa adegan. Kamu pulang kerja dalam keadaan lelah dan pasanganmu minta didengarkan. Kamu diminta mencuci piring yang bukan kamu pakai. Pasanganmu lupa hari yang penting buatmu. Orang tuanya butuh diantar di hari liburmu. Di momen seperti itu, niat berubah menjadi pertanyaan praktis: “Apa yang Allah sukai untuk aku lakukan sekarang?”
+
+Rasulullah ﷺ bersabda kepada Sa’ad bin Abi Waqqash bahwa nafkah yang diberikan dengan mengharap wajah Allah akan diberi pahala, sampai suapan yang diberikan ke mulut istrinya (HR. Bukhari dan Muslim). Hal-hal kecil di rumah bisa bernilai ibadah.
+
+Ini mengubah cara menghitung. Dalam hubungan yang hanya transaksional, orang berpikir, “Aku sudah melakukan ini, dia harus membalas.” Dalam hubungan yang diniatkan ibadah, orang berpikir, “Aku melakukan bagianku, balasan utamaku dari Allah, dan aku tetap menyampaikan kebutuhanku dengan baik.”
+
+Perhatikan bagian akhirnya. Ikhlas **bukan** berarti diam saat dizalimi. Menyampaikan hak, meminta bantuan, atau mencari perlindungan tidak merusak niat.
+
+Beberapa kebiasaan untuk menyegarkan niat setelah menikah:
+
+- Ucapkan basmalah sebelum memulai pekerjaan untuk keluarga.
+- Doakan pasangan setelah shalat, terutama saat sedang kesal kepadanya.
+- Setiap ulang tahun pernikahan, baca lagi tulisan niatmu dan perbarui.
+- Saat merasa paling berjasa, ingat satu kebaikan pasangan yang belum kamu ucapkan terima kasihnya.
+
+## Ngobrol soal niat dengan calon
+
+Niatmu dan niat calonmu akan hidup di satu rumah, jadi perlu diketahui. Obrolan ini tidak perlu kaku seperti wawancara.
+
+Pilih suasana yang tenang dan tetap didampingi. Mulai dengan menceritakan niatmu sendiri, termasuk bagian yang belum ideal. Kejujuranmu membuat dia merasa aman untuk jujur.
+
+Pertanyaan pembuka:
+
+1. Apa yang membuatmu ingin menikah sekarang?
+2. Rumah seperti apa yang kamu bayangkan?
+3. Apa yang paling ingin kamu pelajari sebagai suami atau istri?
+4. Kalau ada masalah berat, ke mana kamu akan mencari jalan keluar?
+5. Apa arti ibadah bersama menurutmu?
+
+Yang perlu diperhatikan bukan kefasihan dalilnya. Orang bisa pandai berbicara agama tetapi kasar kepada pelayan restoran. Lihat apakah ucapannya cocok dengan cara dia memperlakukan orang tua, memegang janji, mengurus uang, dan menghadapi kecewa.
+
+Kalau jawabannya “belum pernah kepikiran”, jangan langsung menilai buruk. Beri waktu, lalu lihat apakah ia mau memikirkannya. Kalau ia menertawakan pertanyaanmu atau menolak membahas hal penting, itu informasi yang perlu dibawa ke musyawarah.
+
+Akhiri dengan menyepakati satu kalimat arah bersama. Tidak harus puitis, misalnya: “Kita ingin jadi pasangan yang saling bantu taat dan berani jujur.” Kalimat ini akan berguna saat kalian berselisih soal pesta, uang, atau keluarga, karena kalian punya tempat untuk kembali.
+
 ## Latihan sebelum lanjut
 
 Jawab dengan jujur, idealnya ditulis:

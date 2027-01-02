@@ -86,6 +86,39 @@ Lalu tambahkan satu baris penting: **“Ini tanggung jawabku:”** Tulis hal yan
 
 Perbarui tiap enam bulan. Orang berubah, dan mengenal diri adalah pekerjaan seumur hidup. Makin kamu kenal dirimu, makin mudah kamu memberi ruang bagi pasanganmu untuk dikenali juga.
 
+## Nilai hidup dan batas pribadi
+
+Selain sifat, kenali apa yang kamu anggap penting. Pilih lima dari daftar ini lalu urutkan: ibadah, kejujuran, keluarga, keamanan uang, kebebasan, karier, ilmu, kebersihan, ketenangan, petualangan, pengakuan, berbagi.
+
+Untuk tiap nilai, tulis contoh tindakannya. Kalau kamu memilih “keluarga”, apakah artinya pulang tiap pekan, mengirim uang, atau tinggal berdekatan? Dua orang bisa sama-sama menyebut “keluarga” dengan maksud yang sangat berbeda.
+
+Lalu tentukan batas:
+
+- Hal yang tidak akan kuterima.
+- Hal yang bisa kukompromikan.
+- Hal yang aku butuhkan supaya tetap waras, misalnya waktu sendiri satu jam.
+
+Batas disampaikan dengan tenang, bukan sebagai ancaman.
+
+## Muhasabah yang teratur
+
+Umar bin Khaththab radhiyallahu ‘anhu dikenal dengan nasihatnya agar menghisab diri sebelum dihisab. Lakukan dengan ringan tetapi rutin.
+
+Tiap malam, tiga menit:
+
+1. Kapan hari ini aku bersikap baik?
+2. Kapan aku menyakiti atau mengabaikan orang?
+3. Perasaan apa yang paling kuat, dan apa pemicunya?
+4. Apa yang akan kulakukan berbeda besok?
+
+Tiap akhir bulan, cari pola: waktu, orang, atau keadaan yang sering memancing reaksi buruk.
+
+Hindari dua jebakan. Pertama, menyalahkan diri terus-menerus. Muhasabah bertujuan memperbaiki. Kedua, memakai label sebagai alasan: “Aku memang pemarah”, “Aku introvert jadi tidak bisa minta maaf”. Label menjelaskan kecenderungan, bukan membebaskan tanggung jawab.
+
+Perhatikan juga perubahan di tubuh dan suasana hati yang menetap, seperti sulit merasa senang, sangat mudah tersinggung berminggu-minggu, atau energi yang hilang. Itu layak diperiksakan.
+
+Saat nanti berdua, jadikan pengenalan diri sebagai undangan: “Aku baru sadar kalau aku jadi dingin saat merasa diremehkan. Aku sedang belajar bilang langsung.” Kalimat seperti itu membuka ruang bagi pasanganmu untuk jujur juga. Rumah menjadi tempat dua orang yang sama-sama belum selesai, tetapi sama-sama mau bertumbuh.
+
 ## Latihan sebelum lanjut
 
 1. Tulis lima kelebihan dan lima kekurangan dengan contoh.

@@ -78,6 +78,42 @@ Tambahkan minimal lima baris milikmu. Untuk tiap baris, tulis satu hal yang bisa
 
 Lalu ingat hal baik yang sering luput dari bayangan: ditemani saat sakit, ada yang menunggu pulang, ada teman tertawa untuk hal receh. Kebahagiaan rumah tangga banyak tersembunyi di hari yang biasa saja.
 
+## Peta harapan per bidang
+
+Isi tiap pertanyaan, lalu bandingkan dengan calonmu saat waktunya tepat.
+
+- **Pagi hari:** siapa bangun dulu, sarapan disiapkan atau beli?
+- **Pulang kerja:** langsung ngobrol atau jeda dulu?
+- **Akhir pekan:** keluar, di rumah, atau ke rumah orang tua?
+- **Uang:** berapa yang boleh dibelanjakan tanpa izin?
+- **HP:** boleh dipakai saat makan?
+- **Tamu:** boleh datang mendadak?
+- **Sakit:** ingin ditemani terus atau dibiarkan istirahat?
+- **Hari penting:** dirayakan bagaimana?
+- **Ibadah:** apa yang ingin dilakukan bersama?
+
+Banyak jawaban ternyata berasal dari kebiasaan keluarga masing-masing, yang kita anggap “memang seharusnya”.
+
+## Fase-fase yang mungkin dilalui
+
+Tiap pasangan berbeda, tetapi gambaran ini membantu tidak kaget.
+
+**Bulan-bulan awal:** semangat, sekaligus kaget dengan kebiasaan kecil.
+
+**Tahun pertama:** menyusun sistem rumah, keuangan, dan hubungan dengan dua keluarga. Gesekan sering muncul di sini.
+
+**Saat punya anak:** tidur berkurang, waktu berdua menyempit, peran berubah. Perlu pembagian tugas baru dan banyak pengertian.
+
+**Tahun-tahun berikutnya:** rutinitas. Butuh kesengajaan untuk tetap dekat.
+
+Di tiap fase, harapan lama perlu ditinjau. Tanyakan setiap beberapa bulan: “Apa yang kamu butuhkan sekarang, yang dulu belum?”
+
+Saat kecewa, coba tiga langkah. Pertama, sebut harapannya: “Aku berharap kamu ingat.” Kedua, periksa: pernah kusampaikan dengan jelas atau belum? Ketiga, putuskan: minta, sesuaikan, atau relakan.
+
+Rasulullah ﷺ mengajarkan untuk melihat orang yang berada di bawah kita dalam urusan dunia, supaya tidak meremehkan nikmat (HR. Muslim). Latih kebiasaan mencatat tiga hal yang disyukuri tiap pekan. Saat sudah menikah, sebagian isinya akan tentang pasanganmu.
+
+Harapan yang sehat memberi arah tanpa menjadi vonis. Kamu boleh bercita-cita tinggi untuk rumahmu, asalkan bersedia membangunnya pelan-pelan bersama orang yang juga sedang belajar.
+
 ## Latihan sebelum lanjut
 
 1. Tulis “hari Selasa biasa” setahun setelah menikah, dari bangun sampai tidur.

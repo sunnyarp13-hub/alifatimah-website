@@ -98,6 +98,44 @@ Tulis juga kalimat pengganti saat emosi:
 
 Latih kalimat itu sekarang, dengan keluarga atau teman. Saat emosi memuncak, yang keluar biasanya adalah kebiasaan yang sudah dilatih.
 
+## Mediasi dan jalur pengadilan
+
+Bila masalah sudah berat, ada beberapa tahap yang bisa ditempuh:
+
+1. Bicara berdua dengan tenang.
+2. Melibatkan juru damai dari kedua keluarga.
+3. Konseling di KUA, BP4 bila tersedia, psikolog, atau konselor keluarga.
+4. Pengadilan Agama. Dalam prosesnya hakim mengupayakan perdamaian, dan ada tahap mediasi.
+
+Suami mengajukan **cerai talak**, istri mengajukan **cerai gugat**. Pos bantuan hukum di pengadilan bisa membantu, dan ada pembebasan biaya bagi yang tidak mampu dengan syarat tertentu.
+
+Dokumen yang umumnya diperlukan: buku nikah, KTP, KK, akta kelahiran anak, serta bukti pendukung. Karena itu, simpan dokumen di tempat yang bisa diakses keduanya.
+
+## Anak, harta, dan adab berpisah
+
+Allah mengajarkan bahwa bila berpisah pun harus dengan cara yang baik:
+
+> “Maka tahanlah mereka dengan cara yang baik, atau lepaskanlah mereka dengan cara yang baik.” (QS. Al-Baqarah: 231)
+
+> “Dan janganlah kamu melupakan kebaikan di antara kamu.” (QS. Al-Baqarah: 237)
+
+Adabnya:
+
+- Tidak menjadikan anak sebagai kurir pesan atau alat balas dendam.
+- Tidak menjelekkan mantan di depan anak.
+- Memenuhi nafkah anak.
+- Memberi akses bertemu kedua orang tua, kecuali membahayakan.
+- Menyelesaikan mahar tertunda, nafkah iddah, dan mut’ah sesuai ketentuan.
+- Tidak mengumbar aib.
+
+Untuk harta, pahami sejak sekarang: **harta bawaan** (milik masing-masing sebelum menikah, hibah, dan warisan) dan **harta bersama** (diperoleh selama pernikahan). Perjanjian perkawinan bisa mengatur berbeda. Mencatat aset sejak awal bukan tanda curiga, tetapi tertib administrasi.
+
+Warisan juga berkaitan: suami istri saling mewarisi, termasuk selama iddah talak raj’i.
+
+Bagi yang orang tuanya bercerai, materi ini mungkin membangkitkan rasa takut. Perceraian orang tuamu bukan takdirmu. Yang bisa kamu lakukan adalah belajar lebih sadar: memilih dengan teliti, berkomunikasi, dan meminta bantuan lebih awal. Bila perlu, bicarakan rasa takut itu dengan konselor sebelum akad.
+
+Akhirnya, simpan ilmu ini sebagai pagar, bukan bayang-bayang. Fokus harianmu adalah merawat, bukan menghitung jalan keluar.
+
 ## Latihan sebelum lanjut
 
 1. Apa beda lafal sharih dan kinayah?
