@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BudgetPlanner, Checklist, GuestCalc } from "@/components/Bekal";
+import { BudgetPlanner, Checklist, GuestCalc } from "@/components/WeddingKit";
 import { waText } from "@/components/Program";
 import { PageHero } from "@/components/sections";
 import { Button, Container, SectionHead } from "@/components/ui";
-import { BEKAL, REFERENCES, TIMELINE } from "@/lib/bekal";
+import { WEDDING_KIT, REFERENCES, TIMELINE } from "@/lib/wedding-kit";
 
 export const metadata: Metadata = {
-  title: `${BEKAL.name} — Checklist Persiapan Nikah`,
-  description: BEKAL.description,
-  openGraph: { title: `${BEKAL.name} — Checklist Persiapan Nikah`, description: BEKAL.description },
+  title: `${WEDDING_KIT.name} — Checklist Persiapan Nikah`,
+  description: WEDDING_KIT.description,
+  openGraph: { title: `${WEDDING_KIT.name} — Checklist Persiapan Nikah`, description: WEDDING_KIT.description },
 };
 
-const consult = waText("Assalamu’alaikum Alifatimah, saya sedang menyiapkan pernikahan lewat halaman Bekal dan ingin konsultasi.");
+const consult = waText("Assalamu’alaikum Alifatimah, saya sedang menyiapkan pernikahan lewat Wedding Kit dan ingin konsultasi.");
 
-export default function BekalPage() {
+export default function WeddingKitPage() {
   return (
     <>
-      <PageHero eyebrow="Checklist persiapan nikah" title={<>Bekal <em>Nikah</em></>}
-        text={`${BEKAL.tagline} Dari niat, ilmu, mental, keluarga, KUA, mahar, vendor, sampai budget. Tinggal centang, kelihatan apa yang belum.`} />
+      <PageHero eyebrow="Checklist persiapan nikah" title={<>Wedding <em>Kit</em></>}
+        text={`${WEDDING_KIT.tagline} Dari niat, ilmu, mental, keluarga, KUA, mahar, vendor, sampai budget. Tinggal centang, kelihatan apa yang belum.`} />
       <div className="bg-ink pb-12 text-center">
-        <Button href="#checklist" size="lg">Mulai Bekal</Button>
+        <Button href="#checklist" size="lg">Buka Wedding Kit</Button>
         <p className="mt-3 px-5 text-xs text-lav/60">Gratis, tanpa daftar. Centangmu tersimpan di HP atau browser ini.</p>
       </div>
 
@@ -80,7 +80,7 @@ export default function BekalPage() {
       <section className="star-pattern bg-night py-16 text-center">
         <Container narrow>
           <h2 className="text-4xl sm:text-5xl">Mau ditemani <em>sampai hari H?</em></h2>
-          <p className="mx-auto mb-8 mt-4 max-w-md text-lav/80">Vendor dan acaranya bisa kami bantu urus, kamu fokus ke bekal diri.</p>
+          <p className="mx-auto mb-8 mt-4 max-w-md text-lav/80">Vendor dan acaranya bisa kami bantu urus, kamu fokus menyiapkan diri.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href={consult} external size="lg">Konsultasi via WhatsApp</Button>
             <Button href="/paket" variant="ghost" size="lg">Lihat Paket Wedding</Button>

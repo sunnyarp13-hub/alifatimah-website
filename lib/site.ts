@@ -1,4 +1,4 @@
-import { BEKAL } from "./bekal";
+import { WEDDING_KIT } from "./wedding-kit";
 import { HALAL_TRIP } from "./halal-trip";
 import { PROGRAMS } from "./programs";
 import { TANAH_SUCI } from "./tanah-suci";
@@ -80,7 +80,7 @@ export const NAV = [
   { href: "/", label: "Beranda" },
   { href: "/tentang", label: "Tentang" },
   { href: "/paket", label: "Paket" },
-  { href: BEKAL.href, label: BEKAL.name },
+  { href: WEDDING_KIT.href, label: WEDDING_KIT.name },
   { href: "/kalkulator", label: "Kalkulator" },
   { href: "/showcase", label: "Showcase" },
   { href: "/program", label: "5 Program Solusi", children: PROGRAMS },

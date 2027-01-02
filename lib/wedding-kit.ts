@@ -1,16 +1,16 @@
 /**
- * BEKAL — materi checklist persiapan nikah. Ubah nama fitur, isi checklist,
+ * WEDDING KIT — materi checklist persiapan nikah. Ubah nama fitur, isi checklist,
  * pos budget, dan referensi cukup di file ini.
  *
  * PENTING: `id` dipakai untuk menyimpan centang di HP pengunjung. Jangan diganti
  * atau dipakai ulang; kalimatnya boleh diubah kapan saja.
  */
-export const BEKAL = {
-  name: "Bekal",
-  href: "/bekal",
-  tagline: "Otw halal? Cek dulu bekalmu.",
+export const WEDDING_KIT = {
+  name: "Wedding Kit",
+  href: "/wedding-kit",
+  tagline: "Otw halal? Cek dulu persiapanmu.",
   description:
-    "Checklist persiapan nikah dari A sampai Z: bekal diri, keluarga, KUA, mahar, seserahan, vendor, budget, hitung undangan, sampai setelah akad.",
+    "Checklist persiapan nikah dari A sampai Z: persiapan diri, keluarga, KUA, mahar, seserahan, vendor, budget, hitung undangan, sampai setelah akad.",
 } as const;
 
 export type Item = { id: string; text: string; hint?: string };

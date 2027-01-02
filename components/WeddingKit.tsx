@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Check, Plus, Trash2, MessageCircle } from "lucide-react";
-import { BEKAL, BUDGET_POSTS, SECTIONS } from "@/lib/bekal";
+import { WEDDING_KIT, BUDGET_POSTS, SECTIONS } from "@/lib/wedding-kit";
 
 /* ---------- Simpanan di HP pengunjung (tanpa akun, tidak dikirim ke server) ---------- */
 
@@ -20,7 +20,7 @@ const EMPTY: State = {
   done: [], custom: [], date: "", budget: 0, plan: {}, spent: {},
   guest: { invites: 100, each: 2, attend: 90, crew: 20, spare: 10 },
 };
-const KEY = "bekal:v1";
+const KEY = "wedding-kit:v1";
 const listeners = new Set<() => void>();
 let cache: State | null = null;
 
@@ -54,7 +54,7 @@ function subscribe(f: () => void) {
   return () => { listeners.delete(f); window.removeEventListener("storage", onStorage); };
 }
 
-const useBekal = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+const useKit = () => useSyncExternalStore(subscribe, read, () => EMPTY);
 
 const rupiah = (n: number) => `Rp${Math.round(n).toLocaleString("id-ID")}`;
 const digits = (v: string) => Number(v.replace(/\D/g, "").slice(0, 12)) || 0;
@@ -70,7 +70,7 @@ function daysLeft(date: string) {
 }
 
 export function Checklist() {
-  const s = useBekal();
+  const s = useKit();
   const [tab, setTab] = useState(SECTIONS[0].id);
   const [onlyTodo, setOnlyTodo] = useState(false);
   const [draft, setDraft] = useState("");
@@ -99,7 +99,7 @@ export function Checklist() {
   const share = () => {
     const todo = itemsOf(tab).filter((i) => !done.has(i.id));
     const body = todo.length ? todo.map((i) => `☐ ${i.text}`).join("\n") : "Alhamdulillah, sudah beres semua.";
-    const text = `${BEKAL.name} nikah — ${section.title} (sisa ${todo.length})\n\n${body}\n\n${window.location.origin}${BEKAL.href}`;
+    const text = `${WEDDING_KIT.name} — ${section.title} (sisa ${todo.length})\n\n${body}\n\n${window.location.origin}${WEDDING_KIT.href}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
   };
 
@@ -111,7 +111,7 @@ export function Checklist() {
       <div className="rounded-3xl bg-deep p-6 text-white shadow-lg">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Progres bekalmu</p>
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-gold">Progres persiapanmu</p>
             <p className="mt-1 font-serif text-5xl font-semibold">{percent}%</p>
             <p className="text-sm text-lav/80">{total} dari {all.length} sudah siap</p>
           </div>
@@ -216,7 +216,7 @@ const GUEST_FIELDS = [
 ] as const;
 
 export function GuestCalc() {
-  const { guest: g } = useBekal();
+  const { guest: g } = useKit();
   const people = Math.ceil((g.invites * g.each * g.attend) / 100) + g.crew;
   const portions = Math.ceil((people * (100 + g.spare)) / 100);
 
@@ -252,7 +252,7 @@ export function GuestCalc() {
 /* ---------- Budget ---------- */
 
 export function BudgetPlanner() {
-  const s = useBekal();
+  const s = useKit();
   const rows = BUDGET_POSTS.map((p) => ({
     ...p,
     plan: s.plan[p.id] ?? Math.round((s.budget * p.pct) / 100),
